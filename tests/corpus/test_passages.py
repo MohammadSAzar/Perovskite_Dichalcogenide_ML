@@ -1,4 +1,4 @@
-from psk_tmd.corpus.document import (
+from psk_tmd.corpus.documents.document import (
     DocumentBlock,
     DocumentPage,
     DocumentSection,

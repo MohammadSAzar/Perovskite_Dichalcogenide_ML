@@ -8,7 +8,7 @@ from psk_tmd.corpus.consistency import (
     CarrierPathwayType,
     MechanismConsistencyStatus,
 )
-from psk_tmd.corpus.document import (
+from psk_tmd.corpus.documents.document import (
     DocumentBlock,
     DocumentPage,
     DocumentTextResult,

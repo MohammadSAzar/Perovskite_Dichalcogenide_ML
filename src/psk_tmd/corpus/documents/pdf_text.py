@@ -3,7 +3,7 @@ from pathlib import Path
 import pymupdf
 
 from psk_tmd.common.text_utils import normalize_whitespace
-from psk_tmd.corpus.document import (
+from psk_tmd.corpus.documents.document import (
     DocumentBlock,
     DocumentPage,
     DocumentTextResult,

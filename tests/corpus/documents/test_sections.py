@@ -1,12 +1,12 @@
 from psk_tmd.common.constants import (
     PaperSectionRole,
 )
-from psk_tmd.corpus.document import (
+from psk_tmd.corpus.documents.document import (
     DocumentBlock,
     DocumentPage,
     DocumentTextResult,
 )
-from psk_tmd.corpus.sections import (
+from psk_tmd.corpus.documents.sections import (
     assign_pdf_block_sections,
     classify_xml_section,
     detect_section_heading,

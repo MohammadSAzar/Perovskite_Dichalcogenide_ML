@@ -16,7 +16,7 @@ from psk_tmd.corpus.band_structured_extraction import (
 from psk_tmd.corpus.material_band_record_builder import (
     build_pair_material_band_records,
 )
-from psk_tmd.corpus.pdf_text import (
+from psk_tmd.corpus.documents.pdf_text import (
     extract_pdf_text,
 )
 

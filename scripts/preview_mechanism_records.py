@@ -12,7 +12,7 @@ from psk_tmd.corpus.extraction import (
 from psk_tmd.corpus.passages import (
     select_relevant_passages,
 )
-from psk_tmd.corpus.pdf_text import (
+from psk_tmd.corpus.documents.pdf_text import (
     extract_pdf_text,
 )
 from psk_tmd.corpus.mechanism_postprocess import (

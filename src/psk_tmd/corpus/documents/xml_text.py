@@ -2,7 +2,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 from psk_tmd.common.text_utils import normalize_whitespace
-from psk_tmd.corpus.document import (
+from psk_tmd.corpus.documents.document import (
     DocumentSection,
     DocumentTextResult,
 )

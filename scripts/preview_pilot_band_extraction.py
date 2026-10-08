@@ -11,7 +11,7 @@ from psk_tmd.corpus.band_structured_extraction import (
     StructuredBandValue,
     extract_structured_band_values,
 )
-from psk_tmd.corpus.pdf_text import (
+from psk_tmd.corpus.documents.pdf_text import (
     extract_pdf_text,
 )
 

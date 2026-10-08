@@ -6,7 +6,7 @@ from pathlib import Path
 from psk_tmd.corpus.builders import build_pair_record
 from psk_tmd.corpus.pair_extraction import extract_pair_candidates
 from psk_tmd.corpus.passages import select_relevant_passages
-from psk_tmd.corpus.pdf_text import extract_pdf_text
+from psk_tmd.corpus.documents.pdf_text import extract_pdf_text
 
 
 # ---------------------------------------------------------------------------

@@ -15,14 +15,14 @@ from psk_tmd.corpus.consistency import (
 from psk_tmd.corpus.context import (
     build_evidence_context_window,
 )
-from psk_tmd.corpus.document import (
+from psk_tmd.corpus.documents.document import (
     DocumentTextResult,
 )
 from psk_tmd.corpus.extraction import (
     MechanismEvidenceCandidate,
     MechanismExtractionResult,
 )
-from psk_tmd.corpus.sections import (
+from psk_tmd.corpus.documents.sections import (
     SectionedTextBlock,
     assign_pdf_block_sections,
 )

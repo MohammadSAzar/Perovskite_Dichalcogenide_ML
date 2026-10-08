@@ -6,7 +6,7 @@ from pathlib import Path
 from psk_tmd.common.config import (
     PROJECT_ROOT,
 )
-from psk_tmd.corpus.pdf_text import (
+from psk_tmd.corpus.documents.pdf_text import (
     extract_pdf_text,
 )
 

@@ -2,12 +2,12 @@ import fitz
 
 import pytest
 
-from psk_tmd.corpus.document import (
+from psk_tmd.corpus.documents.document import (
     DocumentBlock,
     DocumentPage,
     DocumentTextResult,
 )
-from psk_tmd.corpus.pdf_text import extract_pdf_text
+from psk_tmd.corpus.documents.pdf_text import extract_pdf_text
 
 
 # ---------------------------------------------------------------------------

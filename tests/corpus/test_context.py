@@ -6,7 +6,7 @@ from psk_tmd.common.constants import (
 from psk_tmd.corpus.context import (
     build_evidence_context_window,
 )
-from psk_tmd.corpus.document import (
+from psk_tmd.corpus.documents.document import (
     DocumentBlock,
     DocumentPage,
     DocumentTextResult,

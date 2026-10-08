@@ -6,10 +6,10 @@ from psk_tmd.common.constants import (
 from psk_tmd.common.text_utils import (
     normalize_whitespace,
 )
-from psk_tmd.corpus.document import (
+from psk_tmd.corpus.documents.document import (
     DocumentTextResult,
 )
-from psk_tmd.corpus.sections import (
+from psk_tmd.corpus.documents.sections import (
     SectionedTextBlock,
     assign_pdf_block_sections,
 )

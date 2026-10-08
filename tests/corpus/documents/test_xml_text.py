@@ -1,6 +1,6 @@
 import pytest
 
-from psk_tmd.corpus.xml_text import extract_xml_text, get_local_tag
+from psk_tmd.corpus.documents.xml_text import extract_xml_text, get_local_tag
 
 
 # ---------------------------------------------------------------------------
