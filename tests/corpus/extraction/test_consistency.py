@@ -1,7 +1,7 @@
 from psk_tmd.common.constants import (
     MechanismLabel,
 )
-from psk_tmd.corpus.consistency import (
+from psk_tmd.corpus.extraction.consistency import (
     CarrierPathwayType,
     MechanismConsistencyStatus,
     check_mechanism_consistency,

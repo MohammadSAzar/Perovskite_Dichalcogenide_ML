@@ -3,7 +3,7 @@ import pytest
 from psk_tmd.common.constants import (
     PaperSectionRole,
 )
-from psk_tmd.corpus.context import (
+from psk_tmd.corpus.extraction.context import (
     build_evidence_context_window,
 )
 from psk_tmd.corpus.documents.document import (

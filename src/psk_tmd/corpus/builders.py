@@ -8,7 +8,7 @@ from psk_tmd.common.constants import (
     ManualReviewStatus,
     MechanismLabel,
 )
-from psk_tmd.corpus.extraction import (
+from psk_tmd.corpus.extraction.mechanism import (
     MechanismEvidenceCandidate,
     MechanismExtractionResult,
 )
@@ -18,7 +18,7 @@ from psk_tmd.common.models import (
     PairMechanismLabel,
     PairRecord,
 )
-from psk_tmd.corpus.pair_extraction import PairExtractionResult
+from psk_tmd.corpus.extraction.pair_extraction import PairExtractionResult
 from psk_tmd.corpus.mechanism_aggregation import PairMechanismAggregationResult
 
 

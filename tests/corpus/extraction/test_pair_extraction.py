@@ -1,13 +1,13 @@
 from psk_tmd.common.constants import (
     PaperSectionRole,
 )
-from psk_tmd.corpus.pair_extraction import (
+from psk_tmd.corpus.extraction.pair_extraction import (
     extract_pair_candidates,
     extract_psk_formulas,
     extract_tmd_formulas,
     select_primary_pair_candidate,
 )
-from psk_tmd.corpus.passages import (
+from psk_tmd.corpus.extraction.passages import (
     PassageCategory,
     RelevantPassage,
 )

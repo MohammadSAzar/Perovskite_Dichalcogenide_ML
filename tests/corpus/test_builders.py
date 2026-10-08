@@ -20,12 +20,12 @@ from psk_tmd.corpus.builders import (
     normalize_evidence_type,
     build_pair_mechanism_label,
 )
-from psk_tmd.corpus.extraction import (
+from psk_tmd.corpus.extraction.mechanism import (
     MechanismClaimCandidate,
     MechanismEvidenceCandidate,
     MechanismExtractionResult,
 )
-from psk_tmd.corpus.pair_extraction import (
+from psk_tmd.corpus.extraction.pair_extraction import (
     PairCandidate,
     PairExtractionResult,
 )

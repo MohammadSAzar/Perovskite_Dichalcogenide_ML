@@ -4,7 +4,7 @@ from psk_tmd.common.constants import (
     MechanismLabel,
     PaperSectionRole,
 )
-from psk_tmd.corpus.extraction import (
+from psk_tmd.corpus.extraction.mechanism import (
     CharacterizationCandidate,
     build_mechanism_evidence_candidates,
     classify_characterization_role,
@@ -14,7 +14,7 @@ from psk_tmd.corpus.extraction import (
     extract_mechanism_claims,
     find_mechanism_claim,
 )
-from psk_tmd.corpus.passages import (
+from psk_tmd.corpus.extraction.passages import (
     PassageCategory,
     RelevantPassage,
 )

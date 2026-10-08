@@ -8,17 +8,17 @@ from psk_tmd.common.constants import (
 from psk_tmd.common.text_utils import (
     normalize_whitespace,
 )
-from psk_tmd.corpus.consistency import (
+from psk_tmd.corpus.extraction.consistency import (
     MechanismConsistencyResult,
     check_mechanism_consistency,
 )
-from psk_tmd.corpus.context import (
+from psk_tmd.corpus.extraction.context import (
     build_evidence_context_window,
 )
 from psk_tmd.corpus.documents.document import (
     DocumentTextResult,
 )
-from psk_tmd.corpus.extraction import (
+from psk_tmd.corpus.extraction.mechanism import (
     MechanismEvidenceCandidate,
     MechanismExtractionResult,
 )

@@ -4,7 +4,7 @@ from psk_tmd.common.constants import (
     MechanismLabel,
     PaperSectionRole,
 )
-from psk_tmd.corpus.consistency import (
+from psk_tmd.corpus.extraction.consistency import (
     CarrierPathwayType,
     MechanismConsistencyStatus,
 )
@@ -13,12 +13,12 @@ from psk_tmd.corpus.documents.document import (
     DocumentPage,
     DocumentTextResult,
 )
-from psk_tmd.corpus.extraction import (
+from psk_tmd.corpus.extraction.mechanism import (
     MechanismClaimCandidate,
     MechanismEvidenceCandidate,
     MechanismExtractionResult,
 )
-from psk_tmd.corpus.mechanism_postprocess import (
+from psk_tmd.corpus.extraction.mechanism_postprocess import (
     build_consistency_source_text,
     calculate_text_overlap,
     complete_evidence_candidate,

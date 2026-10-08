@@ -8,7 +8,7 @@ from psk_tmd.common.constants import (
 from psk_tmd.common.text_utils import (
     normalize_whitespace,
 )
-from psk_tmd.corpus.passages import (
+from psk_tmd.corpus.extraction.passages import (
     RelevantPassage,
 )
 

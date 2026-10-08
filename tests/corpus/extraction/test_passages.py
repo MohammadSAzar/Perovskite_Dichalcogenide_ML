@@ -4,7 +4,7 @@ from psk_tmd.corpus.documents.document import (
     DocumentSection,
     DocumentTextResult,
 )
-from psk_tmd.corpus.passages import (
+from psk_tmd.corpus.extraction.passages import (
     RelevantPassage,
     find_matched_terms,
     select_relevant_passages,

@@ -2,10 +2,10 @@ import argparse
 
 from pathlib import Path
 
-from psk_tmd.corpus.extraction import (
+from psk_tmd.corpus.extraction.mechanism import (
     extract_mechanism_candidates,
 )
-from psk_tmd.corpus.passages import (
+from psk_tmd.corpus.extraction.passages import (
     select_relevant_passages,
 )
 from psk_tmd.corpus.documents.pdf_text import (

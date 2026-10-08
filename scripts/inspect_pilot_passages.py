@@ -5,7 +5,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from psk_tmd.corpus.passages import (
+from psk_tmd.corpus.extraction.passages import (
     PassageCategory,
     RelevantPassage,
     select_relevant_passages,
