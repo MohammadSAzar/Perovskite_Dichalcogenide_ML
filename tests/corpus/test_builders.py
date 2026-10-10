@@ -29,7 +29,7 @@ from psk_tmd.corpus.extraction.pair_extraction import (
     PairCandidate,
     PairExtractionResult,
 )
-from psk_tmd.corpus.mechanism_aggregation import PairMechanismAggregationResult
+from psk_tmd.corpus.labels.mechanism_aggregation import PairMechanismAggregationResult
 
 
 # ---------------------------------------------------------------------------

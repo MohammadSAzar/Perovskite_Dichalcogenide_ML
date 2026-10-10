@@ -6,7 +6,7 @@ from psk_tmd.common.models import (
     ExperimentalSample,
     MechanismAssessment,
 )
-from psk_tmd.corpus.mechanism_aggregation import (
+from psk_tmd.corpus.labels.mechanism_aggregation import (
     aggregate_mechanisms_by_pair,
 )
 

@@ -10,7 +10,7 @@ from psk_tmd.common.models import (
 from psk_tmd.corpus.builders import (
     build_pair_mechanism_label,
 )
-from psk_tmd.corpus.mechanism_aggregation import (
+from psk_tmd.corpus.labels.mechanism_aggregation import (
     aggregate_mechanisms_by_pair,
 )
 
