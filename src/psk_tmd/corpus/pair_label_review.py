@@ -57,7 +57,6 @@ def accept_pair_mechanism_label(
             "charge_transfer_class": (
                 charge_class
             ),
-            "has_disagreement": False,
             "manual_review_status": (
                 ManualReviewStatus.REVIEWED
             ),
@@ -148,6 +147,28 @@ PILOT_REVIEW_NOTES = {
 }
 
 
+
+# Expected values stated by the existing fixed pilot confirmation notes.
+# These are consistency checks, not labels to assign to incoming records.
+_PILOT_REVIEW_EXPECTATIONS = {
+    "PAIR-0001": (
+        MechanismLabel.S_SCHEME,
+        ChargeTransferClass.MEDIATED_RECOMBINATION,
+    ),
+    "PAIR-0002": (
+        MechanismLabel.TYPE_I,
+        ChargeTransferClass.TYPE_I,
+    ),
+    "PAIR-0003": (
+        MechanismLabel.Z_SCHEME,
+        ChargeTransferClass.MEDIATED_RECOMBINATION,
+    ),
+    "PAIR-0004": (
+        MechanismLabel.Z_SCHEME,
+        ChargeTransferClass.MEDIATED_RECOMBINATION,
+    ),
+}
+
 # ---------------------------------------------------------------------------
 # REVIEW PILOT PAIR LABELS
 # ---------------------------------------------------------------------------
@@ -173,6 +194,17 @@ def review_pilot_labels(
             raise ValueError(
                 "No explicit pilot review "
                 f"decision for {pair_id}."
+            )
+
+        expected_mechanism, expected_class = _PILOT_REVIEW_EXPECTATIONS[pair_id]
+        if (
+            label.mechanism_normalized != expected_mechanism
+            or label.charge_transfer_class != expected_class
+        ):
+            raise ValueError(
+                f"Pilot label {pair_id} mechanism/class values are inconsistent "
+                "with its fixed review note; expected "
+                f"{expected_mechanism.value}/{expected_class.value}."
             )
 
         reviewed = (
