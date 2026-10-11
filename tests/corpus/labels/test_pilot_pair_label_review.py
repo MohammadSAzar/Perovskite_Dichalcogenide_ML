@@ -10,7 +10,7 @@ from psk_tmd.common.models import (
     PairMechanismLabel,
 )
 
-from psk_tmd.corpus.pair_label_review import (
+from psk_tmd.corpus.labels.pair_label_review import (
     review_pilot_labels,
 )
 
