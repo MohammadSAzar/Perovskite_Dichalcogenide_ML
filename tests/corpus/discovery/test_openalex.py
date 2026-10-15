@@ -351,3 +351,49 @@ def test_invalid_openalex_per_page_fails(
         )
 
 
+
+
+@pytest.mark.parametrize("key", [None, "synthetic-key"])
+def test_rich_fetch_and_compatibility_with_safe_headers(monkeypatch, key):
+    import io
+    import json
+    from urllib.parse import parse_qs, urlparse
+    from psk_tmd.corpus.discovery import openalex
+    requests = []
+    class Response(io.StringIO):
+        headers = {"x-ratelimit-limit": "100", "X-RATELIMIT-REMAINING": "99",
+                   "X-RateLimit-Credits-Used": "1.5", "X-RateLimit-Reset": "12345",
+                   "Authorization": "synthetic-secret", "Other": "discard"}
+    def fake(request, timeout):
+        requests.append(parse_qs(urlparse(request.full_url).query))
+        return Response(json.dumps({"results": [{"id": "W1", "title": "Synthetic"}]}))
+    monkeypatch.setattr(openalex, "urlopen", fake)
+    result = openalex.fetch_openalex_result("query", api_key=key)
+    assert result.rate_limit == {"limit": "100", "remaining": "99", "credits_used": "1.5", "reset": "12345"}
+    with pytest.raises(TypeError):
+        result.rate_limit["limit"] = "0"
+    assert openalex.fetch_openalex_items("query", api_key=key) == result.items
+    assert requests[0].get("api_key") == ([key] if key else None)
+    assert "synthetic-secret" not in repr(result)
+
+
+def test_fetch_missing_headers_and_safe_429(monkeypatch):
+    import io
+    from urllib.error import HTTPError
+    from psk_tmd.corpus.discovery import openalex
+    monkeypatch.setattr(openalex, "urlopen", lambda *a, **k: io.StringIO('{"results": []}'))
+    assert openalex.fetch_openalex_result("query").rate_limit == {}
+    error = HTTPError("https://invalid/?api_key=secret", 429, "secret", {
+        "X-RateLimit-Remaining": "0", "X-RateLimit-Limit": "https://invalid/secret",
+        "Authorization": "secret",
+    }, None)
+    assert openalex.openalex_http_failure(error) == {"http_status": 429, "rate_limit": {"remaining": "0"}}
+    def fail(*a, **k):
+        raise error
+    monkeypatch.setattr(openalex, "urlopen", fail)
+    with pytest.raises(openalex.OpenAlexRequestError) as caught:
+        openalex.fetch_openalex_result("query", api_key="secret")
+    assert caught.value.status == 429
+    assert caught.value.rate_limits == {"remaining": "0"}
+    assert "secret" not in str(caught.value)
+    assert "https" not in str(caught.value)

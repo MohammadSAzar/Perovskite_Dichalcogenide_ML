@@ -7,6 +7,7 @@ from enum import (
 
 from psk_tmd.corpus.discovery.material_signals import (
     detect_material_signals,
+    normalize_material_text,
 )
 from psk_tmd.corpus.discovery.models import (
     DiscoveryRecord,
@@ -185,30 +186,7 @@ HALIDE_PEROVSKITE_FORMULAS = (
 def normalize_screening_text(
     value: str,
 ) -> str:
-    normalized = (
-        value
-        .lower()
-        .replace(
-            "₂",
-            "2",
-        )
-        .replace(
-            "₃",
-            "3",
-        )
-        .replace(
-            "–",
-            "-",
-        )
-        .replace(
-            "—",
-            "-",
-        )
-    )
-
-    return " ".join(
-        normalized.split()
-    )
+    return normalize_material_text(value).lower()
 
 
 # ---------------------------------------------------------------------------
@@ -298,6 +276,7 @@ def resolve_screening_status(
     has_abo3_signal: bool,
     has_tmd_signal: bool,
     has_photo_signal: bool,
+    requires_tmd_identity_review: bool = False,
 ) -> tuple[
     DiscoveryScreeningStatus,
     str,
@@ -328,6 +307,15 @@ def resolve_screening_status(
                 "Both oxide-perovskite "
                 "and halide-perovskite "
                 "signals were detected."
+            ),
+        )
+
+    if requires_tmd_identity_review and not has_halide_perovskite_signal:
+        return (
+            DiscoveryScreeningStatus.REVIEW,
+            (
+                "Possible MX2 composition detected; TMD phase and "
+                "oxide-perovskite identity require review."
             ),
         )
 
@@ -386,11 +374,7 @@ def screen_discovery_record(
         )
     )
 
-    material_text = (
-        build_material_text(
-            record
-        )
-    )
+    material_text = normalize_material_text(build_material_text(record))
 
     material_signals = (
         detect_material_signals(
@@ -468,6 +452,7 @@ def screen_discovery_record(
             has_photo_signal=(
                 has_photo_signal
             ),
+            requires_tmd_identity_review=material_signals.requires_tmd_identity_review,
         )
     )
 

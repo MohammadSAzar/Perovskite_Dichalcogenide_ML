@@ -1,4 +1,9 @@
 import json
+import re
+from dataclasses import dataclass
+from types import MappingProxyType
+from typing import Mapping
+from urllib.error import HTTPError, URLError
 
 from typing import Any
 from urllib.parse import (
@@ -538,7 +543,48 @@ def build_openalex_url(
 # ---------------------------------------------------------------------------
 # FETCH OPENALEX ITEMS
 # ---------------------------------------------------------------------------
-def fetch_openalex_items(
+RATE_LIMIT_HEADERS = (
+    "X-RateLimit-Limit", "X-RateLimit-Remaining",
+    "X-RateLimit-Credits-Used", "X-RateLimit-Reset",
+)
+
+
+def _safe_rate_limits(headers) -> dict[str, str]:
+    """Allowlisted numeric telemetry only; never URLs or arbitrary headers."""
+    if headers is None:
+        return {}
+    names = {name.casefold(): name for name in headers.keys()}
+    result = {}
+    for name in RATE_LIMIT_HEADERS:
+        value = headers.get(names.get(name.casefold(), name))
+        if isinstance(value, str) and re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", value.strip()):
+            result[name.removeprefix("X-RateLimit-").lower().replace("-", "_")] = value.strip()
+    return result
+
+
+@dataclass(frozen=True)
+class OpenAlexFetchResult:
+    """Raw provider items plus immutable, allowlisted transport telemetry."""
+
+    items: list[dict[str, Any]]
+    rate_limit: Mapping[str, str]
+
+
+def openalex_http_failure(error: HTTPError) -> dict:
+    """Extract safe HTTP facts without serializing exception text or URL."""
+    return {"http_status": error.code, "rate_limit": _safe_rate_limits(error.headers)}
+
+class OpenAlexRequestError(RuntimeError):
+    """Safe transport failure; no request URL, headers or exception text."""
+
+    def __init__(self, failure_type: str, status: int | None, rate_limits: dict):
+        super().__init__("OpenAlex request failed; inspect safe status and rate limits.")
+        self.failure_type = failure_type
+        self.status = status
+        self.rate_limits = rate_limits
+
+
+def fetch_openalex_result(
     query: str,
     *,
     per_page: int = DEFAULT_PER_PAGE,
@@ -547,12 +593,7 @@ def fetch_openalex_items(
         DEFAULT_USER_AGENT
     ),
     timeout: float = 30.0,
-) -> list[
-    dict[
-        str,
-        Any,
-    ]
-]:
+) -> OpenAlexFetchResult:
     url = build_openalex_url(
         query,
         per_page=per_page,
@@ -571,14 +612,15 @@ def fetch_openalex_items(
         },
     )
 
-    with urlopen(
-        request,
-        timeout=timeout,
-    ) as response:
-        payload = json.load(
-            response
-        )
-
+    try:
+        with urlopen(request, timeout=timeout) as response:
+            limits = _safe_rate_limits(getattr(response, "headers", None))
+            payload = json.load(response)
+    except HTTPError as error:
+        safe = openalex_http_failure(error)
+        raise OpenAlexRequestError("HTTPError", safe["http_status"], safe["rate_limit"]) from None
+    except (URLError, OSError) as error:
+        raise OpenAlexRequestError(type(error).__name__, None, {}) from None
     results = payload.get(
         "results"
     )
@@ -592,15 +634,22 @@ def fetch_openalex_items(
             "the results list."
         )
 
-    return [
-        item
-        for item in results
-        if isinstance(
-            item,
-            dict,
-        )
-    ]
+    return OpenAlexFetchResult(
+        items=[item for item in results if isinstance(item, dict)],
+        rate_limit=MappingProxyType(limits),
+    )
 
+
+def fetch_openalex_items(
+    query: str, *, per_page: int = DEFAULT_PER_PAGE,
+    api_key: str | None = None, user_agent: str = DEFAULT_USER_AGENT,
+    timeout: float = 30.0,
+) -> list[dict[str, Any]]:
+    """Compatibility API: return only items, retaining the existing arguments."""
+    return fetch_openalex_result(
+        query, per_page=per_page, api_key=api_key,
+        user_agent=user_agent, timeout=timeout,
+    ).items
 
 # ---------------------------------------------------------------------------
 # DISCOVER OPENALEX RECORDS

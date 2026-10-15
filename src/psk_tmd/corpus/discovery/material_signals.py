@@ -34,6 +34,9 @@ class MaterialSignalResult:
         ...
     ]
 
+    # Formula signals are discovery vocabulary, not phase identification.
+    requires_tmd_identity_review: bool = False
+
     @property
     def matched_perovskite_formulas(
         self,
@@ -84,18 +87,52 @@ KNOWN_OXIDE_PEROVSKITE_FORMULAS = (
 # ---------------------------------------------------------------------------
 # TMD TERMS
 # ---------------------------------------------------------------------------
-TMD_TERMS = (
-    "mos2",
-    "ws2",
-    "mose2",
-    "wse2",
-    "mote2",
-    "wte2",
-    "mosse",
-    "wsse",
+LEGACY_TMD_FORMULAS = (
+    "MoS2", "WS2", "MoSe2", "WSe2", "MoTe2", "WTe2", "MoSSe", "WSSe",
+)
+GENERIC_TMD_TERMS = (
     "transition metal dichalcogenide",
     "transition metal dichalcogenides",
 )
+TMD_TERMS = tuple(formula.lower() for formula in LEGACY_TMD_FORMULAS) + GENERIC_TMD_TERMS
+
+APPROVED_TMD_METALS = (
+    "Ti", "Zr", "Hf", "V", "Nb", "Ta", "Cr", "Mo", "W",
+    "Mn", "Tc", "Re", "Fe", "Ru", "Os", "Co", "Rh", "Ir",
+    "Ni", "Pd", "Pt",
+)
+APPROVED_TMD_FORMULAS = tuple(
+    f"{metal}{chalcogen}2"
+    for metal in APPROVED_TMD_METALS
+    for chalcogen in ("S", "Se", "Te")
+)
+_TMD_FORMULAS = tuple(dict.fromkeys((*LEGACY_TMD_FORMULAS, *APPROVED_TMD_FORMULAS)))
+_SUBSCRIPT_DIGITS = str.maketrans("₀₁₂₃₄₅₆₇₈₉", "0123456789")
+
+
+def _find_tmd_signals(text: str) -> tuple[tuple[str, ...], bool]:
+    """Match bounded formulas; mis-cased new formulas are only possible signals.
+
+    Keep legacy case-insensitive Mo/W aliases. New canonical element casing
+    is distinguished from ambiguous text; neither establishes a TMD phase.
+    """
+    matches = []
+    needs_review = False
+    for formula in _TMD_FORMULAS:
+        pattern = rf"(?<!\w){re.escape(formula)}(?!\w|\.[0-9])"
+        exact = re.search(pattern, text)
+        folded = re.search(pattern, text, re.IGNORECASE)
+        if folded:
+            term = (
+                formula.lower()
+                if exact or formula in LEGACY_TMD_FORMULAS
+                else f"possible:{folded.group()}"
+            )
+            matches.append(term)
+            if formula not in LEGACY_TMD_FORMULAS:
+                needs_review = True
+    matches.extend(find_matched_terms(text, GENERIC_TMD_TERMS))
+    return tuple(matches), needs_review
 
 
 # ---------------------------------------------------------------------------
@@ -117,15 +154,7 @@ def normalize_material_text(
     value: str,
 ) -> str:
     normalized = (
-        value
-        .replace(
-            "₂",
-            "2",
-        )
-        .replace(
-            "₃",
-            "3",
-        )
+        value.translate(_SUBSCRIPT_DIGITS)
         .replace(
             "–",
             "-",
@@ -247,12 +276,7 @@ def detect_material_signals(
         )
     )
 
-    matched_tmd_terms = (
-        find_matched_terms(
-            text,
-            TMD_TERMS,
-        )
-    )
+    matched_tmd_terms, requires_tmd_identity_review = _find_tmd_signals(text)
 
     has_perovskite_signal = bool(
         matched_perovskite_terms
@@ -282,5 +306,6 @@ def detect_material_signals(
         matched_tmd_terms=(
             matched_tmd_terms
         ),
+        requires_tmd_identity_review=requires_tmd_identity_review,
     )
 
