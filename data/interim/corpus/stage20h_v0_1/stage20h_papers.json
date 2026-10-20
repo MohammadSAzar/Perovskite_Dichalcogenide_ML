@@ -1,0 +1,537 @@
+[
+  {
+    "paper_id": "PAP-145e49df49989879",
+    "DOI": "10.1002/adfm.202008077",
+    "title": "Unlocking the Potential of Mechanochemical Coupling: Boosting the Oxygen Evolution Reaction by Mating Proton Acceptors with Electron Donors",
+    "publication_year": null,
+    "source_version": "Publisher-formatted article PDF supplied locally",
+    "full_text_available": true,
+    "application": "Electrocatalytic0.1M KOH,OER/HER; Co systems strongly improve, Fe mildly and Ti not; detailedSCOB Tafel37mV/dec,OER/HER stability>10000s,20hcell. Do not attributeSCOB results toSCOC.",
+    "priority_class": "P2",
+    "P_level": "P2",
+    "notes": [
+      "Publication year is null when not explicitly structured in inputs; DOI digits were not used as publication dates.",
+      "Full-text availability includes previously consulted remote full text. No PDF acquisition or rereading in Stage20H."
+    ],
+    "provenance": [
+      "PRV-be76128cbc580943",
+      "PRV-bd9194fe91acbc45",
+      "PRV-7061c23fe4b87781",
+      "PRV-7e96c6a149a2ecb7",
+      "PRV-ef1607b3a8a32a25",
+      "PRV-64f525ab23bccea7",
+      "PRV-69e09e6e44fa23e9",
+      "PRV-dd23947a8f953c2b",
+      "PRV-3f4a6d3525790ceb",
+      "PRV-2b4d7b378b667b05",
+      "PRV-d489115cd6acac96",
+      "PRV-1152661b53cf6f13",
+      "PRV-1565e4025406de9f",
+      "PRV-767d738f67a9de14",
+      "PRV-84c9b819edf39f57",
+      "PRV-d60faab300ec191c"
+    ]
+  },
+  {
+    "paper_id": "PAP-77e49d803e3f8a65",
+    "DOI": "10.1002/adfm.202512082",
+    "title": "1T/2H MoS2 Functional Layer Boosts HER Kinetics of LaFeO3 Photocathode in Neutral Media through Hydrogen Spillover and Surface State Regulation",
+    "publication_year": null,
+    "source_version": "Researcher-supplied local full PDF; exact publication-version status not specified in Stage20D adjudication",
+    "full_text_available": true,
+    "application": "P1 photoelectrochemical HER context: neutral PBS pH7, AM1.5G 100 mW/cm2; -3.35 mA/cm2 at 0 V RHE. Photocurrent is not itself a measured H2 yield.",
+    "priority_class": "HIGH",
+    "P_level": "P1",
+    "notes": [
+      "Publication year is null when not explicitly structured in inputs; DOI digits were not used as publication dates.",
+      "Full-text availability includes previously consulted remote full text. No PDF acquisition or rereading in Stage20H."
+    ],
+    "provenance": [
+      "PRV-f363208732459fa1",
+      "PRV-dfe57ddb2bf5fd36",
+      "PRV-d17260f7dbbbaea7",
+      "PRV-e7bfb6318ec7d881"
+    ]
+  },
+  {
+    "paper_id": "PAP-b1fed47b370d7bb0",
+    "DOI": "10.1002/adma.202202508",
+    "title": "Directing Charge Transfer in a Chemical-Bonded BaTiO3@ReS2 Schottky Heterojunction for Piezoelectric Enhanced Photocatalysis",
+    "publication_year": null,
+    "source_version": "Researcher-supplied local full PDF; exact publication-version status not specified in Stage20D adjudication",
+    "full_text_available": true,
+    "application": "P2: light/ultrasound-assisted O2 activation and pollutant degradation, not water-splitting performance",
+    "priority_class": "HIGH",
+    "P_level": "P2",
+    "notes": [
+      "Publication year is null when not explicitly structured in inputs; DOI digits were not used as publication dates.",
+      "Full-text availability includes previously consulted remote full text. No PDF acquisition or rereading in Stage20H."
+    ],
+    "provenance": [
+      "PRV-4d58b91ad21b1de6",
+      "PRV-308b3314e1e33222",
+      "PRV-783ec7412a4f4181",
+      "PRV-635cfed072c38fd3"
+    ]
+  },
+  {
+    "paper_id": "PAP-9a53860da6901989",
+    "DOI": "10.1002/adsr.202500024",
+    "title": "Structure and Electrochemical Properties of ReS2-LaFeO3 Nanocomposite for Dopamine Sensing",
+    "publication_year": null,
+    "source_version": "publisher",
+    "full_text_available": true,
+    "application": "Electrochemical dopamine sensing",
+    "priority_class": "P2",
+    "P_level": "P2",
+    "notes": [
+      "Publication year is null when not explicitly structured in inputs; DOI digits were not used as publication dates.",
+      "Full-text availability includes previously consulted remote full text. No PDF acquisition or rereading in Stage20H."
+    ],
+    "provenance": [
+      "PRV-bba83bf204b78eaa",
+      "PRV-08ccc7d0f9b5e15a",
+      "PRV-8cc9551e7752c81e",
+      "PRV-bc888675ff3e1551",
+      "PRV-28799f5ed70c3e93",
+      "PRV-51776cc5a1ad2379"
+    ]
+  },
+  {
+    "paper_id": "PAP-caf9f46fc1277429",
+    "DOI": "10.1016/j.ijhydene.2020.01.158",
+    "title": "MoS2-mesoporous LaFeO3 hybrid photocatalyst: Highly efficient visible-light driven photocatalyst",
+    "publication_year": null,
+    "source_version": "Researcher-supplied local full PDF; exact publication-version status not specified in Stage20D adjudication",
+    "full_text_available": true,
+    "application": "P1: visible-light H2 half-reaction, 20 mg catalyst in 20 mL 10 vol% methanol, N2 purge, filtered 125 W Hg lamp >420 nm; also RhB degradation",
+    "priority_class": "HIGH",
+    "P_level": "P1",
+    "notes": [
+      "Publication year is null when not explicitly structured in inputs; DOI digits were not used as publication dates.",
+      "Full-text availability includes previously consulted remote full text. No PDF acquisition or rereading in Stage20H."
+    ],
+    "provenance": [
+      "PRV-636b5aa89d0b711d",
+      "PRV-251d16977c47dff4",
+      "PRV-3bd7c32d4784927a",
+      "PRV-08dc52c7f6fd58f5"
+    ]
+  },
+  {
+    "paper_id": "PAP-8fd3f78ce093fd78",
+    "DOI": "10.1016/j.jallcom.2022.167948",
+    "title": "Design and synthesis of Z-scheme LaFeO3/MoS2/graphene heterojunction with enhanced photocatalytic performance",
+    "publication_year": null,
+    "source_version": "SSRN preprint / explicitly not peer reviewed",
+    "full_text_available": true,
+    "application": "Visible-light methylene-blue degradation",
+    "priority_class": "MEDIUM",
+    "P_level": "P2",
+    "notes": [
+      "Publication year is null when not explicitly structured in inputs; DOI digits were not used as publication dates.",
+      "Full-text availability includes previously consulted remote full text. No PDF acquisition or rereading in Stage20H."
+    ],
+    "provenance": [
+      "PRV-52a1cc6547fc9e16",
+      "PRV-95ab58d5bec0b22c",
+      "PRV-f04b4e5ecd42062e",
+      "PRV-e476fb44d96633f6",
+      "PRV-79e21f204ca26912",
+      "PRV-16fcb65431069517"
+    ]
+  },
+  {
+    "paper_id": "PAP-3b0ae7ded6b9ddc7",
+    "DOI": "10.1016/j.jcis.2024.12.151",
+    "title": "Fibrous MoS2/Bi2S3/BiFeO3 ternary heterojunction boosts piezoelectric photocatalytic performance",
+    "publication_year": null,
+    "source_version": "publisher article PDF supplied by researcher",
+    "full_text_available": true,
+    "application": "Ultrasound-assisted photocatalytic ciprofloxacin degradation",
+    "priority_class": "HIGH",
+    "P_level": "P2",
+    "notes": [
+      "Publication year is null when not explicitly structured in inputs; DOI digits were not used as publication dates.",
+      "Full-text availability includes previously consulted remote full text. No PDF acquisition or rereading in Stage20H."
+    ],
+    "provenance": [
+      "PRV-0a65ad5dee15274f",
+      "PRV-f6dfb702e9d2b6a8",
+      "PRV-8eb2cfebc85fd89d",
+      "PRV-59e04f3a6e4c333a",
+      "PRV-81ffff62068e3a22",
+      "PRV-1884c9eebb5adeae"
+    ]
+  },
+  {
+    "paper_id": "PAP-3ed4c3d2539eb687",
+    "DOI": "10.1016/j.jmat.2022.02.002",
+    "title": "Mechanically exfoliated MoS2 nanoflakes for optimizing the thermoelectric performance of SrTiO3-based ceramic composites",
+    "publication_year": null,
+    "source_version": "Publisher-formatted article PDF supplied locally",
+    "full_text_available": true,
+    "application": "Thermoelectric measurements and Hall/Seebeck, no illumination or water-redox experiment; keepP2 rather than discard useful interface evidence.",
+    "priority_class": "P2",
+    "P_level": "P2",
+    "notes": [
+      "Publication year is null when not explicitly structured in inputs; DOI digits were not used as publication dates.",
+      "Full-text availability includes previously consulted remote full text. No PDF acquisition or rereading in Stage20H."
+    ],
+    "provenance": [
+      "PRV-b665f1e566164a30",
+      "PRV-5c715513b89b6de2",
+      "PRV-dbd6dbc6906398ab",
+      "PRV-74c7b88407532953",
+      "PRV-ca6123250ff62c89",
+      "PRV-6fd20a61470f91af",
+      "PRV-72ea024d5d1f6805",
+      "PRV-88c789b5d691c6ab",
+      "PRV-0404de7883756c63",
+      "PRV-eeb1f6c20607a6b1",
+      "PRV-998f5d1f5a3b0c62",
+      "PRV-39b7f010e3a63989"
+    ]
+  },
+  {
+    "paper_id": "PAP-0e2e277600e3fa45",
+    "DOI": "10.1016/j.jphotochem.2026.117455",
+    "title": "Effective activation of peroxymonosulfate by a novel BiFeO3/MoS2 piezoelectric photocatalyst for pollutant degradation: Influencing factors, mechanism, and potential applications",
+    "publication_year": null,
+    "source_version": "publisher article PDF supplied by researcher",
+    "full_text_available": true,
+    "application": "Visible-light/mechanical-stirring PMS activation for sulfamethoxazole degradation",
+    "priority_class": "MEDIUM",
+    "P_level": "P2",
+    "notes": [
+      "Publication year is null when not explicitly structured in inputs; DOI digits were not used as publication dates.",
+      "Full-text availability includes previously consulted remote full text. No PDF acquisition or rereading in Stage20H."
+    ],
+    "provenance": [
+      "PRV-9181ec2e55d3710d",
+      "PRV-6088979780e22853",
+      "PRV-2d2e2d8f3e4d2533",
+      "PRV-9535242ad113dd29",
+      "PRV-6413e31be5fd566d",
+      "PRV-9e4a43f1c0ebbbef"
+    ]
+  },
+  {
+    "paper_id": "PAP-07ce0f9e5122e5ed",
+    "DOI": "10.1016/j.mseb.2021.115295",
+    "title": "Nanostructured LaFeO3-MoS2 for efficient photodegradation and photocatalytic hydrogen evolution",
+    "publication_year": null,
+    "source_version": "arXiv:2111.03139v1; DOI-linked author manuscript, not verified identical to publisher version",
+    "full_text_available": true,
+    "application": "Photocatalytic H2 evolution in water; also RhB and ciprofloxacin degradation",
+    "priority_class": "P1",
+    "P_level": "P1",
+    "notes": [
+      "Publication year is null when not explicitly structured in inputs; DOI digits were not used as publication dates.",
+      "Full-text availability includes previously consulted remote full text. No PDF acquisition or rereading in Stage20H."
+    ],
+    "provenance": [
+      "PRV-11e31e0bd9e028df",
+      "PRV-99b2437d9196ee67",
+      "PRV-d0f18d0973d70ac2",
+      "PRV-8cd60a894a744422",
+      "PRV-5193a294a988df55"
+    ]
+  },
+  {
+    "paper_id": "PAP-9209264edd99b40c",
+    "DOI": "10.1016/j.renene.2020.07.097",
+    "title": "The photocatalytic hydrogen evolution enhancement of the MoS2 lamellas modified g-C3N4/SrTiO3 core-shell heterojunction",
+    "publication_year": null,
+    "source_version": "publisher article PDF supplied by researcher",
+    "full_text_available": true,
+    "application": "Photocatalytic hydrogen evolution",
+    "priority_class": "MEDIUM",
+    "P_level": "P1",
+    "notes": [
+      "Publication year is null when not explicitly structured in inputs; DOI digits were not used as publication dates.",
+      "Full-text availability includes previously consulted remote full text. No PDF acquisition or rereading in Stage20H."
+    ],
+    "provenance": [
+      "PRV-2b49668dcc0099e7",
+      "PRV-166a7c5a420b59c1",
+      "PRV-1c34f3af493cdc93",
+      "PRV-c491116ba2810ffc",
+      "PRV-c59ab5a1f89c9d15",
+      "PRV-dcd2b5ab51d804d5"
+    ]
+  },
+  {
+    "paper_id": "PAP-40d679aa352a14ce",
+    "DOI": "10.1021/acsaem.8b01365",
+    "title": "Mechanochemical Coupling of MoS2 and Perovskites for Hydrogen Generation",
+    "publication_year": null,
+    "source_version": "ACS Just Accepted peer-reviewed manuscript; not version of record",
+    "full_text_available": true,
+    "application": "Electrocatalytic HER:0.5M H2SO4 and0.1M KOH; onset at1mA/cm2 about0.06/0.07V; Tafel42/72mV/dec acid/base;20h stability; physical-mixture control inferior.",
+    "priority_class": "P2",
+    "P_level": "P2",
+    "notes": [
+      "Publication year is null when not explicitly structured in inputs; DOI digits were not used as publication dates.",
+      "Full-text availability includes previously consulted remote full text. No PDF acquisition or rereading in Stage20H."
+    ],
+    "provenance": [
+      "PRV-40427f915190fbd6",
+      "PRV-aa1f75774dabfce5",
+      "PRV-ddc470933ac5f9d6",
+      "PRV-fc8af7f4967bfbe7",
+      "PRV-4e864b1bfc1e809f",
+      "PRV-612f05b63b9090a6",
+      "PRV-278ba6e9459b6aee",
+      "PRV-c7d5fd00240efc0e",
+      "PRV-ec1981ac1a4c4643",
+      "PRV-2e2898497a6616b0",
+      "PRV-6381d6078f313d1c"
+    ]
+  },
+  {
+    "paper_id": "PAP-fb915e834f86e90f",
+    "DOI": "10.1021/acsami.1c21425",
+    "title": "Phase-Tuned MoS2 and Its Hybridization with Perovskite Oxide as Bifunctional Catalyst: A Rationale for Highly Stable and Efficient Water Splitting",
+    "publication_year": null,
+    "source_version": "Publisher-formatted article PDF supplied locally",
+    "full_text_available": true,
+    "application": "Electrocatalytic1M KOH; optimalLCO/MoS2-4 HER~0.241V at10mA/cm2,Tafel78mV/dec; OER1.60V,Tafel62.5mV/dec; fullcell~400h at50mA/cm2. No photocatalytic test.",
+    "priority_class": "P2",
+    "P_level": "P2",
+    "notes": [
+      "Publication year is null when not explicitly structured in inputs; DOI digits were not used as publication dates.",
+      "Full-text availability includes previously consulted remote full text. No PDF acquisition or rereading in Stage20H."
+    ],
+    "provenance": [
+      "PRV-87133a20bf78e139",
+      "PRV-1b8851cf1ee0b8f6",
+      "PRV-bfd651668e1a881a",
+      "PRV-099e38bf01b6fa6d",
+      "PRV-ac9fe069c97cc9de",
+      "PRV-703e24d4f3ad2b78",
+      "PRV-b1ca23f60c3c8ad9",
+      "PRV-c70f1e65081a1075",
+      "PRV-8ded3f683ddc0d0a",
+      "PRV-d54616a4cd9d14e6",
+      "PRV-5bea6d1486e1a621",
+      "PRV-7a9cb45fab1e574f",
+      "PRV-3f2f0149f9380877",
+      "PRV-efd7865d10dc7d95"
+    ]
+  },
+  {
+    "paper_id": "PAP-81cc5e330f0f7213",
+    "DOI": "10.1038/s41467-019-09339-y",
+    "title": "In-situ local phase-transitioned MoSe2 in La0.5Sr0.5CoO3-δ heterostructure and stable overall water electrolysis over 1000 hours",
+    "publication_year": null,
+    "source_version": "publisher",
+    "full_text_available": true,
+    "application": "Electrocatalytic overall water electrolysis",
+    "priority_class": "P2",
+    "P_level": "P2",
+    "notes": [
+      "Publication year is null when not explicitly structured in inputs; DOI digits were not used as publication dates.",
+      "Full-text availability includes previously consulted remote full text. No PDF acquisition or rereading in Stage20H."
+    ],
+    "provenance": [
+      "PRV-ed92eff7cff22fb6",
+      "PRV-f0571ffd6a783d0c",
+      "PRV-7074edd1e9c075b1",
+      "PRV-5a14a940690b01c5",
+      "PRV-08869441a9f74a12"
+    ]
+  },
+  {
+    "paper_id": "PAP-79459020edec4054",
+    "DOI": "10.1038/s41467-023-40591-5",
+    "title": "Ionic liquid gating induced self-intercalation of transition metal chalcogenides",
+    "publication_year": null,
+    "source_version": "publisher",
+    "full_text_available": true,
+    "application": "Ionic gating / superconductivity",
+    "priority_class": "P3",
+    "P_level": "P3",
+    "notes": [
+      "Publication year is null when not explicitly structured in inputs; DOI digits were not used as publication dates.",
+      "Full-text availability includes previously consulted remote full text. No PDF acquisition or rereading in Stage20H."
+    ],
+    "provenance": [
+      "PRV-50ec911869c60bf3",
+      "PRV-76bfcd9ceee59431",
+      "PRV-8ef90795571c0427",
+      "PRV-ea711754f328b0af"
+    ]
+  },
+  {
+    "paper_id": "PAP-e5c31c625454da8a",
+    "DOI": "10.1038/s42004-022-00707-2",
+    "title": "A BaTiO3/WS2 composite for piezo-photocatalytic persulfate activation and ofloxacin degradation",
+    "publication_year": null,
+    "source_version": "publisher",
+    "full_text_available": true,
+    "application": "Piezo-photocatalytic pollutant degradation / persulfate activation",
+    "priority_class": "P2",
+    "P_level": "P2",
+    "notes": [
+      "Publication year is null when not explicitly structured in inputs; DOI digits were not used as publication dates.",
+      "Full-text availability includes previously consulted remote full text. No PDF acquisition or rereading in Stage20H."
+    ],
+    "provenance": [
+      "PRV-dbeded6b8038bf47",
+      "PRV-2711ce7d90fb8732",
+      "PRV-605091933a4e1d04",
+      "PRV-81e69a8dd6696b89",
+      "PRV-0c335ce4f93e769f",
+      "PRV-631c3293c29ab98c"
+    ]
+  },
+  {
+    "paper_id": "PAP-b52e472575c22f6a",
+    "DOI": "10.1155/2020/4150439",
+    "title": "Facile Fabrication of SrTiO3@MoS2 Composite Nanofibers for Excellent Photodetector Application",
+    "publication_year": null,
+    "source_version": "Publisher-formatted article PDF supplied locally",
+    "full_text_available": true,
+    "application": "Photoelectrochemical photodetector; repeatable light-on/off current increase; no H2/O2 generation measurement.",
+    "priority_class": "P2",
+    "P_level": "P2",
+    "notes": [
+      "Publication year is null when not explicitly structured in inputs; DOI digits were not used as publication dates.",
+      "Full-text availability includes previously consulted remote full text. No PDF acquisition or rereading in Stage20H."
+    ],
+    "provenance": [
+      "PRV-c51b60b90c6b671a",
+      "PRV-2fc72ff506a48e72",
+      "PRV-8506777cff222797",
+      "PRV-e692dbad56983829",
+      "PRV-ce77e1cc0a1c530b",
+      "PRV-466893ddf6eaacc8",
+      "PRV-7d649c06a05f0cc3",
+      "PRV-d8f56b705d461ae1"
+    ]
+  },
+  {
+    "paper_id": "PAP-82188223f1dfb683",
+    "DOI": "10.3390/catal15030224",
+    "title": "Engineering Synergistic 2D/1D ReS2-LaFeO3 Nanohybrids for Enhanced Visible-Light-Driven Photocatalytic Performance",
+    "publication_year": null,
+    "source_version": "Public author-uploaded CC BY4.0 copy; web extraction contains repeated peer-review page text. Publisher MDPI returned429; no retry. Version not verified identical.",
+    "full_text_available": true,
+    "application": "Congo-red photodegradation",
+    "priority_class": "MEDIUM",
+    "P_level": "P2",
+    "notes": [
+      "Publication year is null when not explicitly structured in inputs; DOI digits were not used as publication dates.",
+      "Full-text availability includes previously consulted remote full text. No PDF acquisition or rereading in Stage20H."
+    ],
+    "provenance": [
+      "PRV-4520007320291c4f",
+      "PRV-ccdb25a0badd2342"
+    ]
+  },
+  {
+    "paper_id": "PAP-47c058b191808bee",
+    "DOI": "10.3390/molecules28135004",
+    "title": "The Progress on Magnetic Material Thin Films Prepared Using Polymer-Assisted Deposition",
+    "publication_year": null,
+    "source_version": "repository",
+    "full_text_available": true,
+    "application": "Thin-film review",
+    "priority_class": "P3",
+    "P_level": "P3",
+    "notes": [
+      "Publication year is null when not explicitly structured in inputs; DOI digits were not used as publication dates.",
+      "Full-text availability includes previously consulted remote full text. No PDF acquisition or rereading in Stage20H."
+    ],
+    "provenance": [
+      "PRV-c09d301b21faa594",
+      "PRV-cf48f00dc6f97284",
+      "PRV-ffc03c0281543efe",
+      "PRV-5688f6a70b8d32a1"
+    ]
+  },
+  {
+    "paper_id": "PAP-fe434283811af200",
+    "DOI": "10.3390/molecules31172987",
+    "title": "4-Chlorophenol Removal Using BiFeO3/MoS2 Piezoelectric Photocatalytic Material Coupled with Peroxymonosulfate",
+    "publication_year": null,
+    "source_version": "repository",
+    "full_text_available": true,
+    "application": "Piezo-photocatalytic 4-chlorophenol degradation / PMS",
+    "priority_class": "P2",
+    "P_level": "P2",
+    "notes": [
+      "Publication year is null when not explicitly structured in inputs; DOI digits were not used as publication dates.",
+      "Full-text availability includes previously consulted remote full text. No PDF acquisition or rereading in Stage20H."
+    ],
+    "provenance": [
+      "PRV-d7364dfa71c02efc",
+      "PRV-481b0c779570e1a9",
+      "PRV-95a5eb50784890b2",
+      "PRV-fbda968d0c28253e"
+    ]
+  },
+  {
+    "paper_id": "PAP-f779eb5b1a2e625a",
+    "DOI": "10.3390/nano12060961",
+    "title": "Enhanced Performance of Carbon–Selenide Composite with La0.9Ce0.1NiO3 Perovskite Oxide for Outstanding Counter Electrodes in Platinum-Free Dye-Sensitized Solar Cells",
+    "publication_year": null,
+    "source_version": "repository",
+    "full_text_available": true,
+    "application": "DSSC counter-electrode triiodide reduction",
+    "priority_class": "P2",
+    "P_level": "P2",
+    "notes": [
+      "Publication year is null when not explicitly structured in inputs; DOI digits were not used as publication dates.",
+      "Full-text availability includes previously consulted remote full text. No PDF acquisition or rereading in Stage20H."
+    ],
+    "provenance": [
+      "PRV-89a40d1ef163321c",
+      "PRV-1d666f6db43ffe63",
+      "PRV-df044ddf76b3e502",
+      "PRV-b9381c953e7764f7",
+      "PRV-86af06d501307c2b"
+    ]
+  },
+  {
+    "paper_id": "PAP-81ddc60b034d88b8",
+    "DOI": "10.3390/photonics13070637",
+    "title": "Optimization of a LaF-Coupled Au/BaTiO3/WS2 SPR Sensor for Multi-Ion Heavy Metal Monitoring in Water: A Numerical Study",
+    "publication_year": null,
+    "source_version": "publisher",
+    "full_text_available": false,
+    "application": "Numerical SPR sensor (metadata)",
+    "priority_class": "P3",
+    "P_level": "P3",
+    "notes": [
+      "Publication year is null when not explicitly structured in inputs; DOI digits were not used as publication dates.",
+      "Full-text availability includes previously consulted remote full text. No PDF acquisition or rereading in Stage20H.",
+      {
+        "stage20e_non_target_disposition": {
+          "doi": "10.3390/photonics13070637",
+          "pair": "Au / BaTiO3 / WS2 optical stack (modeled)",
+          "label": "unknown",
+          "ChargeTransferClass": null,
+          "confidence": "unresolved",
+          "rationale": "Explicitly numerical optical sensor; no experimental photo-mechanism target. Non-target triage only, not a full-text adjudication.",
+          "provenance": {
+            "source_url": "https://www.mdpi.com/2304-6732/13/7/637",
+            "section": "availability / metadata only",
+            "access_record": "stage20e_acquisition.json#10.3390/photonics13070637",
+            "metadata_source_url": "https://www.mdpi.com/2304-6732/13/7"
+          },
+          "training_eligible_recommendation": false
+        }
+      }
+    ],
+    "provenance": [
+      "PRV-f0bb6e534bd9e611",
+      "PRV-b239e50c655905ac",
+      "PRV-258bd7abf7b58a9e",
+      "PRV-96e3bdc1b062060f",
+      "PRV-d8f7f10114f8d57e",
+      "PRV-f1b77b2607101912"
+    ]
+  }
+]

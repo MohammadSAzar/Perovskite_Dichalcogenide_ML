@@ -1,0 +1,376 @@
+{
+  "dataset_version": "0.1",
+  "completion_status": "complete",
+  "consolidation_mode": "No scientific readjudication; field-specific source precedence",
+  "papers_total": 22,
+  "papers_with_full_text": 21,
+  "samples_total": 36,
+  "pair_records_total": 28,
+  "P1_count": 4,
+  "P2_count": 15,
+  "P3_count": 3,
+  "count_basis": "P counts are paper-level. Mechanism/confidence/class counts are sample-or-reviewed-family level, including explicitly retained controls. No label replication across unadjudicated loadings.",
+  "mechanism_counts": {
+    "type_i": 2,
+    "type_ii": 1,
+    "type_iii": 0,
+    "z_scheme": 2,
+    "s_scheme": 1,
+    "schottky": 1,
+    "p_n": 0,
+    "other": 1,
+    "unknown": 28
+  },
+  "confidence_counts": {
+    "high": 0,
+    "medium": 8,
+    "low": 0,
+    "unresolved": 28
+  },
+  "ChargeTransferClass_counts": {
+    "mediated_recombination": 0,
+    "type_i": 2,
+    "type_ii": 1,
+    "type_iii": 0,
+    "pn": 0,
+    "schottky": 1,
+    "null": 32
+  },
+  "training_eligible_positive_count": 4,
+  "detailed_mechanism_positive_count": 8,
+  "pair_disagreement_count": 18,
+  "ternary_sample_positive_pair_unknown_count": 3,
+  "scope_uncertain_material_count": 3,
+  "records_with_missing_provenance": 0,
+  "records_with_source_inconsistencies": 27,
+  "human_adjudication_items": [
+    {
+      "item_id": "HUM-91d96b26223301fb",
+      "DOI": "10.1002/adfm.202008077",
+      "kind": "scope:SCOB",
+      "detail": "Retain source scope uncertainty for SrCoO2.5; no new inclusion decision.",
+      "needs_human_adjudication": false,
+      "provenance": [
+        "PRV-84c9b819edf39f57"
+      ],
+      "resolution_status": "resolved_by_explicit_researcher_decision",
+      "resolution_decision": "excluded_scope",
+      "resolution_rationale": "Retain SrCoO2.5 brownmillerite Ima2 as literature context only; exclude from primary ABO3 Materials Pipeline mapping because brownmillerite is outside the approved primary mapping scope.",
+      "resolution_authority": "Researcher instruction: Stage20H-B",
+      "resolution_date": "2026-10-20",
+      "resolution_scope": "Downstream mapping eligibility only; original scientific uncertainty/disagreement is preserved.",
+      "blocking": false,
+      "resolved_sample_id": "SAM-b5c95afe717e1e64",
+      "resolved_pair_ids": [
+        "PAIR-95ec59f7c4a584ac"
+      ]
+    },
+    {
+      "item_id": "HUM-e87f129c1f07eacb",
+      "DOI": "10.1002/adfm.202008077",
+      "kind": "scope:SFOB",
+      "detail": "Retain source scope uncertainty for SrFeO2.5; no new inclusion decision.",
+      "needs_human_adjudication": false,
+      "provenance": [
+        "PRV-d60faab300ec191c"
+      ],
+      "resolution_status": "resolved_by_explicit_researcher_decision",
+      "resolution_decision": "excluded_scope",
+      "resolution_rationale": "Retain SrFeO2.5 brownmillerite Iccm as literature context only; exclude from primary ABO3 Materials Pipeline mapping because brownmillerite is outside the approved primary mapping scope.",
+      "resolution_authority": "Researcher instruction: Stage20H-B",
+      "resolution_date": "2026-10-20",
+      "resolution_scope": "Downstream mapping eligibility only; original scientific uncertainty/disagreement is preserved.",
+      "blocking": false,
+      "resolved_sample_id": "SAM-6245a70c877a91bd",
+      "resolved_pair_ids": [
+        "PAIR-b9bf8e12a4daba52"
+      ]
+    },
+    {
+      "item_id": "HUM-981cb393fd95863b",
+      "DOI": "10.1021/acsaem.8b01365",
+      "kind": "scope:PBSCF",
+      "detail": "Retain source scope uncertainty for Pr0.5(Ba0.5Sr0.5)0.5Co0.8Fe0.2O3-delta; no new inclusion decision.",
+      "needs_human_adjudication": false,
+      "provenance": [
+        "PRV-2e2898497a6616b0"
+      ],
+      "resolution_status": "resolved_by_explicit_researcher_decision",
+      "resolution_decision": "holdout",
+      "resolution_rationale": "Retain PBSCF as comparator/context with its exact reported composition; hold out from primary mapping because structural eligibility/identity is insufficiently established. No structural identity is inferred.",
+      "resolution_authority": "Researcher instruction: Stage20H-B",
+      "resolution_date": "2026-10-20",
+      "resolution_scope": "Downstream mapping eligibility only; original scientific uncertainty/disagreement is preserved.",
+      "blocking": false,
+      "resolved_sample_id": "SAM-929ea92590603f75",
+      "resolved_pair_ids": [
+        "PAIR-4138f042d3f367a7"
+      ]
+    },
+    {
+      "item_id": "HUM-2356e498431ff7e7",
+      "DOI": "10.1002/adfm.202008077",
+      "kind": "source_inconsistencies",
+      "detail": "Source caveats retained; labels are not readjudicated. See the referenced final decision.",
+      "needs_human_adjudication": true,
+      "provenance": [
+        "PRV-1152661b53cf6f13"
+      ]
+    },
+    {
+      "item_id": "HUM-4d483f139aa6d5c8",
+      "DOI": "10.1002/adsr.202500024",
+      "kind": "source_inconsistencies",
+      "detail": "Source caveats retained; labels are not readjudicated. See the referenced final decision.",
+      "needs_human_adjudication": true,
+      "provenance": [
+        "PRV-51776cc5a1ad2379"
+      ]
+    },
+    {
+      "item_id": "HUM-2cee5bd51e0f769f",
+      "DOI": "10.1016/j.jallcom.2022.167948",
+      "kind": "source_inconsistencies",
+      "detail": "Source caveats retained; labels are not readjudicated. See the referenced final decision.",
+      "needs_human_adjudication": true,
+      "provenance": [
+        "PRV-79e21f204ca26912"
+      ]
+    },
+    {
+      "item_id": "HUM-0669ac083d8a05aa",
+      "DOI": "10.1016/j.jcis.2024.12.151",
+      "kind": "source_inconsistencies",
+      "detail": "Source caveats retained; labels are not readjudicated. See the referenced final decision.",
+      "needs_human_adjudication": true,
+      "provenance": [
+        "PRV-81ffff62068e3a22"
+      ]
+    },
+    {
+      "item_id": "HUM-0db1bec26e5ff153",
+      "DOI": "10.1016/j.jmat.2022.02.002",
+      "kind": "source_inconsistencies",
+      "detail": "Source caveats retained; labels are not readjudicated. See the referenced final decision.",
+      "needs_human_adjudication": true,
+      "provenance": [
+        "PRV-88c789b5d691c6ab"
+      ]
+    },
+    {
+      "item_id": "HUM-e6eeed09e9fcf9de",
+      "DOI": "10.1016/j.jphotochem.2026.117455",
+      "kind": "source_inconsistencies",
+      "detail": "Source caveats retained; labels are not readjudicated. See the referenced final decision.",
+      "needs_human_adjudication": true,
+      "provenance": [
+        "PRV-6413e31be5fd566d"
+      ]
+    },
+    {
+      "item_id": "HUM-c329fab9c0412b18",
+      "DOI": "10.1016/j.renene.2020.07.097",
+      "kind": "source_inconsistencies",
+      "detail": "Source caveats retained; labels are not readjudicated. See the referenced final decision.",
+      "needs_human_adjudication": true,
+      "provenance": [
+        "PRV-c59ab5a1f89c9d15"
+      ]
+    },
+    {
+      "item_id": "HUM-1b27fedf866eae99",
+      "DOI": "10.1021/acsaem.8b01365",
+      "kind": "source_inconsistencies",
+      "detail": "Source caveats retained; labels are not readjudicated. See the referenced final decision.",
+      "needs_human_adjudication": true,
+      "provenance": [
+        "PRV-c7d5fd00240efc0e"
+      ]
+    },
+    {
+      "item_id": "HUM-7455be3c4d668833",
+      "DOI": "10.1021/acsami.1c21425",
+      "kind": "source_inconsistencies",
+      "detail": "Source caveats retained; labels are not readjudicated. See the referenced final decision.",
+      "needs_human_adjudication": true,
+      "provenance": [
+        "PRV-c70f1e65081a1075"
+      ]
+    },
+    {
+      "item_id": "HUM-e797030dec7353a9",
+      "DOI": "10.1155/2020/4150439",
+      "kind": "source_inconsistencies",
+      "detail": "Source caveats retained; labels are not readjudicated. See the referenced final decision.",
+      "needs_human_adjudication": true,
+      "provenance": [
+        "PRV-d8f56b705d461ae1"
+      ]
+    },
+    {
+      "item_id": "HUM-37ad7ed53885f1e4",
+      "DOI": "10.1016/j.mseb.2021.115295",
+      "kind": "crosspaper_LFO_MoS2",
+      "detail": "Preserved accepted cross-paper disagreement; individual labels remain valid; no universal pair-level mechanism is inferred.",
+      "needs_human_adjudication": true,
+      "provenance": [
+        "PRV-636b5aa89d0b711d",
+        "PRV-251d16977c47dff4",
+        "PRV-3bd7c32d4784927a",
+        "PRV-08dc52c7f6fd58f5",
+        "PRV-52a1cc6547fc9e16",
+        "PRV-95ab58d5bec0b22c",
+        "PRV-f04b4e5ecd42062e",
+        "PRV-e476fb44d96633f6",
+        "PRV-79e21f204ca26912",
+        "PRV-16fcb65431069517",
+        "PRV-11e31e0bd9e028df",
+        "PRV-99b2437d9196ee67",
+        "PRV-d0f18d0973d70ac2",
+        "PRV-8cd60a894a744422",
+        "PRV-5193a294a988df55"
+      ]
+    },
+    {
+      "item_id": "HUM-279de9a99a0f3fa4",
+      "DOI": "10.1002/adsr.202500024",
+      "kind": "prior_disagreement",
+      "detail": "Existing source interpretation/identity disagreement remains in Stage20B/20D records; consolidation does not resolve it.",
+      "needs_human_adjudication": false,
+      "provenance": [
+        "PRV-bba83bf204b78eaa",
+        "PRV-08ccc7d0f9b5e15a",
+        "PRV-8cc9551e7752c81e",
+        "PRV-bc888675ff3e1551",
+        "PRV-28799f5ed70c3e93",
+        "PRV-51776cc5a1ad2379"
+      ],
+      "resolution_status": "resolved_by_explicit_researcher_decision",
+      "resolution_decision": "holdout",
+      "resolution_rationale": "Retain nominal LaFeO3/ReS2; hold out from structure-specific Materials Pipeline mapping. Cubic Pm-3m versus orthorhombic disagreement remains unresolved; neither structure is selected.",
+      "resolution_authority": "Researcher instruction: Stage20H-B",
+      "resolution_date": "2026-10-20",
+      "resolution_scope": "Downstream mapping eligibility only; original scientific uncertainty/disagreement is preserved.",
+      "blocking": false,
+      "resolved_sample_id": "SAM-a3dce6ef9bf8b715",
+      "resolved_pair_ids": [
+        "PAIR-63336a3c7a47c779"
+      ]
+    },
+    {
+      "item_id": "HUM-c04e8e1af06cb2c6",
+      "DOI": "10.1038/s42004-022-00707-2",
+      "kind": "prior_disagreement",
+      "detail": "Existing source interpretation/identity disagreement remains in Stage20B/20D records; consolidation does not resolve it.",
+      "needs_human_adjudication": true,
+      "provenance": [
+        "PRV-dbeded6b8038bf47",
+        "PRV-2711ce7d90fb8732",
+        "PRV-605091933a4e1d04",
+        "PRV-81e69a8dd6696b89",
+        "PRV-0c335ce4f93e769f",
+        "PRV-631c3293c29ab98c"
+      ]
+    },
+    {
+      "item_id": "HUM-b56cf5d1a12f070f",
+      "DOI": "10.3390/nano12060961",
+      "kind": "prior_disagreement",
+      "detail": "Existing source interpretation/identity disagreement remains in Stage20B/20D records; consolidation does not resolve it.",
+      "needs_human_adjudication": false,
+      "provenance": [
+        "PRV-89a40d1ef163321c",
+        "PRV-1d666f6db43ffe63",
+        "PRV-df044ddf76b3e502",
+        "PRV-b9381c953e7764f7",
+        "PRV-86af06d501307c2b"
+      ],
+      "resolution_status": "resolved_by_explicit_researcher_decision",
+      "resolution_decision": "holdout",
+      "resolution_rationale": "Retain exact nominal La0.9Ce0.1NiO3 and all components/caveats; hold out from primary mapping because the nominal oxide conflicts with the printed LiNO3 structural assignment. No silent correction or definitive structure is assigned.",
+      "resolution_authority": "Researcher instruction: Stage20H-B",
+      "resolution_date": "2026-10-20",
+      "resolution_scope": "Downstream mapping eligibility only; original scientific uncertainty/disagreement is preserved.",
+      "blocking": false,
+      "resolved_sample_id": "SAM-1e8ce7d1e85f734e",
+      "resolved_pair_ids": [
+        "PAIR-514503e2ce13fcbe"
+      ]
+    }
+  ],
+  "human_adjudication_items_count": 17,
+  "paper_only_P3_records": [
+    "PAP-79459020edec4054",
+    "PAP-47c058b191808bee",
+    "PAP-81ddc60b034d88b8"
+  ],
+  "limitations": [
+    "A/B-site fields left null unless explicitly captured; exact formulas and complete source snapshots remain available.",
+    "No extrapolation of paper-wide performance to individual variants; contextual bundles are explicitly scoped.",
+    "Provenance snapshots preserve superseded claims as history; use active_field_sources for current decisions.",
+    "Pair aggregation is conservative about unknown phase identity; nominal formula similarity does not establish identity.",
+    "Training eligibility is a confidence/scope recommendation; no ML execution, mapping or evaluation performed."
+  ],
+  "committed": false,
+  "pushed": false,
+  "validation": {
+    "IDs_enums_provenance_references": "passed",
+    "latest_source_labels_preserved": true,
+    "no_automatic_Z_S_ML_mapping": true,
+    "corrected_SrTiO3_MoS2_preserved": true,
+    "all_G_scope_records_preserved": true,
+    "Stage20A_G_JSON_hashes_unchanged": 29,
+    "credential_pattern_scan": "passed",
+    "outputs_ignored": true,
+    "branch": "main",
+    "HEAD": "464c6a5d5d00a65cdf22cad0689fffff30a5a71f",
+    "tracked_tree_clean": true,
+    "index_clean": true,
+    "origin_divergence": [
+      0,
+      0
+    ],
+    "untracked_audit_reports": 8,
+    "positive_label_active_fulltext_provenance": "passed"
+  },
+  "pair_disagreement_count_definition": "Includes source/interpretation disagreements, not only cross-paper conflicts.",
+  "crosspaper_disagreement_sample_ids": [
+    "SAM-0191e6d290a61f1c",
+    "SAM-5664c989677955f8",
+    "SAM-8a761b1a89b94a34"
+  ],
+  "human_adjudication_items_definition": "Retained scope uncertainties, source caveat follow-ups and cross-paper disagreement; these do not revoke researcher-approved sample labels.",
+  "freeze_status": "frozen_for_materials_pipeline",
+  "freeze_date": "2026-10-20",
+  "blocking_human_adjudication_items_remaining": 0,
+  "resolved_blocking_human_adjudication_items": [
+    "HUM-279de9a99a0f3fa4",
+    "HUM-91d96b26223301fb",
+    "HUM-981cb393fd95863b",
+    "HUM-b56cf5d1a12f070f",
+    "HUM-e87f129c1f07eacb"
+  ],
+  "nonblocking_human_adjudication_items": [
+    "HUM-2356e498431ff7e7",
+    "HUM-4d483f139aa6d5c8",
+    "HUM-2cee5bd51e0f769f",
+    "HUM-0669ac083d8a05aa",
+    "HUM-0db1bec26e5ff153",
+    "HUM-e6eeed09e9fcf9de",
+    "HUM-c329fab9c0412b18",
+    "HUM-1b27fedf866eae99",
+    "HUM-7455be3c4d668833",
+    "HUM-e797030dec7353a9",
+    "HUM-37ad7ed53885f1e4",
+    "HUM-c04e8e1af06cb2c6"
+  ],
+  "nonblocking_human_adjudication_items_count": 12,
+  "primary_mapping_decisions_recorded": {
+    "excluded_scope": 2,
+    "holdout": 3
+  },
+  "freeze_note": "All five blocking mapping decisions resolved by explicit researcher instruction. Remaining 12 items are nonblocking documented caveats. Existing scope/disagreement history and needs_human_adjudication flags on scientific records describe retained scientific uncertainty, not mapping freeze blockers. Mapping status is authoritative for these five decisions; no new eligibility is asserted for other records.",
+  "stage20h_b_mechanism_labels_changed": false,
+  "stage20h_b_ChargeTransferClass_changed": false,
+  "stage20h_b_confidence_changed": false
+}

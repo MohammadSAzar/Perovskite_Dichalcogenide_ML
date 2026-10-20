@@ -1,0 +1,1766 @@
+[
+  {
+    "pair_id": "PAIR-d8bb3b621e0459bf",
+    "oxide_identity": {
+      "formula_reported": "Ba0.95La0.05FeO3-delta",
+      "oxygen_deficiency": null,
+      "structure": "Comparator structure not independently established in supplied main manuscript",
+      "dopants": null,
+      "substitutions": null
+    },
+    "TMD_identity": {
+      "formula": "MoS2",
+      "phase": "MilledMoS2; individual comparator phase characterization in unavailableSI"
+    },
+    "identity_scope": "Exact reported identity/phase; unresolved identity is DOI-qualified. Not a universal composition-class equivalence.",
+    "supporting_sample_ids": [
+      "SAM-21c741b575fe0642"
+    ],
+    "supporting_DOIs": [
+      "10.1021/acsaem.8b01365"
+    ],
+    "reviewed_mechanism_labels_observed": [
+      "unknown"
+    ],
+    "direct_pair_labels_observed": [
+      "unknown"
+    ],
+    "curated_pair_mechanism_label": "unknown",
+    "curated_ChargeTransferClass": null,
+    "confidence": "unresolved",
+    "has_disagreement": true,
+    "disagreement_summary": [
+      []
+    ],
+    "related_crosspaper_sample_ids": [],
+    "evidence_summary": [
+      {
+        "sample_id": "SAM-21c741b575fe0642",
+        "sample_label": "unknown",
+        "pair_label": "unknown",
+        "rationale": {
+          "variant_rationale": "Comparator explicitly reported in same target paper; no direct-interface/topology extrapolation from LNO. CuO is non-ABO3; PBSCF structural inclusion requires verification.",
+          "paper_rationale": "Retain strong interfacial electrocatalytic coupling as P2 context. No supported semiconductor photo-carrier topology or barrier measurement distinguishes a named class; unknown is scoped to that labeling question, not a denial of coupling."
+        }
+      }
+    ],
+    "training_eligible": false,
+    "detailed_label_training_eligible": false,
+    "in_primary_ABO3_scope": true,
+    "provenance": [
+      "PRV-40427f915190fbd6",
+      "PRV-aa1f75774dabfce5",
+      "PRV-ddc470933ac5f9d6",
+      "PRV-fc8af7f4967bfbe7",
+      "PRV-4e864b1bfc1e809f",
+      "PRV-612f05b63b9090a6",
+      "PRV-278ba6e9459b6aee",
+      "PRV-c7d5fd00240efc0e",
+      "PRV-ec1981ac1a4c4643",
+      "PRV-2e2898497a6616b0",
+      "PRV-6381d6078f313d1c"
+    ],
+    "needs_human_adjudication": true
+  },
+  {
+    "pair_id": "PAIR-f118e68ca679e739",
+    "oxide_identity": {
+      "formula_reported": "BaTiO3",
+      "oxygen_deficiency": null,
+      "structure": null,
+      "dopants": null,
+      "substitutions": null
+    },
+    "TMD_identity": {
+      "formula": "ReS2",
+      "phase": "Distorted-1T triclinic ReS2 assigned by authors; metallic interpretation evaluated as part of the bundle, not inferred from phase name alone"
+    },
+    "identity_scope": "Exact reported identity/phase; unresolved identity is DOI-qualified. Not a universal composition-class equivalence.",
+    "supporting_sample_ids": [
+      "SAM-4c258bf277933e50"
+    ],
+    "supporting_DOIs": [
+      "10.1002/adma.202202508"
+    ],
+    "reviewed_mechanism_labels_observed": [
+      "schottky"
+    ],
+    "direct_pair_labels_observed": [
+      "schottky"
+    ],
+    "curated_pair_mechanism_label": "schottky",
+    "curated_ChargeTransferClass": "schottky",
+    "confidence": "medium",
+    "has_disagreement": false,
+    "disagreement_summary": [],
+    "related_crosspaper_sample_ids": [],
+    "evidence_summary": [
+      {
+        "sample_id": "SAM-4c258bf277933e50",
+        "sample_label": "schottky",
+        "pair_label": "schottky",
+        "rationale": "Recommend Schottky at medium confidence for this specific contact under the calibrated literature standard. The main-text convergent experimental/computational bundle provides meaningful support beyond the author diagram. Missing quantitative barrier and isolated-phase metallicity verification reduces confidence rather than automatically imposing unknown. This does not establish universal metallicity of distorted-1T ReS2."
+      }
+    ],
+    "training_eligible": true,
+    "detailed_label_training_eligible": true,
+    "in_primary_ABO3_scope": true,
+    "provenance": [
+      "PRV-4d58b91ad21b1de6",
+      "PRV-308b3314e1e33222",
+      "PRV-783ec7412a4f4181",
+      "PRV-635cfed072c38fd3"
+    ],
+    "needs_human_adjudication": false
+  },
+  {
+    "pair_id": "PAIR-cd3784c3e2567e54",
+    "oxide_identity": {
+      "formula_reported": "BaTiO3",
+      "oxygen_deficiency": null,
+      "structure": null,
+      "dopants": "No intentional dopant specified; no parent substitution inferred",
+      "substitutions": null
+    },
+    "TMD_identity": {
+      "formula": "WS2",
+      "phase": "Hexagonal WS2 XRD PDF87-2417 and microscopy"
+    },
+    "identity_scope": "Exact reported identity/phase; unresolved identity is DOI-qualified. Not a universal composition-class equivalence.",
+    "supporting_sample_ids": [
+      "SAM-da7237df86c9efe2"
+    ],
+    "supporting_DOIs": [
+      "10.1038/s42004-022-00707-2"
+    ],
+    "reviewed_mechanism_labels_observed": [
+      "unknown"
+    ],
+    "direct_pair_labels_observed": [
+      "unknown"
+    ],
+    "curated_pair_mechanism_label": "unknown",
+    "curated_ChargeTransferClass": null,
+    "confidence": "unresolved",
+    "has_disagreement": true,
+    "disagreement_summary": [
+      [
+        "KEEP_UNKNOWN: VB-XPS and derived bands support interaction but published W XPS direction conflicts with fitted labels; corrected Ba shifts are small/mixed. Genuine directional ambiguity remains, not a demand for operando imaging."
+      ]
+    ],
+    "related_crosspaper_sample_ids": [],
+    "evidence_summary": [
+      {
+        "sample_id": "SAM-da7237df86c9efe2",
+        "sample_label": "unknown",
+        "pair_label": "unknown",
+        "rationale": "KEEP_UNKNOWN: VB-XPS and derived bands support interaction but published W XPS direction conflicts with fitted labels; corrected Ba shifts are small/mixed. Genuine directional ambiguity remains, not a demand for operando imaging."
+      }
+    ],
+    "training_eligible": false,
+    "detailed_label_training_eligible": false,
+    "in_primary_ABO3_scope": true,
+    "provenance": [
+      "PRV-dbeded6b8038bf47",
+      "PRV-2711ce7d90fb8732",
+      "PRV-605091933a4e1d04",
+      "PRV-81e69a8dd6696b89",
+      "PRV-0c335ce4f93e769f",
+      "PRV-631c3293c29ab98c"
+    ],
+    "needs_human_adjudication": false
+  },
+  {
+    "pair_id": "PAIR-a43efbb2223c2679",
+    "oxide_identity": {
+      "formula_reported": "BiFeO3",
+      "oxygen_deficiency": null,
+      "structure": "BiFeO3 indexed to JCPDS86-1518",
+      "dopants": "No intentional dopant reported",
+      "substitutions": null
+    },
+    "TMD_identity": {
+      "formula": "MoS2",
+      "phase": "layered MoS2, JCPDS37-1492, (002) at 14.40 degrees, 0.62 nm layers; no phase-fraction determination"
+    },
+    "identity_scope": "Exact reported identity/phase; unresolved identity is DOI-qualified. Not a universal composition-class equivalence.",
+    "supporting_sample_ids": [
+      "SAM-0f250b52787c7c37"
+    ],
+    "supporting_DOIs": [
+      "10.1016/j.jcis.2024.12.151"
+    ],
+    "reviewed_mechanism_labels_observed": [
+      "s_scheme"
+    ],
+    "direct_pair_labels_observed": [
+      "unknown"
+    ],
+    "curated_pair_mechanism_label": "unknown",
+    "curated_ChargeTransferClass": null,
+    "confidence": "unresolved",
+    "has_disagreement": true,
+    "disagreement_summary": [
+      [
+        "Mott-Schottky prose p10 gives BFO -0.12 and MoS2 +0.60 eV versus Ag/AgCl; Fig.7d,f labels +0.12 and -0.60. Do not overwrite either.",
+        "Prose conversion using +0.197 does not yield its reported NHE values from its prose inputs; figure inputs approximately yield 0.32/0.05/-0.40. Reference/pH wording also requires caution.",
+        "Carrier-route prose says MoS2 VB holes combine with holes in Bi2S3 CB. Fig.7h depicts electron-hole recombination; preserve textual error rather than claim an observed trajectory.",
+        "XPS Bi-O/Bi-S peak assignments and Fig.2 caption have inconsistent wording; use component-resolved figure and qualitative shifts with caution."
+      ]
+    ],
+    "related_crosspaper_sample_ids": [],
+    "evidence_summary": [
+      {
+        "sample_id": "SAM-0f250b52787c7c37",
+        "sample_label": "s_scheme",
+        "pair_label": "unknown",
+        "rationale": {
+          "sample_rationale": "Sequential interfaces, light-dependent core-level shifts, band diagram, EPR and transport/piezoelectric measurements coherently support the ternary S-scheme at medium confidence. Figure values support the reported band ordering but prose/sign/reference errors and carrier-wording errors preclude high confidence. This is a scoped literature recommendation, not proof of a direct BFO/MoS2 pathway.",
+          "pair_rationale": "Bi2S3 bridges the resolved interfaces. No independently established direct BFO/MoS2 carrier pathway; absence of demonstration is not proof no incidental contact exists."
+        }
+      }
+    ],
+    "training_eligible": false,
+    "detailed_label_training_eligible": false,
+    "in_primary_ABO3_scope": true,
+    "provenance": [
+      "PRV-0a65ad5dee15274f",
+      "PRV-f6dfb702e9d2b6a8",
+      "PRV-8eb2cfebc85fd89d",
+      "PRV-59e04f3a6e4c333a",
+      "PRV-81ffff62068e3a22",
+      "PRV-1884c9eebb5adeae"
+    ],
+    "needs_human_adjudication": true
+  },
+  {
+    "pair_id": "PAIR-ca2c2208309c576d",
+    "oxide_identity": {
+      "formula_reported": "BiFeO3",
+      "oxygen_deficiency": null,
+      "structure": "rhombohedral BiFeO3; JCPDS86-1518",
+      "dopants": "No intentional dopant reported",
+      "substitutions": null
+    },
+    "TMD_identity": {
+      "formula": "MoS2",
+      "phase": "hexagonal 2H-MoS2 explicitly identified; JCPDS37-1492"
+    },
+    "identity_scope": "Exact reported identity/phase; unresolved identity is DOI-qualified. Not a universal composition-class equivalence.",
+    "supporting_sample_ids": [
+      "SAM-24f59d2e3ba16ada"
+    ],
+    "supporting_DOIs": [
+      "10.1016/j.jphotochem.2026.117455"
+    ],
+    "reviewed_mechanism_labels_observed": [
+      "z_scheme"
+    ],
+    "direct_pair_labels_observed": [
+      "z_scheme"
+    ],
+    "curated_pair_mechanism_label": "z_scheme",
+    "curated_ChargeTransferClass": null,
+    "confidence": "medium",
+    "has_disagreement": true,
+    "disagreement_summary": [
+      [
+        "Ratio basis conflict: abstract says molar 1:3; methods use mass ratios. Both retained, no conversion or selection.",
+        "Imported BFO band separation (2.54-0.31=2.23 eV) differs from measured 2.18 eV optical gap; not presented as a new sample-specific band measurement."
+      ]
+    ],
+    "related_crosspaper_sample_ids": [],
+    "evidence_summary": [
+      {
+        "sample_id": "SAM-24f59d2e3ba16ada",
+        "sample_label": "z_scheme",
+        "pair_label": "z_scheme",
+        "rationale": {
+          "sample_rationale": "The real binary interface, phase identification, improved transport and piezoresponse, reactive-species evidence and coherent redox-retaining carrier route jointly support a medium-confidence literature Z-scheme recommendation. Imported bands and PMS-derived alternative ROS prevent high confidence; this is not definitive proof and not a schematic-only decision.",
+          "pair_rationale": "Binary sample and direct pair coincide; medium Z-scheme recommendation is restricted to this PMS/piezo-photocatalytic sample and conditions."
+        }
+      }
+    ],
+    "training_eligible": false,
+    "detailed_label_training_eligible": true,
+    "in_primary_ABO3_scope": true,
+    "provenance": [
+      "PRV-9181ec2e55d3710d",
+      "PRV-6088979780e22853",
+      "PRV-2d2e2d8f3e4d2533",
+      "PRV-9535242ad113dd29",
+      "PRV-6413e31be5fd566d",
+      "PRV-9e4a43f1c0ebbbef"
+    ],
+    "needs_human_adjudication": true
+  },
+  {
+    "pair_id": "PAIR-88bbbb72e8577ecc",
+    "oxide_identity": {
+      "formula_reported": "BiFeO3",
+      "oxygen_deficiency": null,
+      "structure": null,
+      "dopants": null,
+      "substitutions": null
+    },
+    "TMD_identity": {
+      "formula": "MoS2",
+      "phase": null
+    },
+    "identity_scope": "Exact reported identity/phase; unresolved identity is DOI-qualified. Not a universal composition-class equivalence.",
+    "supporting_sample_ids": [
+      "SAM-3686cd2e2407cc2c"
+    ],
+    "supporting_DOIs": [
+      "10.3390/molecules31172987"
+    ],
+    "reviewed_mechanism_labels_observed": [
+      "unknown"
+    ],
+    "direct_pair_labels_observed": [
+      "unknown"
+    ],
+    "curated_pair_mechanism_label": "unknown",
+    "curated_ChargeTransferClass": null,
+    "confidence": "unresolved",
+    "has_disagreement": false,
+    "disagreement_summary": [],
+    "related_crosspaper_sample_ids": [],
+    "evidence_summary": [
+      {
+        "sample_id": "SAM-3686cd2e2407cc2c",
+        "sample_label": "unknown",
+        "pair_label": "unknown",
+        "rationale": "KEEP_UNKNOWN: interface/bands inherited from reference19, reactive-species tests in PMS system and schematic do not distinguish routes. Molecular pollutant DFT is not interface band evidence."
+      }
+    ],
+    "training_eligible": false,
+    "detailed_label_training_eligible": false,
+    "in_primary_ABO3_scope": true,
+    "provenance": [
+      "PRV-d7364dfa71c02efc",
+      "PRV-481b0c779570e1a9",
+      "PRV-95a5eb50784890b2",
+      "PRV-fbda968d0c28253e"
+    ],
+    "needs_human_adjudication": false
+  },
+  {
+    "pair_id": "PAIR-9c3e3be17b2818f6",
+    "oxide_identity": {
+      "formula_reported": "Co-doped LaFeO3",
+      "oxygen_deficiency": null,
+      "structure": null,
+      "dopants": "Co: nominal Co/Fe 2%; ICP Co relative to Fe approximately 2.3%",
+      "substitutions": "Co doping; do not invent normalized site occupancy"
+    },
+    "TMD_identity": {
+      "formula": "MoS2",
+      "phase": "2H-MoS2 subinterface within mixed 1T/2H composite"
+    },
+    "identity_scope": "Exact reported identity/phase; unresolved identity is DOI-qualified. Not a universal composition-class equivalence.",
+    "supporting_sample_ids": [
+      "SAM-8edf7c1c74fa5b10"
+    ],
+    "supporting_DOIs": [
+      "10.1002/adfm.202512082"
+    ],
+    "reviewed_mechanism_labels_observed": [
+      "type_ii"
+    ],
+    "direct_pair_labels_observed": [
+      "type_ii"
+    ],
+    "curated_pair_mechanism_label": "type_ii",
+    "curated_ChargeTransferClass": "type_ii",
+    "confidence": "medium",
+    "has_disagreement": false,
+    "disagreement_summary": [],
+    "related_crosspaper_sample_ids": [],
+    "evidence_summary": [
+      {
+        "sample_id": "SAM-8edf7c1c74fa5b10",
+        "sample_label": "type_ii",
+        "pair_label": "type_ii",
+        "rationale": "Recommend Type-II at medium confidence for the Co-LFO/semiconducting-2H transport subinterface. p-n describes its junction polarity and is retained as context, not an alternative hybrid enum. Metallic 1T and surface-state/spillover pathways prevent treating the whole architecture as a pure two-component semiconductor system. The electronic ordering plus multiple carrier probes supports Type-II without requiring direct carrier imaging."
+      }
+    ],
+    "training_eligible": true,
+    "detailed_label_training_eligible": true,
+    "in_primary_ABO3_scope": true,
+    "provenance": [
+      "PRV-f363208732459fa1",
+      "PRV-dfe57ddb2bf5fd36",
+      "PRV-d17260f7dbbbaea7",
+      "PRV-e7bfb6318ec7d881"
+    ],
+    "needs_human_adjudication": false
+  },
+  {
+    "pair_id": "PAIR-257cac549d398bcb",
+    "oxide_identity": {
+      "formula_reported": "La0.5Sr0.5CoO3−δ",
+      "oxygen_deficiency": "delta not numerically resolved",
+      "structure": null,
+      "dopants": null,
+      "substitutions": "Sr substitution retained"
+    },
+    "TMD_identity": {
+      "formula": "MoSe2",
+      "phase": "Local 2H-to-1T transition from XPS/TEM; do not generalize to complete conversion"
+    },
+    "identity_scope": "Exact reported identity/phase; unresolved identity is DOI-qualified. Not a universal composition-class equivalence.",
+    "supporting_sample_ids": [
+      "SAM-08ee4f01de3042dc"
+    ],
+    "supporting_DOIs": [
+      "10.1038/s41467-019-09339-y"
+    ],
+    "reviewed_mechanism_labels_observed": [
+      "unknown"
+    ],
+    "direct_pair_labels_observed": [
+      "unknown"
+    ],
+    "curated_pair_mechanism_label": "unknown",
+    "curated_ChargeTransferClass": null,
+    "confidence": "unresolved",
+    "has_disagreement": false,
+    "disagreement_summary": [],
+    "related_crosspaper_sample_ids": [],
+    "evidence_summary": [
+      {
+        "sample_id": "SAM-08ee4f01de3042dc",
+        "sample_label": "unknown",
+        "pair_label": "unknown",
+        "rationale": "KEEP_UNKNOWN: strong UPS/XPS/Bader/PDOS support equilibrium LSC-to-MoSe2 electronic redistribution and local phase transition. They do not establish a named Type-I/II/Schottky topology or an illuminated pathway; electrocatalytic evidence remains valuable P2, not discarded."
+      }
+    ],
+    "training_eligible": false,
+    "detailed_label_training_eligible": false,
+    "in_primary_ABO3_scope": true,
+    "provenance": [
+      "PRV-ed92eff7cff22fb6",
+      "PRV-f0571ffd6a783d0c",
+      "PRV-7074edd1e9c075b1",
+      "PRV-5a14a940690b01c5",
+      "PRV-08869441a9f74a12"
+    ],
+    "needs_human_adjudication": false
+  },
+  {
+    "pair_id": "PAIR-514503e2ce13fcbe",
+    "oxide_identity": {
+      "formula_reported": "La0.9Ce0.1NiO3",
+      "oxygen_deficiency": null,
+      "structure": null,
+      "dopants": "Ce0.1",
+      "substitutions": "Ce for La"
+    },
+    "TMD_identity": {
+      "formula": "CoSe2",
+      "phase": null
+    },
+    "identity_scope": "Exact reported identity/phase; unresolved identity is DOI-qualified. Not a universal composition-class equivalence.",
+    "supporting_sample_ids": [
+      "SAM-1e8ce7d1e85f734e"
+    ],
+    "supporting_DOIs": [
+      "10.3390/nano12060961"
+    ],
+    "reviewed_mechanism_labels_observed": [
+      "unknown"
+    ],
+    "direct_pair_labels_observed": [
+      "unknown"
+    ],
+    "curated_pair_mechanism_label": "unknown",
+    "curated_ChargeTransferClass": null,
+    "confidence": "unresolved",
+    "has_disagreement": true,
+    "disagreement_summary": [
+      [
+        "KEEP_UNKNOWN: unresolved LiNO3 versus nominal Ce-substituted LaNiO3 assignment and multicomponent counterelectrode prevent isolating an oxide/TMD transfer class."
+      ]
+    ],
+    "related_crosspaper_sample_ids": [],
+    "evidence_summary": [
+      {
+        "sample_id": "SAM-1e8ce7d1e85f734e",
+        "sample_label": "unknown",
+        "pair_label": "unknown",
+        "rationale": "KEEP_UNKNOWN: unresolved LiNO3 versus nominal Ce-substituted LaNiO3 assignment and multicomponent counterelectrode prevent isolating an oxide/TMD transfer class."
+      }
+    ],
+    "training_eligible": false,
+    "detailed_label_training_eligible": false,
+    "in_primary_ABO3_scope": true,
+    "provenance": [
+      "PRV-89a40d1ef163321c",
+      "PRV-1d666f6db43ffe63",
+      "PRV-df044ddf76b3e502",
+      "PRV-b9381c953e7764f7",
+      "PRV-86af06d501307c2b"
+    ],
+    "needs_human_adjudication": false,
+    "primary_mapping_status": "holdout",
+    "primary_mapping_reason": "Retain exact nominal La0.9Ce0.1NiO3 and all components/caveats; hold out from primary mapping because the nominal oxide conflicts with the printed LiNO3 structural assignment. No silent correction or definitive structure is assigned.",
+    "primary_mapping_decision_item_id": "HUM-b56cf5d1a12f070f"
+  },
+  {
+    "pair_id": "PAIR-1efe0dd266614770",
+    "oxide_identity": {
+      "formula_reported": "LaCoO3",
+      "oxygen_deficiency": "No numerical oxygen deficiency reported",
+      "structure": "rhombohedral",
+      "dopants": "None intentionally reported",
+      "substitutions": null
+    },
+    "TMD_identity": {
+      "formula": "MoS2",
+      "phase": "1T-dominant,2H present"
+    },
+    "identity_scope": "Exact reported identity/phase; unresolved identity is DOI-qualified. Not a universal composition-class equivalence.",
+    "supporting_sample_ids": [
+      "SAM-0c393e8350708ad4"
+    ],
+    "supporting_DOIs": [
+      "10.1021/acsami.1c21425"
+    ],
+    "reviewed_mechanism_labels_observed": [
+      "unknown"
+    ],
+    "direct_pair_labels_observed": [
+      "unknown"
+    ],
+    "curated_pair_mechanism_label": "unknown",
+    "curated_ChargeTransferClass": null,
+    "confidence": "unresolved",
+    "has_disagreement": false,
+    "disagreement_summary": [],
+    "related_crosspaper_sample_ids": [],
+    "evidence_summary": [
+      {
+        "sample_id": "SAM-0c393e8350708ad4",
+        "sample_label": "unknown",
+        "pair_label": "unknown",
+        "rationale": {
+          "variant_rationale": "Metallic1T content alone does not establish Schottky contact. Strong catalytic synergy and Co redistribution are supported, but no band/barrier or illuminated topology selects a recognized transfer label. Keep unknown; no automatic conversion from catalytic reaction steps. Detailed composite characterization is forMoS2-4; do not generalize atomic interface certainty.",
+          "paper_rationale": "Metallic1T content alone does not establish Schottky contact. Strong catalytic synergy and Co redistribution are supported, but no band/barrier or illuminated topology selects a recognized transfer label. Keep unknown; no automatic conversion from catalytic reaction steps."
+        }
+      }
+    ],
+    "training_eligible": false,
+    "detailed_label_training_eligible": false,
+    "in_primary_ABO3_scope": true,
+    "provenance": [
+      "PRV-87133a20bf78e139",
+      "PRV-1b8851cf1ee0b8f6",
+      "PRV-bfd651668e1a881a",
+      "PRV-099e38bf01b6fa6d",
+      "PRV-ac9fe069c97cc9de",
+      "PRV-703e24d4f3ad2b78",
+      "PRV-b1ca23f60c3c8ad9",
+      "PRV-c70f1e65081a1075",
+      "PRV-8ded3f683ddc0d0a",
+      "PRV-d54616a4cd9d14e6",
+      "PRV-5bea6d1486e1a621",
+      "PRV-7a9cb45fab1e574f",
+      "PRV-3f2f0149f9380877",
+      "PRV-efd7865d10dc7d95"
+    ],
+    "needs_human_adjudication": true
+  },
+  {
+    "pair_id": "PAIR-1a80f43ea86f9891",
+    "oxide_identity": {
+      "formula_reported": "LaCoO3",
+      "oxygen_deficiency": "No numerical oxygen deficiency reported",
+      "structure": "rhombohedral",
+      "dopants": "None intentionally reported",
+      "substitutions": null
+    },
+    "TMD_identity": {
+      "formula": "MoS2",
+      "phase": "2H-dominant,residual1T"
+    },
+    "identity_scope": "Exact reported identity/phase; unresolved identity is DOI-qualified. Not a universal composition-class equivalence.",
+    "supporting_sample_ids": [
+      "SAM-53328bf8713be706"
+    ],
+    "supporting_DOIs": [
+      "10.1021/acsami.1c21425"
+    ],
+    "reviewed_mechanism_labels_observed": [
+      "unknown"
+    ],
+    "direct_pair_labels_observed": [
+      "unknown"
+    ],
+    "curated_pair_mechanism_label": "unknown",
+    "curated_ChargeTransferClass": null,
+    "confidence": "unresolved",
+    "has_disagreement": false,
+    "disagreement_summary": [],
+    "related_crosspaper_sample_ids": [],
+    "evidence_summary": [
+      {
+        "sample_id": "SAM-53328bf8713be706",
+        "sample_label": "unknown",
+        "pair_label": "unknown",
+        "rationale": {
+          "variant_rationale": "Metallic1T content alone does not establish Schottky contact. Strong catalytic synergy and Co redistribution are supported, but no band/barrier or illuminated topology selects a recognized transfer label. Keep unknown; no automatic conversion from catalytic reaction steps. Detailed composite characterization is forMoS2-4; do not generalize atomic interface certainty.",
+          "paper_rationale": "Metallic1T content alone does not establish Schottky contact. Strong catalytic synergy and Co redistribution are supported, but no band/barrier or illuminated topology selects a recognized transfer label. Keep unknown; no automatic conversion from catalytic reaction steps."
+        }
+      }
+    ],
+    "training_eligible": false,
+    "detailed_label_training_eligible": false,
+    "in_primary_ABO3_scope": true,
+    "provenance": [
+      "PRV-87133a20bf78e139",
+      "PRV-1b8851cf1ee0b8f6",
+      "PRV-bfd651668e1a881a",
+      "PRV-099e38bf01b6fa6d",
+      "PRV-ac9fe069c97cc9de",
+      "PRV-703e24d4f3ad2b78",
+      "PRV-b1ca23f60c3c8ad9",
+      "PRV-c70f1e65081a1075",
+      "PRV-8ded3f683ddc0d0a",
+      "PRV-d54616a4cd9d14e6",
+      "PRV-5bea6d1486e1a621",
+      "PRV-7a9cb45fab1e574f",
+      "PRV-3f2f0149f9380877",
+      "PRV-efd7865d10dc7d95"
+    ],
+    "needs_human_adjudication": true
+  },
+  {
+    "pair_id": "PAIR-27a9dbf2939a1d54",
+    "oxide_identity": {
+      "formula_reported": "LaCoO3",
+      "oxygen_deficiency": "No numerical oxygen deficiency reported",
+      "structure": "rhombohedral",
+      "dopants": "None intentionally reported",
+      "substitutions": null
+    },
+    "TMD_identity": {
+      "formula": "MoS2",
+      "phase": "Mixed/transition; fraction and dominance not quantified"
+    },
+    "identity_scope": "Exact reported identity/phase; unresolved identity is DOI-qualified. Not a universal composition-class equivalence.",
+    "supporting_sample_ids": [
+      "SAM-227e8966aab3a102",
+      "SAM-fd7a73cf1736ed61"
+    ],
+    "supporting_DOIs": [
+      "10.1021/acsami.1c21425"
+    ],
+    "reviewed_mechanism_labels_observed": [
+      "unknown"
+    ],
+    "direct_pair_labels_observed": [
+      "unknown"
+    ],
+    "curated_pair_mechanism_label": "unknown",
+    "curated_ChargeTransferClass": null,
+    "confidence": "unresolved",
+    "has_disagreement": false,
+    "disagreement_summary": [],
+    "related_crosspaper_sample_ids": [],
+    "evidence_summary": [
+      {
+        "sample_id": "SAM-227e8966aab3a102",
+        "sample_label": "unknown",
+        "pair_label": "unknown",
+        "rationale": {
+          "variant_rationale": "Metallic1T content alone does not establish Schottky contact. Strong catalytic synergy and Co redistribution are supported, but no band/barrier or illuminated topology selects a recognized transfer label. Keep unknown; no automatic conversion from catalytic reaction steps. Detailed composite characterization is forMoS2-4; do not generalize atomic interface certainty.",
+          "paper_rationale": "Metallic1T content alone does not establish Schottky contact. Strong catalytic synergy and Co redistribution are supported, but no band/barrier or illuminated topology selects a recognized transfer label. Keep unknown; no automatic conversion from catalytic reaction steps."
+        }
+      },
+      {
+        "sample_id": "SAM-fd7a73cf1736ed61",
+        "sample_label": "unknown",
+        "pair_label": "unknown",
+        "rationale": {
+          "variant_rationale": "Metallic1T content alone does not establish Schottky contact. Strong catalytic synergy and Co redistribution are supported, but no band/barrier or illuminated topology selects a recognized transfer label. Keep unknown; no automatic conversion from catalytic reaction steps. Detailed composite characterization is forMoS2-4; do not generalize atomic interface certainty.",
+          "paper_rationale": "Metallic1T content alone does not establish Schottky contact. Strong catalytic synergy and Co redistribution are supported, but no band/barrier or illuminated topology selects a recognized transfer label. Keep unknown; no automatic conversion from catalytic reaction steps."
+        }
+      }
+    ],
+    "training_eligible": false,
+    "detailed_label_training_eligible": false,
+    "in_primary_ABO3_scope": true,
+    "provenance": [
+      "PRV-87133a20bf78e139",
+      "PRV-1b8851cf1ee0b8f6",
+      "PRV-bfd651668e1a881a",
+      "PRV-099e38bf01b6fa6d",
+      "PRV-ac9fe069c97cc9de",
+      "PRV-703e24d4f3ad2b78",
+      "PRV-b1ca23f60c3c8ad9",
+      "PRV-c70f1e65081a1075",
+      "PRV-8ded3f683ddc0d0a",
+      "PRV-d54616a4cd9d14e6",
+      "PRV-5bea6d1486e1a621",
+      "PRV-7a9cb45fab1e574f",
+      "PRV-3f2f0149f9380877",
+      "PRV-efd7865d10dc7d95"
+    ],
+    "needs_human_adjudication": true
+  },
+  {
+    "pair_id": "PAIR-9c9ed8413b9c0612",
+    "oxide_identity": {
+      "formula_reported": "LaCoO3",
+      "oxygen_deficiency": "No numerical oxygen deficiency reported",
+      "structure": "rhombohedral",
+      "dopants": "None intentionally reported",
+      "substitutions": null
+    },
+    "TMD_identity": {
+      "formula": "MoS2",
+      "phase": "MoS2 phase identity for this ratio optimization not resolved from main text"
+    },
+    "identity_scope": "Exact reported identity/phase; unresolved identity is DOI-qualified. Not a universal composition-class equivalence.",
+    "supporting_sample_ids": [
+      "SAM-e54e1a077a57bbbe",
+      "SAM-10ad1c82a8a072f1",
+      "SAM-38c50b7744062bf3"
+    ],
+    "supporting_DOIs": [
+      "10.1021/acsami.1c21425"
+    ],
+    "reviewed_mechanism_labels_observed": [
+      "unknown"
+    ],
+    "direct_pair_labels_observed": [
+      "unknown"
+    ],
+    "curated_pair_mechanism_label": "unknown",
+    "curated_ChargeTransferClass": null,
+    "confidence": "unresolved",
+    "has_disagreement": false,
+    "disagreement_summary": [],
+    "related_crosspaper_sample_ids": [],
+    "evidence_summary": [
+      {
+        "sample_id": "SAM-e54e1a077a57bbbe",
+        "sample_label": "unknown",
+        "pair_label": "unknown",
+        "rationale": {
+          "variant_rationale": "Reported ratio screen; do not invent full phase-by-loading Cartesian product. No named topology.",
+          "paper_rationale": "Metallic1T content alone does not establish Schottky contact. Strong catalytic synergy and Co redistribution are supported, but no band/barrier or illuminated topology selects a recognized transfer label. Keep unknown; no automatic conversion from catalytic reaction steps."
+        }
+      },
+      {
+        "sample_id": "SAM-10ad1c82a8a072f1",
+        "sample_label": "unknown",
+        "pair_label": "unknown",
+        "rationale": {
+          "variant_rationale": "Reported ratio screen; do not invent full phase-by-loading Cartesian product. No named topology.",
+          "paper_rationale": "Metallic1T content alone does not establish Schottky contact. Strong catalytic synergy and Co redistribution are supported, but no band/barrier or illuminated topology selects a recognized transfer label. Keep unknown; no automatic conversion from catalytic reaction steps."
+        }
+      },
+      {
+        "sample_id": "SAM-38c50b7744062bf3",
+        "sample_label": "unknown",
+        "pair_label": "unknown",
+        "rationale": {
+          "variant_rationale": "Reported ratio screen; do not invent full phase-by-loading Cartesian product. No named topology.",
+          "paper_rationale": "Metallic1T content alone does not establish Schottky contact. Strong catalytic synergy and Co redistribution are supported, but no band/barrier or illuminated topology selects a recognized transfer label. Keep unknown; no automatic conversion from catalytic reaction steps."
+        }
+      }
+    ],
+    "training_eligible": false,
+    "detailed_label_training_eligible": false,
+    "in_primary_ABO3_scope": true,
+    "provenance": [
+      "PRV-87133a20bf78e139",
+      "PRV-1b8851cf1ee0b8f6",
+      "PRV-bfd651668e1a881a",
+      "PRV-099e38bf01b6fa6d",
+      "PRV-ac9fe069c97cc9de",
+      "PRV-703e24d4f3ad2b78",
+      "PRV-b1ca23f60c3c8ad9",
+      "PRV-c70f1e65081a1075",
+      "PRV-8ded3f683ddc0d0a",
+      "PRV-d54616a4cd9d14e6",
+      "PRV-5bea6d1486e1a621",
+      "PRV-7a9cb45fab1e574f",
+      "PRV-3f2f0149f9380877",
+      "PRV-efd7865d10dc7d95"
+    ],
+    "needs_human_adjudication": true
+  },
+  {
+    "pair_id": "PAIR-28dde0941ba25b9f",
+    "oxide_identity": {
+      "formula_reported": "LaFeO3",
+      "oxygen_deficiency": null,
+      "structure": "LaFeO3 perovskite; JCPDS37-1493",
+      "dopants": "No intentional dopant reported",
+      "substitutions": null
+    },
+    "TMD_identity": {
+      "formula": "MoS2",
+      "phase": "MoS2 indexed to JCPDS37-1492 and (002)/(100)/(103)/(110); no independent polytype-fraction determination"
+    },
+    "identity_scope": "Exact reported identity/phase; unresolved identity is DOI-qualified. Not a universal composition-class equivalence.",
+    "supporting_sample_ids": [
+      "SAM-5664c989677955f8"
+    ],
+    "supporting_DOIs": [
+      "10.1016/j.jallcom.2022.167948"
+    ],
+    "reviewed_mechanism_labels_observed": [
+      "z_scheme"
+    ],
+    "direct_pair_labels_observed": [
+      "unknown"
+    ],
+    "curated_pair_mechanism_label": "unknown",
+    "curated_ChargeTransferClass": null,
+    "confidence": "unresolved",
+    "has_disagreement": true,
+    "disagreement_summary": "Cross-paper LaFeO3/MoS2 disagreement retained: 2020 binary type_i; 2021 unknown/direct-Z author claim; graphene ternary z_scheme with unknown pair. No universal pair class selected.",
+    "related_crosspaper_sample_ids": [
+      "SAM-0191e6d290a61f1c",
+      "SAM-5664c989677955f8",
+      "SAM-8a761b1a89b94a34"
+    ],
+    "evidence_summary": [
+      {
+        "sample_id": "SAM-5664c989677955f8",
+        "sample_label": "z_scheme",
+        "pair_label": "unknown",
+        "rationale": {
+          "sample_rationale": "Measured optical gaps, Mott-Schottky-supported band ordering, real ternary contacts and concordant PL/EIS/photocurrent/trapping reasonably support the proposed mediated Z-scheme at medium confidence. Contradictory XPS prose is not counted as decisive directional evidence. Recommendation applies to this preprint version, pending final-version comparison.",
+          "pair_rationale": "Contact is supported, but graphene explicitly mediates the proposed recombination route. A direct binary transfer mechanism is not separately identified; p/n component character alone does not establish an isolated p_n label."
+        }
+      }
+    ],
+    "training_eligible": false,
+    "detailed_label_training_eligible": false,
+    "in_primary_ABO3_scope": true,
+    "provenance": [
+      "PRV-52a1cc6547fc9e16",
+      "PRV-95ab58d5bec0b22c",
+      "PRV-f04b4e5ecd42062e",
+      "PRV-e476fb44d96633f6",
+      "PRV-79e21f204ca26912",
+      "PRV-16fcb65431069517"
+    ],
+    "needs_human_adjudication": true
+  },
+  {
+    "pair_id": "PAIR-d152bf9bb94cc283",
+    "oxide_identity": {
+      "formula_reported": "LaFeO3",
+      "oxygen_deficiency": null,
+      "structure": null,
+      "dopants": null,
+      "substitutions": null
+    },
+    "TMD_identity": {
+      "formula": "MoS2",
+      "phase": "Hexagonal MoS2 (002), 0.62 nm; no extra polytype inference"
+    },
+    "identity_scope": "Exact reported identity/phase; unresolved identity is DOI-qualified. Not a universal composition-class equivalence.",
+    "supporting_sample_ids": [
+      "SAM-0191e6d290a61f1c"
+    ],
+    "supporting_DOIs": [
+      "10.1016/j.ijhydene.2020.01.158"
+    ],
+    "reviewed_mechanism_labels_observed": [
+      "type_i"
+    ],
+    "direct_pair_labels_observed": [
+      "type_i"
+    ],
+    "curated_pair_mechanism_label": "unknown",
+    "curated_ChargeTransferClass": null,
+    "confidence": "unresolved",
+    "has_disagreement": true,
+    "disagreement_summary": "Cross-paper LaFeO3/MoS2 disagreement retained: 2020 binary type_i; 2021 unknown/direct-Z author claim; graphene ternary z_scheme with unknown pair. No universal pair class selected.",
+    "related_crosspaper_sample_ids": [
+      "SAM-0191e6d290a61f1c",
+      "SAM-5664c989677955f8",
+      "SAM-8a761b1a89b94a34"
+    ],
+    "evidence_summary": [
+      {
+        "sample_id": "SAM-0191e6d290a61f1c",
+        "sample_label": "type_i",
+        "pair_label": "type_i",
+        "rationale": "Under the authorized calibrated standard the combined interface, electronic ordering and carrier/reaction evidence reasonably supports Type-I. It is not accepted just from the schematic. The small VB offset and indirect transport evidence limit confidence to medium; alternatives are not comparably supported within this paper."
+      }
+    ],
+    "training_eligible": false,
+    "detailed_label_training_eligible": false,
+    "in_primary_ABO3_scope": true,
+    "provenance": [
+      "PRV-636b5aa89d0b711d",
+      "PRV-251d16977c47dff4",
+      "PRV-3bd7c32d4784927a",
+      "PRV-08dc52c7f6fd58f5"
+    ],
+    "needs_human_adjudication": true
+  },
+  {
+    "pair_id": "PAIR-28b52568d38322e4",
+    "oxide_identity": {
+      "formula_reported": "LaFeO3",
+      "oxygen_deficiency": null,
+      "structure": null,
+      "dopants": "No intentional dopant reported",
+      "substitutions": null
+    },
+    "TMD_identity": {
+      "formula": "MoS2",
+      "phase": "XRD 2H hexagonal P63/mmc; manuscript pp3–6"
+    },
+    "identity_scope": "Exact reported identity/phase; unresolved identity is DOI-qualified. Not a universal composition-class equivalence.",
+    "supporting_sample_ids": [
+      "SAM-8a761b1a89b94a34"
+    ],
+    "supporting_DOIs": [
+      "10.1016/j.mseb.2021.115295"
+    ],
+    "reviewed_mechanism_labels_observed": [
+      "unknown"
+    ],
+    "direct_pair_labels_observed": [
+      "unknown"
+    ],
+    "curated_pair_mechanism_label": "unknown",
+    "curated_ChargeTransferClass": null,
+    "confidence": "unresolved",
+    "has_disagreement": true,
+    "disagreement_summary": "Cross-paper LaFeO3/MoS2 disagreement retained: 2020 binary type_i; 2021 unknown/direct-Z author claim; graphene ternary z_scheme with unknown pair. No universal pair class selected.",
+    "related_crosspaper_sample_ids": [
+      "SAM-0191e6d290a61f1c",
+      "SAM-5664c989677955f8",
+      "SAM-8a761b1a89b94a34"
+    ],
+    "evidence_summary": [
+      {
+        "sample_id": "SAM-8a761b1a89b94a34",
+        "sample_label": "unknown",
+        "pair_label": "unknown",
+        "rationale": "KEEP_UNKNOWN: not because direct imaging is absent. The sole discriminatory Type-II exclusion uses an estimated CB separated from the cited superoxide threshold by only 0.016 on the reported scale, with no uncertainty/pH reconciliation; scavenger evidence is from dye conditions. Competing routes remain plausible even under the calibrated threshold."
+      }
+    ],
+    "training_eligible": false,
+    "detailed_label_training_eligible": false,
+    "in_primary_ABO3_scope": true,
+    "provenance": [
+      "PRV-11e31e0bd9e028df",
+      "PRV-99b2437d9196ee67",
+      "PRV-d0f18d0973d70ac2",
+      "PRV-8cd60a894a744422",
+      "PRV-5193a294a988df55"
+    ],
+    "needs_human_adjudication": true
+  },
+  {
+    "pair_id": "PAIR-63336a3c7a47c779",
+    "oxide_identity": {
+      "formula_reported": "LaFeO3",
+      "oxygen_deficiency": null,
+      "structure": null,
+      "dopants": "No intentional dopant specified; no parent substitution inferred",
+      "substitutions": null
+    },
+    "TMD_identity": {
+      "formula": "ReS2",
+      "phase": "Broad XRD ICSD75459 and Re/S chemistry; exact polytype not independently resolved"
+    },
+    "identity_scope": "Exact reported identity/phase; unresolved identity is DOI-qualified. Not a universal composition-class equivalence.",
+    "supporting_sample_ids": [
+      "SAM-a3dce6ef9bf8b715"
+    ],
+    "supporting_DOIs": [
+      "10.1002/adsr.202500024"
+    ],
+    "reviewed_mechanism_labels_observed": [
+      "unknown"
+    ],
+    "direct_pair_labels_observed": [
+      "unknown"
+    ],
+    "curated_pair_mechanism_label": "unknown",
+    "curated_ChargeTransferClass": null,
+    "confidence": "unresolved",
+    "has_disagreement": true,
+    "disagreement_summary": [
+      [
+        "KEEP_UNKNOWN: corrected ReS2 gap is 0.86 eV per Stage20B, not Stage20A 2.86. Optical gaps, oxidation states and sensing currents lack an established offset/pathway; cubic/orthorhombic conflict remains."
+      ]
+    ],
+    "related_crosspaper_sample_ids": [],
+    "evidence_summary": [
+      {
+        "sample_id": "SAM-a3dce6ef9bf8b715",
+        "sample_label": "unknown",
+        "pair_label": "unknown",
+        "rationale": "KEEP_UNKNOWN: corrected ReS2 gap is 0.86 eV per Stage20B, not Stage20A 2.86. Optical gaps, oxidation states and sensing currents lack an established offset/pathway; cubic/orthorhombic conflict remains."
+      }
+    ],
+    "training_eligible": false,
+    "detailed_label_training_eligible": false,
+    "in_primary_ABO3_scope": true,
+    "provenance": [
+      "PRV-bba83bf204b78eaa",
+      "PRV-08ccc7d0f9b5e15a",
+      "PRV-8cc9551e7752c81e",
+      "PRV-bc888675ff3e1551",
+      "PRV-28799f5ed70c3e93",
+      "PRV-51776cc5a1ad2379"
+    ],
+    "needs_human_adjudication": true,
+    "primary_mapping_status": "holdout",
+    "primary_mapping_reason": "Retain nominal LaFeO3/ReS2; hold out from structure-specific Materials Pipeline mapping. Cubic Pm-3m versus orthorhombic disagreement remains unresolved; neither structure is selected.",
+    "primary_mapping_decision_item_id": "HUM-279de9a99a0f3fa4"
+  },
+  {
+    "pair_id": "PAIR-3584ad4bfd0dd197",
+    "oxide_identity": {
+      "formula_reported": "LaFeO3",
+      "oxygen_deficiency": null,
+      "structure": null,
+      "dopants": null,
+      "substitutions": null
+    },
+    "TMD_identity": {
+      "formula": "ReS2",
+      "phase": null
+    },
+    "identity_scope": "Exact reported identity/phase; unresolved identity is DOI-qualified. Not a universal composition-class equivalence.",
+    "supporting_sample_ids": [
+      "SAM-c2dd9f34bedb5d8d"
+    ],
+    "supporting_DOIs": [
+      "10.3390/catal15030224"
+    ],
+    "reviewed_mechanism_labels_observed": [
+      "unknown"
+    ],
+    "direct_pair_labels_observed": [
+      "unknown"
+    ],
+    "curated_pair_mechanism_label": "unknown",
+    "curated_ChargeTransferClass": null,
+    "confidence": "unresolved",
+    "has_disagreement": false,
+    "disagreement_summary": [],
+    "related_crosspaper_sample_ids": [],
+    "evidence_summary": [
+      {
+        "sample_id": "SAM-c2dd9f34bedb5d8d",
+        "sample_label": "unknown",
+        "pair_label": "unknown",
+        "rationale": "KEEP_UNKNOWN: available Stage20B packet contains indirect photocatalytic support but no sufficiently specified sample band alignment/direction discriminator; cannot invent a topology from a sparse packet."
+      }
+    ],
+    "training_eligible": false,
+    "detailed_label_training_eligible": false,
+    "in_primary_ABO3_scope": true,
+    "provenance": [
+      "PRV-4520007320291c4f",
+      "PRV-ccdb25a0badd2342"
+    ],
+    "needs_human_adjudication": false
+  },
+  {
+    "pair_id": "PAIR-6d53ce20bc5bed5f",
+    "oxide_identity": {
+      "formula_reported": "LaNiO3-delta",
+      "oxygen_deficiency": "delta retained; numerical value unavailable",
+      "structure": "cubic Pm-3m as source reports",
+      "dopants": "None intentionally reported",
+      "substitutions": null
+    },
+    "TMD_identity": {
+      "formula": "MoS2",
+      "phase": "Hexagonal P63/mmc MoS2; layered(002); milling creates amorphous surface. No metallic conversion asserted."
+    },
+    "identity_scope": "Exact reported identity/phase; unresolved identity is DOI-qualified. Not a universal composition-class equivalence.",
+    "supporting_sample_ids": [
+      "SAM-2534f0577958d4e2"
+    ],
+    "supporting_DOIs": [
+      "10.1021/acsaem.8b01365"
+    ],
+    "reviewed_mechanism_labels_observed": [
+      "unknown"
+    ],
+    "direct_pair_labels_observed": [
+      "unknown"
+    ],
+    "curated_pair_mechanism_label": "unknown",
+    "curated_ChargeTransferClass": null,
+    "confidence": "unresolved",
+    "has_disagreement": true,
+    "disagreement_summary": [
+      []
+    ],
+    "related_crosspaper_sample_ids": [],
+    "evidence_summary": [
+      {
+        "sample_id": "SAM-2534f0577958d4e2",
+        "sample_label": "unknown",
+        "pair_label": "unknown",
+        "rationale": {
+          "variant_rationale": "Retain strong interfacial electrocatalytic coupling as P2 context. No supported semiconductor photo-carrier topology or barrier measurement distinguishes a named class; unknown is scoped to that labeling question, not a denial of coupling.",
+          "paper_rationale": "Retain strong interfacial electrocatalytic coupling as P2 context. No supported semiconductor photo-carrier topology or barrier measurement distinguishes a named class; unknown is scoped to that labeling question, not a denial of coupling."
+        }
+      }
+    ],
+    "training_eligible": false,
+    "detailed_label_training_eligible": false,
+    "in_primary_ABO3_scope": true,
+    "provenance": [
+      "PRV-40427f915190fbd6",
+      "PRV-aa1f75774dabfce5",
+      "PRV-ddc470933ac5f9d6",
+      "PRV-fc8af7f4967bfbe7",
+      "PRV-4e864b1bfc1e809f",
+      "PRV-612f05b63b9090a6",
+      "PRV-278ba6e9459b6aee",
+      "PRV-c7d5fd00240efc0e",
+      "PRV-ec1981ac1a4c4643",
+      "PRV-2e2898497a6616b0",
+      "PRV-6381d6078f313d1c"
+    ],
+    "needs_human_adjudication": true
+  },
+  {
+    "pair_id": "PAIR-4138f042d3f367a7",
+    "oxide_identity": {
+      "formula_reported": "Pr0.5(Ba0.5Sr0.5)0.5Co0.8Fe0.2O3-delta",
+      "oxygen_deficiency": null,
+      "structure": "Comparator structure not independently established in supplied main manuscript",
+      "dopants": null,
+      "substitutions": null
+    },
+    "TMD_identity": {
+      "formula": "MoS2",
+      "phase": "MilledMoS2; individual comparator phase characterization in unavailableSI"
+    },
+    "identity_scope": "Exact reported identity/phase; unresolved identity is DOI-qualified. Not a universal composition-class equivalence.",
+    "supporting_sample_ids": [
+      "SAM-929ea92590603f75"
+    ],
+    "supporting_DOIs": [
+      "10.1021/acsaem.8b01365"
+    ],
+    "reviewed_mechanism_labels_observed": [
+      "unknown"
+    ],
+    "direct_pair_labels_observed": [
+      "unknown"
+    ],
+    "curated_pair_mechanism_label": "unknown",
+    "curated_ChargeTransferClass": null,
+    "confidence": "unresolved",
+    "has_disagreement": true,
+    "disagreement_summary": [
+      []
+    ],
+    "related_crosspaper_sample_ids": [],
+    "evidence_summary": [
+      {
+        "sample_id": "SAM-929ea92590603f75",
+        "sample_label": "unknown",
+        "pair_label": "unknown",
+        "rationale": {
+          "variant_rationale": "Comparator explicitly reported in same target paper; no direct-interface/topology extrapolation from LNO. CuO is non-ABO3; PBSCF structural inclusion requires verification.",
+          "paper_rationale": "Retain strong interfacial electrocatalytic coupling as P2 context. No supported semiconductor photo-carrier topology or barrier measurement distinguishes a named class; unknown is scoped to that labeling question, not a denial of coupling."
+        }
+      }
+    ],
+    "training_eligible": false,
+    "detailed_label_training_eligible": false,
+    "in_primary_ABO3_scope": "uncertain",
+    "provenance": [
+      "PRV-40427f915190fbd6",
+      "PRV-aa1f75774dabfce5",
+      "PRV-ddc470933ac5f9d6",
+      "PRV-fc8af7f4967bfbe7",
+      "PRV-4e864b1bfc1e809f",
+      "PRV-612f05b63b9090a6",
+      "PRV-278ba6e9459b6aee",
+      "PRV-c7d5fd00240efc0e",
+      "PRV-ec1981ac1a4c4643",
+      "PRV-2e2898497a6616b0",
+      "PRV-6381d6078f313d1c"
+    ],
+    "needs_human_adjudication": true,
+    "primary_mapping_status": "holdout",
+    "primary_mapping_reason": "Retain PBSCF as comparator/context with its exact reported composition; hold out from primary mapping because structural eligibility/identity is insufficiently established. No structural identity is inferred.",
+    "primary_mapping_decision_item_id": "HUM-981cb393fd95863b"
+  },
+  {
+    "pair_id": "PAIR-42ba14bc141b54b1",
+    "oxide_identity": {
+      "formula_reported": "Sr0.95La0.05Ti0.9Nb0.1O3",
+      "oxygen_deficiency": "Reduced atmosphere; numericaldelta unreported, preserve nominalO3",
+      "structure": "perovskite Pm-3m",
+      "dopants": "La0.05 on Sr site;Nb0.1 on Ti site",
+      "substitutions": "La0.05 on Sr site; Nb0.1 on Ti site"
+    },
+    "TMD_identity": {
+      "formula": "MoS2",
+      "phase": "2H-MoS2 retained after exfoliation/SPS/reduction, supported by Raman/XRD/HRTEM."
+    },
+    "identity_scope": "Exact reported identity/phase; unresolved identity is DOI-qualified. Not a universal composition-class equivalence.",
+    "supporting_sample_ids": [
+      "SAM-ee87449a4571d577",
+      "SAM-16d2f27886ad5abf",
+      "SAM-5e0f2fde8d81b8da",
+      "SAM-7ea2a65b68faf72b"
+    ],
+    "supporting_DOIs": [
+      "10.1016/j.jmat.2022.02.002"
+    ],
+    "reviewed_mechanism_labels_observed": [
+      "unknown"
+    ],
+    "direct_pair_labels_observed": [
+      "unknown"
+    ],
+    "curated_pair_mechanism_label": "unknown",
+    "curated_ChargeTransferClass": null,
+    "confidence": "unresolved",
+    "has_disagreement": false,
+    "disagreement_summary": [],
+    "related_crosspaper_sample_ids": [],
+    "evidence_summary": [
+      {
+        "sample_id": "SAM-ee87449a4571d577",
+        "sample_label": "unknown",
+        "pair_label": "unknown",
+        "rationale": {
+          "variant_rationale": "P2 interface/electronic context is justified by microscopy and transport measurements. Thermoelectric energy filtering, using literature work functions, does not establish a photocatalytic topology; preserve unknown rather than converting grain-boundary barrier terminology to schottky. Main-text interface microscopy specificallyM1.0; other loadings not treated as separately imaged.",
+          "paper_rationale": "P2 interface/electronic context is justified by microscopy and transport measurements. Thermoelectric energy filtering, using literature work functions, does not establish a photocatalytic topology; preserve unknown rather than converting grain-boundary barrier terminology to schottky."
+        }
+      },
+      {
+        "sample_id": "SAM-16d2f27886ad5abf",
+        "sample_label": "unknown",
+        "pair_label": "unknown",
+        "rationale": {
+          "variant_rationale": "P2 interface/electronic context is justified by microscopy and transport measurements. Thermoelectric energy filtering, using literature work functions, does not establish a photocatalytic topology; preserve unknown rather than converting grain-boundary barrier terminology to schottky. Main-text interface microscopy specificallyM1.0; other loadings not treated as separately imaged.",
+          "paper_rationale": "P2 interface/electronic context is justified by microscopy and transport measurements. Thermoelectric energy filtering, using literature work functions, does not establish a photocatalytic topology; preserve unknown rather than converting grain-boundary barrier terminology to schottky."
+        }
+      },
+      {
+        "sample_id": "SAM-5e0f2fde8d81b8da",
+        "sample_label": "unknown",
+        "pair_label": "unknown",
+        "rationale": {
+          "variant_rationale": "P2 interface/electronic context is justified by microscopy and transport measurements. Thermoelectric energy filtering, using literature work functions, does not establish a photocatalytic topology; preserve unknown rather than converting grain-boundary barrier terminology to schottky. Main-text interface microscopy specificallyM1.0; other loadings not treated as separately imaged.",
+          "paper_rationale": "P2 interface/electronic context is justified by microscopy and transport measurements. Thermoelectric energy filtering, using literature work functions, does not establish a photocatalytic topology; preserve unknown rather than converting grain-boundary barrier terminology to schottky."
+        }
+      },
+      {
+        "sample_id": "SAM-7ea2a65b68faf72b",
+        "sample_label": "unknown",
+        "pair_label": "unknown",
+        "rationale": {
+          "variant_rationale": "P2 interface/electronic context is justified by microscopy and transport measurements. Thermoelectric energy filtering, using literature work functions, does not establish a photocatalytic topology; preserve unknown rather than converting grain-boundary barrier terminology to schottky. Main-text interface microscopy specificallyM1.0; other loadings not treated as separately imaged.",
+          "paper_rationale": "P2 interface/electronic context is justified by microscopy and transport measurements. Thermoelectric energy filtering, using literature work functions, does not establish a photocatalytic topology; preserve unknown rather than converting grain-boundary barrier terminology to schottky."
+        }
+      }
+    ],
+    "training_eligible": false,
+    "detailed_label_training_eligible": false,
+    "in_primary_ABO3_scope": true,
+    "provenance": [
+      "PRV-b665f1e566164a30",
+      "PRV-5c715513b89b6de2",
+      "PRV-dbd6dbc6906398ab",
+      "PRV-74c7b88407532953",
+      "PRV-ca6123250ff62c89",
+      "PRV-6fd20a61470f91af",
+      "PRV-72ea024d5d1f6805",
+      "PRV-88c789b5d691c6ab",
+      "PRV-0404de7883756c63",
+      "PRV-eeb1f6c20607a6b1",
+      "PRV-998f5d1f5a3b0c62",
+      "PRV-39b7f010e3a63989"
+    ],
+    "needs_human_adjudication": true
+  },
+  {
+    "pair_id": "PAIR-b662a8d8bf198183",
+    "oxide_identity": {
+      "formula_reported": "SrCo0.975Ti0.025O3-delta",
+      "oxygen_deficiency": "delta=0.5 methods; delta=0.55 results; unresolved",
+      "structure": "cubic Pm-3m",
+      "dopants": "Ti0.025 on B site",
+      "substitutions": null
+    },
+    "TMD_identity": {
+      "formula": "MoS2",
+      "phase": "2H explicitly verified for MoS2@SCOB by Raman/TEM; commercial MoS2 and2H model used elsewhere, not individually quantified for every hybrid."
+    },
+    "identity_scope": "Exact reported identity/phase; unresolved identity is DOI-qualified. Not a universal composition-class equivalence.",
+    "supporting_sample_ids": [
+      "SAM-3999d84a958f5729"
+    ],
+    "supporting_DOIs": [
+      "10.1002/adfm.202008077"
+    ],
+    "reviewed_mechanism_labels_observed": [
+      "unknown"
+    ],
+    "direct_pair_labels_observed": [
+      "unknown"
+    ],
+    "curated_pair_mechanism_label": "unknown",
+    "curated_ChargeTransferClass": null,
+    "confidence": "unresolved",
+    "has_disagreement": true,
+    "disagreement_summary": [
+      []
+    ],
+    "related_crosspaper_sample_ids": [],
+    "evidence_summary": [
+      {
+        "sample_id": "SAM-3999d84a958f5729",
+        "sample_label": "unknown",
+        "pair_label": "unknown",
+        "rationale": {
+          "variant_rationale": "Supported by preparation,XRD and CoXPS; direct main-text HRTEM is SCOB, not this variant. Electron/proton acceptor chemistry and DFT equilibrium redistribution are useful P2 evidence but do not specify Type-II/p-n/Schottky/Z/S photocarrier topology. Preserve each experimental oxide separately; unknown applies to that unresolved label.",
+          "paper_rationale": "Electron/proton acceptor chemistry and DFT equilibrium redistribution are useful P2 evidence but do not specify Type-II/p-n/Schottky/Z/S photocarrier topology. Preserve each experimental oxide separately; unknown applies to that unresolved label."
+        }
+      }
+    ],
+    "training_eligible": false,
+    "detailed_label_training_eligible": false,
+    "in_primary_ABO3_scope": true,
+    "provenance": [
+      "PRV-be76128cbc580943",
+      "PRV-bd9194fe91acbc45",
+      "PRV-7061c23fe4b87781",
+      "PRV-7e96c6a149a2ecb7",
+      "PRV-ef1607b3a8a32a25",
+      "PRV-64f525ab23bccea7",
+      "PRV-69e09e6e44fa23e9",
+      "PRV-dd23947a8f953c2b",
+      "PRV-3f4a6d3525790ceb",
+      "PRV-2b4d7b378b667b05",
+      "PRV-d489115cd6acac96",
+      "PRV-1152661b53cf6f13",
+      "PRV-1565e4025406de9f",
+      "PRV-767d738f67a9de14",
+      "PRV-84c9b819edf39f57",
+      "PRV-d60faab300ec191c"
+    ],
+    "needs_human_adjudication": true
+  },
+  {
+    "pair_id": "PAIR-95ec59f7c4a584ac",
+    "oxide_identity": {
+      "formula_reported": "SrCoO2.5",
+      "oxygen_deficiency": "O2.5 brownmillerite",
+      "structure": "brownmillerite Ima2",
+      "dopants": null,
+      "substitutions": null
+    },
+    "TMD_identity": {
+      "formula": "MoS2",
+      "phase": "2H explicitly verified for MoS2@SCOB by Raman/TEM; commercial MoS2 and2H model used elsewhere, not individually quantified for every hybrid."
+    },
+    "identity_scope": "Exact reported identity/phase; unresolved identity is DOI-qualified. Not a universal composition-class equivalence.",
+    "supporting_sample_ids": [
+      "SAM-b5c95afe717e1e64"
+    ],
+    "supporting_DOIs": [
+      "10.1002/adfm.202008077"
+    ],
+    "reviewed_mechanism_labels_observed": [
+      "unknown"
+    ],
+    "direct_pair_labels_observed": [
+      "unknown"
+    ],
+    "curated_pair_mechanism_label": "unknown",
+    "curated_ChargeTransferClass": null,
+    "confidence": "unresolved",
+    "has_disagreement": true,
+    "disagreement_summary": [
+      []
+    ],
+    "related_crosspaper_sample_ids": [],
+    "evidence_summary": [
+      {
+        "sample_id": "SAM-b5c95afe717e1e64",
+        "sample_label": "unknown",
+        "pair_label": "unknown",
+        "rationale": {
+          "variant_rationale": "Direct TEM/SAED contact; vacancy-ordered derivative, not ordinary cubicABO3. Primary inclusion requires explicit scope review. Electron/proton acceptor chemistry and DFT equilibrium redistribution are useful P2 evidence but do not specify Type-II/p-n/Schottky/Z/S photocarrier topology. Preserve each experimental oxide separately; unknown applies to that unresolved label.",
+          "paper_rationale": "Electron/proton acceptor chemistry and DFT equilibrium redistribution are useful P2 evidence but do not specify Type-II/p-n/Schottky/Z/S photocarrier topology. Preserve each experimental oxide separately; unknown applies to that unresolved label."
+        }
+      }
+    ],
+    "training_eligible": false,
+    "detailed_label_training_eligible": false,
+    "in_primary_ABO3_scope": "uncertain",
+    "provenance": [
+      "PRV-be76128cbc580943",
+      "PRV-bd9194fe91acbc45",
+      "PRV-7061c23fe4b87781",
+      "PRV-7e96c6a149a2ecb7",
+      "PRV-ef1607b3a8a32a25",
+      "PRV-64f525ab23bccea7",
+      "PRV-69e09e6e44fa23e9",
+      "PRV-dd23947a8f953c2b",
+      "PRV-3f4a6d3525790ceb",
+      "PRV-2b4d7b378b667b05",
+      "PRV-d489115cd6acac96",
+      "PRV-1152661b53cf6f13",
+      "PRV-1565e4025406de9f",
+      "PRV-767d738f67a9de14",
+      "PRV-84c9b819edf39f57",
+      "PRV-d60faab300ec191c"
+    ],
+    "needs_human_adjudication": true,
+    "primary_mapping_status": "excluded_scope",
+    "primary_mapping_reason": "Retain SrCoO2.5 brownmillerite Ima2 as literature context only; exclude from primary ABO3 Materials Pipeline mapping because brownmillerite is outside the approved primary mapping scope.",
+    "primary_mapping_decision_item_id": "HUM-91d96b26223301fb"
+  },
+  {
+    "pair_id": "PAIR-b9bf8e12a4daba52",
+    "oxide_identity": {
+      "formula_reported": "SrFeO2.5",
+      "oxygen_deficiency": "O2.5 brownmillerite",
+      "structure": "brownmillerite Iccm as reported",
+      "dopants": null,
+      "substitutions": null
+    },
+    "TMD_identity": {
+      "formula": "MoS2",
+      "phase": "2H explicitly verified for MoS2@SCOB by Raman/TEM; commercial MoS2 and2H model used elsewhere, not individually quantified for every hybrid."
+    },
+    "identity_scope": "Exact reported identity/phase; unresolved identity is DOI-qualified. Not a universal composition-class equivalence.",
+    "supporting_sample_ids": [
+      "SAM-6245a70c877a91bd"
+    ],
+    "supporting_DOIs": [
+      "10.1002/adfm.202008077"
+    ],
+    "reviewed_mechanism_labels_observed": [
+      "unknown"
+    ],
+    "direct_pair_labels_observed": [
+      "unknown"
+    ],
+    "curated_pair_mechanism_label": "unknown",
+    "curated_ChargeTransferClass": null,
+    "confidence": "unresolved",
+    "has_disagreement": true,
+    "disagreement_summary": [
+      []
+    ],
+    "related_crosspaper_sample_ids": [],
+    "evidence_summary": [
+      {
+        "sample_id": "SAM-6245a70c877a91bd",
+        "sample_label": "unknown",
+        "pair_label": "unknown",
+        "rationale": {
+          "variant_rationale": "Prepared hybrid and XRD; brownmillerite-specific eligibility requires review, not silently ordinaryABO3. Electron/proton acceptor chemistry and DFT equilibrium redistribution are useful P2 evidence but do not specify Type-II/p-n/Schottky/Z/S photocarrier topology. Preserve each experimental oxide separately; unknown applies to that unresolved label.",
+          "paper_rationale": "Electron/proton acceptor chemistry and DFT equilibrium redistribution are useful P2 evidence but do not specify Type-II/p-n/Schottky/Z/S photocarrier topology. Preserve each experimental oxide separately; unknown applies to that unresolved label."
+        }
+      }
+    ],
+    "training_eligible": false,
+    "detailed_label_training_eligible": false,
+    "in_primary_ABO3_scope": "uncertain",
+    "provenance": [
+      "PRV-be76128cbc580943",
+      "PRV-bd9194fe91acbc45",
+      "PRV-7061c23fe4b87781",
+      "PRV-7e96c6a149a2ecb7",
+      "PRV-ef1607b3a8a32a25",
+      "PRV-64f525ab23bccea7",
+      "PRV-69e09e6e44fa23e9",
+      "PRV-dd23947a8f953c2b",
+      "PRV-3f4a6d3525790ceb",
+      "PRV-2b4d7b378b667b05",
+      "PRV-d489115cd6acac96",
+      "PRV-1152661b53cf6f13",
+      "PRV-1565e4025406de9f",
+      "PRV-767d738f67a9de14",
+      "PRV-84c9b819edf39f57",
+      "PRV-d60faab300ec191c"
+    ],
+    "needs_human_adjudication": true,
+    "primary_mapping_status": "excluded_scope",
+    "primary_mapping_reason": "Retain SrFeO2.5 brownmillerite Iccm as literature context only; exclude from primary ABO3 Materials Pipeline mapping because brownmillerite is outside the approved primary mapping scope.",
+    "primary_mapping_decision_item_id": "HUM-e87f129c1f07eacb"
+  },
+  {
+    "pair_id": "PAIR-bdae4efdac37bb84",
+    "oxide_identity": {
+      "formula_reported": "SrFeO3-delta",
+      "oxygen_deficiency": "delta=0.18",
+      "structure": "cubic Pm-3m",
+      "dopants": null,
+      "substitutions": null
+    },
+    "TMD_identity": {
+      "formula": "MoS2",
+      "phase": "2H explicitly verified for MoS2@SCOB by Raman/TEM; commercial MoS2 and2H model used elsewhere, not individually quantified for every hybrid."
+    },
+    "identity_scope": "Exact reported identity/phase; unresolved identity is DOI-qualified. Not a universal composition-class equivalence.",
+    "supporting_sample_ids": [
+      "SAM-a2648e790813b9cc"
+    ],
+    "supporting_DOIs": [
+      "10.1002/adfm.202008077"
+    ],
+    "reviewed_mechanism_labels_observed": [
+      "unknown"
+    ],
+    "direct_pair_labels_observed": [
+      "unknown"
+    ],
+    "curated_pair_mechanism_label": "unknown",
+    "curated_ChargeTransferClass": null,
+    "confidence": "unresolved",
+    "has_disagreement": true,
+    "disagreement_summary": [
+      []
+    ],
+    "related_crosspaper_sample_ids": [],
+    "evidence_summary": [
+      {
+        "sample_id": "SAM-a2648e790813b9cc",
+        "sample_label": "unknown",
+        "pair_label": "unknown",
+        "rationale": {
+          "variant_rationale": "Prepared hybrid/XRD and FeXPS; independent variant HRTEM not shown in main figures. Electron/proton acceptor chemistry and DFT equilibrium redistribution are useful P2 evidence but do not specify Type-II/p-n/Schottky/Z/S photocarrier topology. Preserve each experimental oxide separately; unknown applies to that unresolved label.",
+          "paper_rationale": "Electron/proton acceptor chemistry and DFT equilibrium redistribution are useful P2 evidence but do not specify Type-II/p-n/Schottky/Z/S photocarrier topology. Preserve each experimental oxide separately; unknown applies to that unresolved label."
+        }
+      }
+    ],
+    "training_eligible": false,
+    "detailed_label_training_eligible": false,
+    "in_primary_ABO3_scope": true,
+    "provenance": [
+      "PRV-be76128cbc580943",
+      "PRV-bd9194fe91acbc45",
+      "PRV-7061c23fe4b87781",
+      "PRV-7e96c6a149a2ecb7",
+      "PRV-ef1607b3a8a32a25",
+      "PRV-64f525ab23bccea7",
+      "PRV-69e09e6e44fa23e9",
+      "PRV-dd23947a8f953c2b",
+      "PRV-3f4a6d3525790ceb",
+      "PRV-2b4d7b378b667b05",
+      "PRV-d489115cd6acac96",
+      "PRV-1152661b53cf6f13",
+      "PRV-1565e4025406de9f",
+      "PRV-767d738f67a9de14",
+      "PRV-84c9b819edf39f57",
+      "PRV-d60faab300ec191c"
+    ],
+    "needs_human_adjudication": true
+  },
+  {
+    "pair_id": "PAIR-04dbe1dfc101a539",
+    "oxide_identity": {
+      "formula_reported": "SrTiO3",
+      "oxygen_deficiency": "No intentional numeric vacancy reported",
+      "structure": "perovskite JCPDS35-0734",
+      "dopants": "None intentionally reported",
+      "substitutions": null
+    },
+    "TMD_identity": {
+      "formula": "MoS2",
+      "phase": "Layered MoS2 reference JCPDS37-1492; composite peaks weak/shifted; V-MoS2 is morphology, no quantified1T/2H assignment."
+    },
+    "identity_scope": "Exact reported identity/phase; unresolved identity is DOI-qualified. Not a universal composition-class equivalence.",
+    "supporting_sample_ids": [
+      "SAM-2cd41a526ca620bd"
+    ],
+    "supporting_DOIs": [
+      "10.1155/2020/4150439"
+    ],
+    "reviewed_mechanism_labels_observed": [
+      "type_i"
+    ],
+    "direct_pair_labels_observed": [
+      "type_i"
+    ],
+    "curated_pair_mechanism_label": "type_i",
+    "curated_ChargeTransferClass": "type_i",
+    "confidence": "medium",
+    "has_disagreement": true,
+    "disagreement_summary": [
+      []
+    ],
+    "related_crosspaper_sample_ids": [],
+    "evidence_summary": [
+      {
+        "sample_id": "SAM-2cd41a526ca620bd",
+        "sample_label": "type_i",
+        "pair_label": "type_i",
+        "rationale": {
+          "variant_rationale": "Researcher-approved correction: Figure 4 reports SrTiO3 CB/VB approximately -1.40/+1.83 eV versus NHE and MoS2 -0.12/+1.78 eV versus NHE, a nested/straddling Type-I topology. The text supports SrTiO3-to-MoS2 electron transfer under illumination; SEM/TEM/EDX/XRD establish the composite interface. Photocurrent approximately 21.4 versus 10.1 (retain source unit caveat) and the reported lower charge-transfer resistance support improved interfacial transfer as part of the complete evidence bundle. Under the calibrated policy this supports type_i at medium confidence. Unclear band-edge provenance/method, imperfect final-hole-route wording, and retained EIS source caveats prevent high confidence but do not negate the approved medium-confidence assignment. No unreported band measurement is inferred.",
+          "paper_rationale": "Researcher-approved correction: Figure 4 reports SrTiO3 CB/VB approximately -1.40/+1.83 eV versus NHE and MoS2 -0.12/+1.78 eV versus NHE, a nested/straddling Type-I topology. The text supports SrTiO3-to-MoS2 electron transfer under illumination; SEM/TEM/EDX/XRD establish the composite interface. Photocurrent approximately 21.4 versus 10.1 (retain source unit caveat) and the reported lower charge-transfer resistance support improved interfacial transfer as part of the complete evidence bundle. Under the calibrated policy this supports type_i at medium confidence. Unclear band-edge provenance/method, imperfect final-hole-route wording, and retained EIS source caveats prevent high confidence but do not negate the approved medium-confidence assignment. No unreported band measurement is inferred."
+        }
+      }
+    ],
+    "training_eligible": true,
+    "detailed_label_training_eligible": true,
+    "in_primary_ABO3_scope": true,
+    "provenance": [
+      "PRV-c51b60b90c6b671a",
+      "PRV-2fc72ff506a48e72",
+      "PRV-8506777cff222797",
+      "PRV-e692dbad56983829",
+      "PRV-ce77e1cc0a1c530b",
+      "PRV-466893ddf6eaacc8",
+      "PRV-7d649c06a05f0cc3",
+      "PRV-d8f56b705d461ae1"
+    ],
+    "needs_human_adjudication": true
+  },
+  {
+    "pair_id": "PAIR-b6ded63aa710bdd0",
+    "oxide_identity": {
+      "formula_reported": "SrTiO3",
+      "oxygen_deficiency": null,
+      "structure": "SrTiO3 indexed to PDF89-4934",
+      "dopants": "No intentional dopant reported",
+      "substitutions": null
+    },
+    "TMD_identity": {
+      "formula": "MoS2",
+      "phase": "layered MoS2 (002), 0.622 nm; weak XRD, Mo4+/S2- XPS; 1T/2H fraction unresolved"
+    },
+    "identity_scope": "Exact reported identity/phase; unresolved identity is DOI-qualified. Not a universal composition-class equivalence.",
+    "supporting_sample_ids": [
+      "SAM-3b541d6cb49e8938"
+    ],
+    "supporting_DOIs": [
+      "10.1016/j.renene.2020.07.097"
+    ],
+    "reviewed_mechanism_labels_observed": [
+      "other"
+    ],
+    "direct_pair_labels_observed": [
+      "unknown"
+    ],
+    "curated_pair_mechanism_label": "unknown",
+    "curated_ChargeTransferClass": null,
+    "confidence": "unresolved",
+    "has_disagreement": true,
+    "disagreement_summary": [
+      [
+        "MoS2 is described both as n-type in Mott-Schottky analysis and as metallic/Pt-like cocatalyst. These descriptions do not independently establish 1T phase or Schottky transport.",
+        "XPS Mo-O is interpreted as bonding to SrTiO3 although the primary architecture includes an intervening g-C3N4 shell; possible contact is not proof of an isolated pair pathway.",
+        "Main text HRTEM assigns SrTiO3 0.326 nm to (002); retained as reported, not independently reindexed.",
+        "HER units in text extraction can resemble mmol; visual Fig.8 and page4 show micromol/g/h."
+      ]
+    ],
+    "related_crosspaper_sample_ids": [],
+    "evidence_summary": [
+      {
+        "sample_id": "SAM-3b541d6cb49e8938",
+        "sample_label": "other",
+        "pair_label": "unknown",
+        "rationale": {
+          "sample_rationale": "Use existing other label for the explicitly described composite architecture: g-C3N4/SrTiO3 heterojunction plus MoS2 cocatalyst. Band/transport/control data support that descriptive sample mechanism at medium confidence. Do not force a single binary topology onto the whole architecture; other here is not a transferable pair-level ML class.",
+          "pair_rationale": "Binary MoS2/SrTiO3 control shows improved HER/photocurrent, not a uniquely resolved transfer topology. Shell architecture and possible Mo-O contact do not establish direct pair Type-II/Schottky; cocatalysis is not that proof."
+        }
+      }
+    ],
+    "training_eligible": false,
+    "detailed_label_training_eligible": false,
+    "in_primary_ABO3_scope": true,
+    "provenance": [
+      "PRV-2b49668dcc0099e7",
+      "PRV-166a7c5a420b59c1",
+      "PRV-1c34f3af493cdc93",
+      "PRV-c491116ba2810ffc",
+      "PRV-c59ab5a1f89c9d15",
+      "PRV-dcd2b5ab51d804d5"
+    ],
+    "needs_human_adjudication": true
+  },
+  {
+    "pair_id": "PAIR-b9834710b596af0a",
+    "oxide_identity": {
+      "formula_reported": "SrTiO3-delta",
+      "oxygen_deficiency": "delta=0",
+      "structure": "cubic Pm-3m",
+      "dopants": null,
+      "substitutions": null
+    },
+    "TMD_identity": {
+      "formula": "MoS2",
+      "phase": "2H explicitly verified for MoS2@SCOB by Raman/TEM; commercial MoS2 and2H model used elsewhere, not individually quantified for every hybrid."
+    },
+    "identity_scope": "Exact reported identity/phase; unresolved identity is DOI-qualified. Not a universal composition-class equivalence.",
+    "supporting_sample_ids": [
+      "SAM-9aed33964e86a32e"
+    ],
+    "supporting_DOIs": [
+      "10.1002/adfm.202008077"
+    ],
+    "reviewed_mechanism_labels_observed": [
+      "unknown"
+    ],
+    "direct_pair_labels_observed": [
+      "unknown"
+    ],
+    "curated_pair_mechanism_label": "unknown",
+    "curated_ChargeTransferClass": null,
+    "confidence": "unresolved",
+    "has_disagreement": true,
+    "disagreement_summary": [
+      []
+    ],
+    "related_crosspaper_sample_ids": [],
+    "evidence_summary": [
+      {
+        "sample_id": "SAM-9aed33964e86a32e",
+        "sample_label": "unknown",
+        "pair_label": "unknown",
+        "rationale": {
+          "variant_rationale": "Prepared hybrid/XRD and model interface; TiXPS unchanged; direct variant contact not independently imaged. Electron/proton acceptor chemistry and DFT equilibrium redistribution are useful P2 evidence but do not specify Type-II/p-n/Schottky/Z/S photocarrier topology. Preserve each experimental oxide separately; unknown applies to that unresolved label.",
+          "paper_rationale": "Electron/proton acceptor chemistry and DFT equilibrium redistribution are useful P2 evidence but do not specify Type-II/p-n/Schottky/Z/S photocarrier topology. Preserve each experimental oxide separately; unknown applies to that unresolved label."
+        }
+      }
+    ],
+    "training_eligible": false,
+    "detailed_label_training_eligible": false,
+    "in_primary_ABO3_scope": true,
+    "provenance": [
+      "PRV-be76128cbc580943",
+      "PRV-bd9194fe91acbc45",
+      "PRV-7061c23fe4b87781",
+      "PRV-7e96c6a149a2ecb7",
+      "PRV-ef1607b3a8a32a25",
+      "PRV-64f525ab23bccea7",
+      "PRV-69e09e6e44fa23e9",
+      "PRV-dd23947a8f953c2b",
+      "PRV-3f4a6d3525790ceb",
+      "PRV-2b4d7b378b667b05",
+      "PRV-d489115cd6acac96",
+      "PRV-1152661b53cf6f13",
+      "PRV-1565e4025406de9f",
+      "PRV-767d738f67a9de14",
+      "PRV-84c9b819edf39f57",
+      "PRV-d60faab300ec191c"
+    ],
+    "needs_human_adjudication": true
+  }
+]
