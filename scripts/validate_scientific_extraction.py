@@ -3,8 +3,37 @@ import argparse
 import hashlib
 import json
 import math
+import re
 from collections import Counter
 from pathlib import Path
+
+
+def recognize_hydrogen_unit(unit):
+    """Recognize bounded molar-unit spellings, without converting any values.
+
+    Returns the explicit amount scale and denominator, not evidence that a
+    normalization is scientifically justified. The source string is untouched.
+    """
+    if not isinstance(unit, str):
+        return None
+    spelling = ' '.join(unit.strip().translate(str.maketrans(
+        {'μ': 'u', 'µ': 'u', '⁻': '-', '−': '-', '¹': '1', '²': '2'})).split())
+    match = re.fullmatch(
+        r'(?P<amount>mol|mmol|umol)(?P<denominator>'
+        r'/h| h\^?-1|/g/h| g\^?-1 h\^?-1|/cm\^?2/h| cm\^?-2 h\^?-1)?', spelling)
+    if not match:
+        return None
+    denominator = (match['denominator'] or '').replace('^', '')
+    dimension, basis = {
+        '': ('amount', None),
+        '/h': ('absolute_rate', None), ' h-1': ('absolute_rate', None),
+        '/g/h': ('mass_normalized_rate', 'g'),
+        ' g-1 h-1': ('mass_normalized_rate', 'g'),
+        '/cm2/h': ('area_normalized_rate', 'cm2'),
+        ' cm-2 h-1': ('area_normalized_rate', 'cm2'),
+    }[denominator]
+    return dict(amount_unit=match['amount'], dimension=dimension,
+                normalization_basis=basis, time_unit=None if dimension == 'amount' else 'h')
 
 PRIMARY = {
     'papers': 'paper_id', 'samples': 'sample_id', 'sample_series': 'series_id',
@@ -323,9 +352,25 @@ def validate(container, root, check_hashes=True, artifact='<memory>', review_con
             emit('ERROR', 'NUMERIC_VALUE', m, 'Expected finite numeric assertion.'); blocking = True
         known_units = {'%', 'mmol/h', 'umol/h', 'μmol/h', 'µmol/h', 'mmol/g/h', 'umol/g/h', 'μmol/g/h',
                        'min^-1', 'min−1', '10^-2 min^-1', 'h^-1', 'mol/h', 'microA/cm2', 'mA/cm2', 'A/m2'}
-        if unit not in known_units or not quantity:
+        unit_recognition = recognize_hydrogen_unit(unit)
+        if (unit not in known_units and unit_recognition is None) or not quantity:
             emit('WARNING', 'UNIT_OR_QUANTITY_NOT_ASSESSABLE', m, 'Unit/quantity is missing or outside bounded recognized vocabulary; no repair attempted.')
             blocking = True; unassessable = True; reasons.append('Unit/quantity needs verification.')
+        # Explicit quantity names only: recognition never supplies duration/mass/area.
+        hydrogen_quantity = str(quantity).lower()
+        hydrogen_rates = {'hydrogen_evolution_rate', 'h2_evolution_rate',
+                          'mass_normalized_h2_evolution_rate', 'area_normalized_h2_evolution_rate'}
+        hydrogen_amounts = {'cumulative_h2', 'cumulative_hydrogen', 'h2_amount', 'hydrogen_amount'}
+        if hydrogen_quantity in hydrogen_rates | hydrogen_amounts:
+            dimension = unit_recognition['dimension'] if unit_recognition else None
+            mismatch = (dimension is not None and
+                        ((hydrogen_quantity in hydrogen_rates and dimension == 'amount') or
+                         (hydrogen_quantity in hydrogen_amounts and dimension != 'amount') or
+                         (hydrogen_quantity == 'mass_normalized_h2_evolution_rate' and dimension != 'mass_normalized_rate') or
+                         (hydrogen_quantity == 'area_normalized_h2_evolution_rate' and dimension != 'area_normalized_rate')))
+            if mismatch or (unit_recognition is None and unit in known_units):
+                emit('ERROR', 'UNIT_DIMENSION', m, 'Hydrogen quantity and explicit unit dimension disagree; no conversion inferred.')
+                blocking = True; reasons.append('Hydrogen quantity/unit dimension mismatch.')
         if quantity and ('rate_constant' in quantity or quantity == 'hydrogen_evolution_rate') and unit == '%':
             emit('ERROR', 'UNIT_DIMENSION', m, 'Rate quantity incorrectly uses a percentage unit.'); blocking = True
         if m.get('derived') and not m.get('derivation'):
@@ -373,7 +418,8 @@ def validate(container, root, check_hashes=True, artifact='<memory>', review_con
         potential_duplicates[sig] = m['measurement_id']
         assessment = dict(measurement_id=m['measurement_id'], paper_id=m.get('paper_id'), source_quality=sorted(flags),
                           quantitative_reuse=recommendation, reasons=reasons, nonblocking_missing_fields=ancillary,
-                          not_assessable=unassessable, researcher_approved=False)
+                          not_assessable=unassessable, researcher_approved=False,
+                          unit_recognition=unit_recognition)
         assessments.append(assessment)
         emit('INFO' if recommendation in {'PROVISIONALLY_USABLE', 'NOT_A_PRIMARY_TARGET'} else 'WARNING',
              'QUANTITATIVE_REUSE', m, recommendation + ': ' + '; '.join(reasons),

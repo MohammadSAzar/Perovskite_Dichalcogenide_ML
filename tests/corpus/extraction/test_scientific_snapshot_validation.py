@@ -23,6 +23,76 @@ def fixture():
     )
 
 
+@pytest.mark.parametrize('unit,dimension,basis', [
+    ('μmol', 'amount', None), ('µmol', 'amount', None), ('umol', 'amount', None),
+    ('μmol/h', 'absolute_rate', None), ('µmol h^-1', 'absolute_rate', None),
+    ('μmol h⁻¹', 'absolute_rate', None), ('mmol/h', 'absolute_rate', None),
+    ('μmol g⁻¹ h⁻¹', 'mass_normalized_rate', 'g'),
+    ('µmol g-1 h-1', 'mass_normalized_rate', 'g'),
+    ('umol/g/h', 'mass_normalized_rate', 'g'),
+    ('mmol g^-1 h^-1', 'mass_normalized_rate', 'g'),
+    ('mmol g⁻¹ h⁻¹', 'mass_normalized_rate', 'g'),
+    ('μmol cm^-2 h^-1', 'area_normalized_rate', 'cm2'),
+    ('µmol cm⁻² h⁻¹', 'area_normalized_rate', 'cm2'),
+    ('umol/cm2/h', 'area_normalized_rate', 'cm2'),
+])
+def test_hydrogen_unit_spellings_and_no_source_mutation(unit, dimension, basis):
+    result = MODULE.recognize_hydrogen_unit(unit)
+    assert result['dimension'] == dimension
+    assert result['normalization_basis'] == basis
+    x = fixture()
+    x['measurements'][0].update(original_unit=unit,
+        quantity_type='cumulative_H2' if dimension == 'amount' else 'H2_evolution_rate')
+    before = copy.deepcopy(x)
+    qc = MODULE.validate(x, '.', False)
+    assert not qc['errors']
+    assert qc['quantitative_assessments'][0]['quantitative_reuse'] == 'PROVISIONALLY_USABLE'
+    assert not qc['quantitative_assessments'][0]['researcher_approved']
+    assert x == before
+
+
+@pytest.mark.parametrize('unit', [None, '', 'μmol/g', 'μmol/cm2', 'μmol gh',
+    'μmol g h-1', 'μmol/g*h', 'μmol cm-1 h-1', 'μmol/g/h extra',
+    'not μmol/h', 'μmol/L/h', 'mA/cm2', 'μmol//h'])
+def test_hydrogen_units_reject_ambiguous_or_incompatible(unit):
+    assert MODULE.recognize_hydrogen_unit(unit) is None
+    x = fixture(); x['measurements'][0]['original_unit'] = unit
+    assert MODULE.validate(x, '.', False)['quantitative_assessments'][0]['quantitative_reuse'] == 'WITHHOLD_PENDING_REVIEW'
+
+
+@pytest.mark.parametrize('quantity,unit', [
+    ('cumulative_H2', 'μmol/h'), ('H2_evolution_rate', 'μmol'),
+    ('mass_normalized_h2_evolution_rate', 'μmol cm^-2 h^-1'),
+    ('area_normalized_h2_evolution_rate', 'μmol g⁻¹ h⁻¹'),
+])
+def test_hydrogen_dimensions_are_not_converted(quantity, unit):
+    x = fixture(); x['measurements'][0].update(quantity_type=quantity, original_unit=unit)
+    result = MODULE.validate(x, '.', False)
+    assert any(f['rule_id'] == 'UNIT_DIMENSION' for f in result['findings'])
+    assert result['quantitative_assessments'][0]['quantitative_reuse'] == 'WITHHOLD_PENDING_REVIEW'
+
+
+@pytest.mark.parametrize('blocker', ['conflict', 'attribution', 'missing_evidence'])
+def test_recognized_hydrogen_unit_does_not_clear_scientific_blockers(blocker):
+    x = fixture(); m = x['measurements'][0]
+    m['original_unit'] = 'µmol g-1 h-1'
+    if blocker == 'conflict':
+        m.update(status='conflicting_source_assertion', conflict_group='G', not_independent_replicate=True)
+    elif blocker == 'attribution':
+        m['attribution_status'] = 'unresolved'
+    else:
+        m['blocking_missing_fields'] = ['gas quantification evidence']
+    result = MODULE.validate(x, '.', False)['quantitative_assessments'][0]
+    assert result['quantitative_reuse'] == 'WITHHOLD_PENDING_REVIEW'
+    assert not result['researcher_approved']
+
+
+def test_hydrogen_mu_equivalence_preserves_scale():
+    assert MODULE.recognize_hydrogen_unit('μmol') == MODULE.recognize_hydrogen_unit('µmol') == MODULE.recognize_hydrogen_unit('umol')
+    assert MODULE.recognize_hydrogen_unit('mmol')['amount_unit'] == 'mmol'
+    assert MODULE.recognize_hydrogen_unit('μmol')['amount_unit'] == 'umol'
+
+
 def test_valid_and_wrapped():
     x = fixture()
     assert not MODULE.validate(x, '.', False)['errors']
