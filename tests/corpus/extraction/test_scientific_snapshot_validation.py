@@ -35,14 +35,27 @@ def fixture():
     ('μmol cm^-2 h^-1', 'area_normalized_rate', 'cm2'),
     ('µmol cm⁻² h⁻¹', 'area_normalized_rate', 'cm2'),
     ('umol/cm2/h', 'area_normalized_rate', 'cm2'),
+    ('mol', 'amount', None), ('mmol', 'amount', None),
+    ('mol/h', 'absolute_rate', None),
+    ('mmol h⁻¹ g⁻¹', 'mass_normalized_rate', 'g'),
+    ('mmol·h⁻¹·g⁻¹', 'mass_normalized_rate', 'g'),
+    ('μmol·g⁻¹', 'mass_normalized_amount', 'g'),
+    ('μmol/g', 'mass_normalized_amount', 'g'),
+    ('µmol g^-1', 'mass_normalized_amount', 'g'),
+    ('umol g-1', 'mass_normalized_amount', 'g'),
+    ('µmol ⋅ g⁻¹ ⋅ h⁻¹', 'mass_normalized_rate', 'g'),
+    ('umol/h/g', 'mass_normalized_rate', 'g'),
+    ('umol h^-1 cm^-2', 'area_normalized_rate', 'cm2'),
+    ('umol/h/cm^2', 'area_normalized_rate', 'cm2'),
 ])
 def test_hydrogen_unit_spellings_and_no_source_mutation(unit, dimension, basis):
     result = MODULE.recognize_hydrogen_unit(unit)
     assert result['dimension'] == dimension
     assert result['normalization_basis'] == basis
+    assert result['time_unit'] == ('h' if dimension.endswith('_rate') else None)
     x = fixture()
     x['measurements'][0].update(original_unit=unit,
-        quantity_type='cumulative_H2' if dimension == 'amount' else 'H2_evolution_rate')
+        quantity_type={'amount': 'cumulative_H2', 'mass_normalized_amount': 'mass_normalized_H2_amount'}.get(dimension, 'H2_evolution_rate'))
     before = copy.deepcopy(x)
     qc = MODULE.validate(x, '.', False)
     assert not qc['errors']
@@ -51,7 +64,8 @@ def test_hydrogen_unit_spellings_and_no_source_mutation(unit, dimension, basis):
     assert x == before
 
 
-@pytest.mark.parametrize('unit', [None, '', 'μmol/g', 'μmol/cm2', 'μmol gh',
+@pytest.mark.parametrize('unit', [None, '', 'μmol/cm2', 'μmol gh',
+    'μmol··g⁻¹', 'μmol·', 'μmol g-1 g-1', 'μmol/h/g/h',
     'μmol g h-1', 'μmol/g*h', 'μmol cm-1 h-1', 'μmol/g/h extra',
     'not μmol/h', 'μmol/L/h', 'mA/cm2', 'μmol//h'])
 def test_hydrogen_units_reject_ambiguous_or_incompatible(unit):
@@ -64,6 +78,13 @@ def test_hydrogen_units_reject_ambiguous_or_incompatible(unit):
     ('cumulative_H2', 'μmol/h'), ('H2_evolution_rate', 'μmol'),
     ('mass_normalized_h2_evolution_rate', 'μmol cm^-2 h^-1'),
     ('area_normalized_h2_evolution_rate', 'μmol g⁻¹ h⁻¹'),
+    ('H2_evolution_rate', 'μmol/g'), ('cumulative_H2', 'μmol·g⁻¹'),
+    ('mass_normalized_H2_amount', 'μmol/h'),
+    ('mass_normalized_H2_amount', 'μmol g⁻¹ h⁻¹'),
+    ('mass_normalized_H2_amount', 'μmol'),
+    ('mass_normalized_H2_amount', 'μmol cm⁻² h⁻¹'),
+    ('mass_normalized_h2_evolution_rate', 'μmol/h'),
+    ('area_normalized_h2_evolution_rate', 'μmol/h'),
 ])
 def test_hydrogen_dimensions_are_not_converted(quantity, unit):
     x = fixture(); x['measurements'][0].update(quantity_type=quantity, original_unit=unit)
@@ -73,9 +94,11 @@ def test_hydrogen_dimensions_are_not_converted(quantity, unit):
 
 
 @pytest.mark.parametrize('blocker', ['conflict', 'attribution', 'missing_evidence'])
-def test_recognized_hydrogen_unit_does_not_clear_scientific_blockers(blocker):
+@pytest.mark.parametrize('quantity,unit', [('H2_evolution_rate', 'mmol·h⁻¹·g⁻¹'),
+    ('mass_normalized_H2_amount', 'μmol·g⁻¹'), ('H2_evolution_rate', 'µmol g-1 h-1')])
+def test_recognized_hydrogen_unit_does_not_clear_scientific_blockers(blocker, quantity, unit):
     x = fixture(); m = x['measurements'][0]
-    m['original_unit'] = 'µmol g-1 h-1'
+    m.update(original_unit=unit, quantity_type=quantity)
     if blocker == 'conflict':
         m.update(status='conflicting_source_assertion', conflict_group='G', not_independent_replicate=True)
     elif blocker == 'attribution':

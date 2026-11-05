@@ -18,22 +18,33 @@ def recognize_hydrogen_unit(unit):
         return None
     spelling = ' '.join(unit.strip().translate(str.maketrans(
         {'μ': 'u', 'µ': 'u', '⁻': '-', '−': '-', '¹': '1', '²': '2'})).split())
+    separator = r'(?: | ?[·⋅] ?)'
     match = re.fullmatch(
         r'(?P<amount>mol|mmol|umol)(?P<denominator>'
-        r'/h| h\^?-1|/g/h| g\^?-1 h\^?-1|/cm\^?2/h| cm\^?-2 h\^?-1)?', spelling)
+        rf'/h|{separator}h\^?-1|/g|{separator}g\^?-1|/g/h|/h/g|'
+        rf'{separator}g\^?-1{separator}h\^?-1|{separator}h\^?-1{separator}g\^?-1|'
+        rf'/cm\^?2/h|/h/cm\^?2|{separator}cm\^?-2{separator}h\^?-1|'
+        rf'{separator}h\^?-1{separator}cm\^?-2)?', spelling)
     if not match:
         return None
     denominator = (match['denominator'] or '').replace('^', '')
+    denominator = re.sub(r' ?[·⋅] ?', ' ', denominator)
     dimension, basis = {
         '': ('amount', None),
         '/h': ('absolute_rate', None), ' h-1': ('absolute_rate', None),
+        '/g': ('mass_normalized_amount', 'g'),
+        ' g-1': ('mass_normalized_amount', 'g'),
         '/g/h': ('mass_normalized_rate', 'g'),
+        '/h/g': ('mass_normalized_rate', 'g'),
         ' g-1 h-1': ('mass_normalized_rate', 'g'),
+        ' h-1 g-1': ('mass_normalized_rate', 'g'),
         '/cm2/h': ('area_normalized_rate', 'cm2'),
+        '/h/cm2': ('area_normalized_rate', 'cm2'),
         ' cm-2 h-1': ('area_normalized_rate', 'cm2'),
+        ' h-1 cm-2': ('area_normalized_rate', 'cm2'),
     }[denominator]
     return dict(amount_unit=match['amount'], dimension=dimension,
-                normalization_basis=basis, time_unit=None if dimension == 'amount' else 'h')
+                normalization_basis=basis, time_unit='h' if dimension.endswith('_rate') else None)
 
 PRIMARY = {
     'papers': 'paper_id', 'samples': 'sample_id', 'sample_series': 'series_id',
@@ -361,11 +372,14 @@ def validate(container, root, check_hashes=True, artifact='<memory>', review_con
         hydrogen_rates = {'hydrogen_evolution_rate', 'h2_evolution_rate',
                           'mass_normalized_h2_evolution_rate', 'area_normalized_h2_evolution_rate'}
         hydrogen_amounts = {'cumulative_h2', 'cumulative_hydrogen', 'h2_amount', 'hydrogen_amount'}
-        if hydrogen_quantity in hydrogen_rates | hydrogen_amounts:
+        mass_amounts = {'mass_normalized_h2_amount'}
+        if hydrogen_quantity in hydrogen_rates | hydrogen_amounts | mass_amounts:
             dimension = unit_recognition['dimension'] if unit_recognition else None
             mismatch = (dimension is not None and
-                        ((hydrogen_quantity in hydrogen_rates and dimension == 'amount') or
+                        ((hydrogen_quantity in hydrogen_rates and dimension not in
+                          {'absolute_rate', 'mass_normalized_rate', 'area_normalized_rate'}) or
                          (hydrogen_quantity in hydrogen_amounts and dimension != 'amount') or
+                         (hydrogen_quantity in mass_amounts and dimension != 'mass_normalized_amount') or
                          (hydrogen_quantity == 'mass_normalized_h2_evolution_rate' and dimension != 'mass_normalized_rate') or
                          (hydrogen_quantity == 'area_normalized_h2_evolution_rate' and dimension != 'area_normalized_rate')))
             if mismatch or (unit_recognition is None and unit in known_units):
