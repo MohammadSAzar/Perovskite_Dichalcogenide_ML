@@ -1,0 +1,114 @@
+{
+  "schema_version": "reliability_benchmark/0.1",
+  "git_head": "225ea2a4f28b696af8c81f2847bd6d5e8419d01d",
+  "protected_sha256": {
+    "data/interim/corpus/paper_document_registry_v0_1/registry_snapshot.json": "daa7f7f340061f7b34dff604f18ad5daafb01d978d981d00e2160c17c83e95a7",
+    "data/interim/corpus/scientific_extraction_pilot_v0_1/extraction_snapshot.json": "250b9426c19c7bf55a5b7c74824e130ef5bec1b847947c58fa1dfb8ec1021fe7",
+    "data/interim/corpus/scientific_extraction_validation_v0_1/validation_snapshot.json": "0707766cbb2e469d8497268935e8492ada78729c05aba413abb9211f6763cc54",
+    "data/interim/corpus/scientific_extraction_batch01_v0_1/extraction_snapshot.json": "f55abf67055b0445f4c42268f7625f8d9656cacafd636ee3e008ae63a838375f",
+    "data/interim/corpus/scientific_screening_v0_1/screening_snapshot.json": "d61b47383b19068a7428328b86491d6fd7cb27a37e8028f01592acb26af15b34",
+    "data/interim/corpus/bibliographic_enrichment_v0_1/bibliographic_enrichment.json": "0290e53a36233ccaeeb330a1fcb9171c9179831ade74fddfc0330d1920724599",
+    "data/interim/corpus/scientific_extraction_batch02_v0_1/extraction_snapshot.json": "19846d7f5e918c1f2741745db0e61d517df7505db293d57644acafd40e47ac6b",
+    "data/interim/corpus/scientific_extraction_batch03_v0_1/extraction_snapshot.json": "b1baee942e8cbf859a5a2b9ce417b4c83645a075475e567df0caa2f1717a473b",
+    "data/interim/corpus/scientific_extraction_batch04_v0_1/extraction_snapshot.json": "517a843415b238fcd3dae6d4caee79dae8b58e08611d6a10e4c6ddda57e0d8cf",
+    "data/interim/corpus/scientific_extraction_batch05_v0_1/extraction_snapshot.json": "28a30769f02ee49e23f9b21d21dc8b129cd9ba7f5fe3594462afd5a3d87cdb02",
+    "data/interim/corpus/scientific_extraction_batch06_v0_1/extraction_snapshot.json": "b68135a660cfd50e70edfe9080cab8eff4ff421866dd9a332b71bce7299e0097",
+    "data/interim/corpus/document_identity_pilot_v0_1/document_identities.json": "fe509895517da72f9177400a7f2a6747109e71122cd97034300f3f4c02736c38",
+    "data/interim/corpus/document_identity_batch02_v0_1/document_identities.json": "06a382b428bafdea86731bba8ea29c1009251a723b19f9d37d37b7da62f9f8ad",
+    "data/interim/corpus/document_identity_batch03_v0_1/document_identities.json": "6741405f73762bec88d4d4836b244f1efca86b4148b76c498d83208813443890",
+    "data/interim/corpus/document_identity_batch04_v0_1/document_identities.json": "2e8b2978080e304eeb63197d2cbf36b0a328aea69b8f57222c2ba5f738b38526",
+    "data/interim/corpus/document_identity_corrections_v0_1/doi_corrections.json": "481895c28a7d692e4461d6213312b55bb35d45022a1eaa2090564be8356dac39",
+    "scripts/validate_scientific_extraction.py": "cb13846677b33401ee5a0a13065bb32f8328b80ff044a3638801da1ebe8990cc",
+    "tests/corpus/extraction/test_scientific_snapshot_validation.py": "cff5c9fe7664eca38a1b630f94c3c722f27b728e4d969025f3d353a9ae4d7c9c",
+    "data/interim/corpus/stage20h_v0_1/stage20h_pair_labels.json": "9b7ee12528b84829efc61e96ef1602937b957e2cac958d187625d3c396d1d77f",
+    "data/interim/corpus/stage20h_v0_1/stage20h_papers.json": "86f6c0d5b447473733fd320602e4fe07c7432333661af03e8720a0b4366d5ac8",
+    "data/interim/corpus/stage20h_v0_1/stage20h_provenance_index.json": "a983e19730f67ddada60a76fecc2e23834767a5db2ddcaf1dd1a2504d56d005b",
+    "data/interim/corpus/stage20h_v0_1/stage20h_samples.json": "6b251a5900791b018b04e4c7da51ce79316862073232f9a4bc8c43bba20ae0ce",
+    "data/interim/corpus/stage20h_v0_1/stage20h_summary.json": "40fc118642c2f99d041cdebac28269f62843189d068066af8fa01fc6606e79a2",
+    "data/raw/literature/21-Papers (Manual Downloads)/10.1016.j.jcis.2025.137919.pdf": "de703fef02d22049302beb14a467f6ea81895c52df16ea7112654db4071be9eb",
+    "data/raw/literature/21-Papers (Manual Downloads)/10.1016.j.jece.2025.120064.pdf": "de68e975e4fb7d49d36d780501671d8c67cc85d259f5fcbdffc6d02f285d8cc5",
+    "data/raw/literature/21-Papers (Manual Downloads)/10.1016.j.molstruc.2024.137530.pdf": "a3a1b884fa704f636c9643bdc7153ee545f20662104b29d777e33a402d97a7fc",
+    "data/interim/corpus/scientific_extraction_batch07_v0_1/extraction_snapshot.json": "85b7049df07abc23beb6283509cc744468903cffb12c7c2bdc5059036407b4c4",
+    "data/raw/literature/21-Papers (Manual Downloads)/10.1016.j.susmat.2024.e01225.pdf": "654ae1efc888a7438b670a9e25468725acf37ef6162e03508e078329d124d64d",
+    "data/raw/literature/21-Papers (Manual Downloads)/10.1016.j.colsurfa.2024.135993.pdf": "ca48a83da7b13398aec159c8a096109e7634980085c67d82e2adfdab1753d919",
+    "data/raw/literature/21-Papers (Manual Downloads)/10.1002.aoc.6911.pdf": "bf6c1436e4071d670b112692b5aad9e2170b34ba74b1175dbec4934142580a53",
+    "data/review/corpus/scientific_qc_review_v0_1/PSK_TMD_Scientific_QC_Review_Matrix_First34_Adjudicated.xlsx": "f8ac96e9d1ea1b397ead0a3c97474767219e9da768d910fd4f68e081b694edf1"
+  },
+  "sources": {
+    "PAP-NC01-0024": {
+      "snapshot": "data/interim/corpus/scientific_extraction_batch06_v0_1/extraction_snapshot.json",
+      "paper": {
+        "paper_id": "PAP-NC01-0024",
+        "document_id": "DOC-BATCH04-0008",
+        "effective_doi": "10.1016/j.susmat.2024.e01225",
+        "title": "Designing a Z -scheme heterojunction photoactive LaCoO3/MoS2 for the sunlight irradiated organic and industrial wastewater treatment",
+        "pdf_path": "data/raw/literature/21-Papers (Manual Downloads)/10.1016.j.susmat.2024.e01225.pdf",
+        "sha256": "654ae1efc888a7438b670a9e25468725acf37ef6162e03508e078329d124d64d",
+        "source_version": "Publisher-formatted Elsevier article PDF",
+        "provenance_ids": [
+          "XB06-PROV-0003"
+        ],
+        "scientific_eligibility": "INCLUDE",
+        "publication_date_assertions": [
+          {
+            "date": "2024-12-24",
+            "role": "availableonline",
+            "source": "PDFp1"
+          },
+          {
+            "year": 2025,
+            "role": "journalvolume43issueyear",
+            "source": "PDFp1"
+          },
+          {
+            "year": 2024,
+            "role": "OpenAlex provider-reported publication year unspecified",
+            "source": "Registryyear_assertions/discovery /630/record"
+          },
+          {
+            "year": 2025,
+            "role": "Crossref provider-reported publication year unspecified",
+            "source": "Registryyear_assertions/discovery /601/record and /623/record"
+          }
+        ]
+      },
+      "pages": 15
+    },
+    "PAP-NC01-0016": {
+      "snapshot": "data/interim/corpus/scientific_extraction_batch01_v0_1/extraction_snapshot.json",
+      "paper": {
+        "paper_id": "PAP-NC01-0016",
+        "document_id": "DOC-BATCH03-0008",
+        "effective_doi": "10.1016/j.colsurfa.2024.135993",
+        "title": "MoS2/SrTiO3-x perovskite heterostructure: Fabrication, characterization, and comprehensive photodegradation study towards Rhodamine B",
+        "pdf_path": "data/raw/literature/21-Papers (Manual Downloads)/10.1016.j.colsurfa.2024.135993.pdf",
+        "sha256": "ca48a83da7b13398aec159c8a096109e7634980085c67d82e2adfdab1753d919",
+        "source_version": "Publisher-formatted Elsevier article PDF",
+        "provenance_ids": [
+          "XB01-PROV-0002"
+        ],
+        "scientific_eligibility": "INCLUDE"
+      },
+      "pages": 11
+    },
+    "PAP-NC01-0012": {
+      "snapshot": "data/interim/corpus/scientific_extraction_batch02_v0_1/extraction_snapshot.json",
+      "paper": {
+        "paper_id": "PAP-NC01-0012",
+        "document_id": "DOC-BATCH03-0004",
+        "effective_doi": "10.1002/aoc.6911",
+        "title": "Enhanced photocatalytic conversion of organic dyes using CeCoO3/MoS2 heterojunction as a highly effective visibleâ€گlightâ€گdriven photocatalyst",
+        "pdf_path": "data/raw/literature/21-Papers (Manual Downloads)/10.1002.aoc.6911.pdf",
+        "sha256": "bf6c1436e4071d670b112692b5aad9e2170b34ba74b1175dbec4934142580a53",
+        "source_version": "Publisher-formatted Wiley article PDF",
+        "provenance_ids": [
+          "XB02-PROV-0001"
+        ],
+        "scientific_eligibility": "INCLUDE"
+      },
+      "pages": 13
+    }
+  },
+  "workbook": "data/review/corpus/scientific_qc_review_v0_1/PSK_TMD_Scientific_QC_Review_Matrix_First34_Adjudicated.xlsx",
+  "audit_matrix_sha256": "997c49cc452387168133b2f2790c4e61903b32f2bf2eaabb5bac02b3d112d4de"
+}

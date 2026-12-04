@@ -1,0 +1,305 @@
+[
+  {
+    "quantity": "apparent_rate_constant",
+    "unit": "min⁻¹",
+    "value": 0.0281,
+    "old": [
+      {
+        "measurement_id": "M1",
+        "paper_id": "P1",
+        "source_quality": [
+          "CONDITION_INCOMPLETE",
+          "SOURCE_CONFIRMED"
+        ],
+        "quantitative_reuse": "CONDITIONALLY_USABLE",
+        "reasons": [
+          "Recognized unit does not establish metric compatibility."
+        ],
+        "nonblocking_missing_fields": [],
+        "not_assessable": true,
+        "researcher_approved": false,
+        "unit_recognition": null
+      }
+    ],
+    "new": [
+      {
+        "measurement_id": "M1",
+        "paper_id": "P1",
+        "source_quality": [
+          "SOURCE_CONFIRMED"
+        ],
+        "quantitative_reuse": "PROVISIONALLY_USABLE",
+        "reasons": [],
+        "nonblocking_missing_fields": [],
+        "not_assessable": false,
+        "researcher_approved": false,
+        "unit_recognition": null
+      }
+    ]
+  },
+  {
+    "quantity": "fit_R2",
+    "unit": "dimensionless",
+    "value": 0.712,
+    "old": [
+      {
+        "measurement_id": "M1",
+        "paper_id": "P1",
+        "source_quality": [
+          "CONDITION_INCOMPLETE",
+          "SOURCE_CONFIRMED"
+        ],
+        "quantitative_reuse": "CONDITIONALLY_USABLE",
+        "reasons": [
+          "Recognized unit does not establish metric compatibility."
+        ],
+        "nonblocking_missing_fields": [],
+        "not_assessable": true,
+        "researcher_approved": false,
+        "unit_recognition": null
+      }
+    ],
+    "new": [
+      {
+        "measurement_id": "M1",
+        "paper_id": "P1",
+        "source_quality": [
+          "NOT_PRIMARY_ML_TARGET",
+          "SOURCE_CONFIRMED"
+        ],
+        "quantitative_reuse": "NOT_A_PRIMARY_TARGET",
+        "reasons": [],
+        "nonblocking_missing_fields": [],
+        "not_assessable": false,
+        "researcher_approved": false,
+        "unit_recognition": null
+      }
+    ]
+  },
+  {
+    "quantity": "fit_R2",
+    "unit": "min^-1",
+    "value": 0.712,
+    "old": [
+      {
+        "measurement_id": "M1",
+        "paper_id": "P1",
+        "source_quality": [
+          "SOURCE_CONFIRMED"
+        ],
+        "quantitative_reuse": "PROVISIONALLY_USABLE",
+        "reasons": [],
+        "nonblocking_missing_fields": [],
+        "not_assessable": false,
+        "researcher_approved": false,
+        "unit_recognition": null
+      }
+    ],
+    "new": [
+      {
+        "measurement_id": "M1",
+        "paper_id": "P1",
+        "source_quality": [
+          "NOT_PRIMARY_ML_TARGET",
+          "SOURCE_CONFIRMED"
+        ],
+        "quantitative_reuse": "NOT_A_PRIMARY_TARGET",
+        "reasons": [
+          "Metric/unit incompatibility."
+        ],
+        "nonblocking_missing_fields": [],
+        "not_assessable": false,
+        "researcher_approved": false,
+        "unit_recognition": null
+      }
+    ]
+  },
+  {
+    "quantity": "COD_ratio",
+    "unit": "dimensionless",
+    "value": 0.26,
+    "old": [
+      {
+        "measurement_id": "M1",
+        "paper_id": "P1",
+        "source_quality": [
+          "CONDITION_INCOMPLETE",
+          "SOURCE_CONFIRMED"
+        ],
+        "quantitative_reuse": "CONDITIONALLY_USABLE",
+        "reasons": [
+          "Recognized unit does not establish metric compatibility."
+        ],
+        "nonblocking_missing_fields": [],
+        "not_assessable": true,
+        "researcher_approved": false,
+        "unit_recognition": null
+      }
+    ],
+    "new": [
+      {
+        "measurement_id": "M1",
+        "paper_id": "P1",
+        "source_quality": [
+          "SOURCE_CONFIRMED"
+        ],
+        "quantitative_reuse": "PROVISIONALLY_USABLE",
+        "reasons": [],
+        "nonblocking_missing_fields": [],
+        "not_assessable": false,
+        "researcher_approved": false,
+        "unit_recognition": null
+      }
+    ]
+  },
+  {
+    "quantity": "COD_ratio",
+    "unit": "%",
+    "value": 0.26,
+    "old": [
+      {
+        "measurement_id": "M1",
+        "paper_id": "P1",
+        "source_quality": [
+          "SOURCE_CONFIRMED"
+        ],
+        "quantitative_reuse": "PROVISIONALLY_USABLE",
+        "reasons": [],
+        "nonblocking_missing_fields": [],
+        "not_assessable": false,
+        "researcher_approved": false,
+        "unit_recognition": null
+      }
+    ],
+    "new": [
+      {
+        "measurement_id": "M1",
+        "paper_id": "P1",
+        "source_quality": [
+          "SOURCE_CONFIRMED"
+        ],
+        "quantitative_reuse": "WITHHOLD_PENDING_REVIEW",
+        "reasons": [
+          "Metric/unit incompatibility."
+        ],
+        "nonblocking_missing_fields": [],
+        "not_assessable": false,
+        "researcher_approved": false,
+        "unit_recognition": null
+      }
+    ]
+  },
+  {
+    "quantity": "TOC_concentration",
+    "unit": "ppm",
+    "value": 2053,
+    "old": [
+      {
+        "measurement_id": "M1",
+        "paper_id": "P1",
+        "source_quality": [
+          "CONDITION_INCOMPLETE",
+          "SOURCE_CONFIRMED"
+        ],
+        "quantitative_reuse": "CONDITIONALLY_USABLE",
+        "reasons": [
+          "Recognized unit does not establish metric compatibility."
+        ],
+        "nonblocking_missing_fields": [],
+        "not_assessable": true,
+        "researcher_approved": false,
+        "unit_recognition": null
+      }
+    ],
+    "new": [
+      {
+        "measurement_id": "M1",
+        "paper_id": "P1",
+        "source_quality": [
+          "CONDITION_INCOMPLETE",
+          "SOURCE_CONFIRMED"
+        ],
+        "quantitative_reuse": "CONDITIONALLY_USABLE",
+        "reasons": [
+          "Recognized unit does not establish metric compatibility."
+        ],
+        "nonblocking_missing_fields": [],
+        "not_assessable": true,
+        "researcher_approved": false,
+        "unit_recognition": null
+      }
+    ]
+  },
+  {
+    "quantity": "TOC_concentration",
+    "unit": "%",
+    "value": 2053,
+    "old": [
+      {
+        "measurement_id": "M1",
+        "paper_id": "P1",
+        "source_quality": [
+          "SOURCE_CONFIRMED"
+        ],
+        "quantitative_reuse": "PROVISIONALLY_USABLE",
+        "reasons": [],
+        "nonblocking_missing_fields": [],
+        "not_assessable": false,
+        "researcher_approved": false,
+        "unit_recognition": null
+      }
+    ],
+    "new": [
+      {
+        "measurement_id": "M1",
+        "paper_id": "P1",
+        "source_quality": [
+          "SOURCE_CONFIRMED"
+        ],
+        "quantitative_reuse": "WITHHOLD_PENDING_REVIEW",
+        "reasons": [
+          "Metric/unit incompatibility."
+        ],
+        "nonblocking_missing_fields": [],
+        "not_assessable": false,
+        "researcher_approved": false,
+        "unit_recognition": null
+      }
+    ]
+  },
+  {
+    "quantity": "COD_removal",
+    "unit": "%",
+    "value": 74,
+    "old": [
+      {
+        "measurement_id": "M1",
+        "paper_id": "P1",
+        "source_quality": [
+          "SOURCE_CONFIRMED"
+        ],
+        "quantitative_reuse": "PROVISIONALLY_USABLE",
+        "reasons": [],
+        "nonblocking_missing_fields": [],
+        "not_assessable": false,
+        "researcher_approved": false,
+        "unit_recognition": null
+      }
+    ],
+    "new": [
+      {
+        "measurement_id": "M1",
+        "paper_id": "P1",
+        "source_quality": [
+          "SOURCE_CONFIRMED"
+        ],
+        "quantitative_reuse": "PROVISIONALLY_USABLE",
+        "reasons": [],
+        "nonblocking_missing_fields": [],
+        "not_assessable": false,
+        "researcher_approved": false,
+        "unit_recognition": null
+      }
+    ]
+  }
+]

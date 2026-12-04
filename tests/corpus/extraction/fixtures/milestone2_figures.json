@@ -1,0 +1,128 @@
+{
+  "annotations": [
+    {
+      "paper_id": "PAP-NC01-0024",
+      "page": 11,
+      "figure": "Figure 8",
+      "panel": "c",
+      "box": [
+        447,
+        221,
+        485,
+        234
+      ],
+      "transcription": "R²=0.7120"
+    },
+    {
+      "paper_id": "PAP-NC01-0016",
+      "page": 8,
+      "figure": "Figure 6",
+      "panel": "c",
+      "box": [
+        200,
+        568,
+        237,
+        580
+      ],
+      "transcription": "r²=0.9833"
+    },
+    {
+      "paper_id": "PAP-NC01-0016",
+      "page": 8,
+      "figure": "Figure 6",
+      "panel": "d",
+      "box": [
+        432,
+        574,
+        465,
+        585
+      ],
+      "transcription": "r²=0.9823"
+    }
+  ],
+  "cycling": {
+    "paper_id": "PAP-NC01-0012",
+    "page": 11,
+    "figure": "Figure 11",
+    "render_scale": 2,
+    "pixel_uncertainty": 4,
+    "calibration_method": "Human-confirmed axis ticks and endpoint markers on full-page PyMuPDF scale2 PNG; no automated curve detection",
+    "cycles": [
+      {
+        "cycle": 1,
+        "x_pixels": [
+          205,
+          339
+        ],
+        "y_pixels": [
+          395,
+          132
+        ],
+        "point_pixels": [
+          339,
+          394
+        ]
+      },
+      {
+        "cycle": 2,
+        "x_pixels": [
+          379,
+          512
+        ],
+        "y_pixels": [
+          395,
+          132
+        ],
+        "point_pixels": [
+          512,
+          395
+        ]
+      },
+      {
+        "cycle": 3,
+        "x_pixels": [
+          552,
+          685
+        ],
+        "y_pixels": [
+          397,
+          132
+        ],
+        "point_pixels": [
+          685,
+          388
+        ]
+      },
+      {
+        "cycle": 4,
+        "x_pixels": [
+          724,
+          858
+        ],
+        "y_pixels": [
+          397,
+          132
+        ],
+        "point_pixels": [
+          858,
+          359
+        ]
+      },
+      {
+        "cycle": 5,
+        "x_pixels": [
+          896,
+          1030
+        ],
+        "y_pixels": [
+          397,
+          132
+        ],
+        "point_pixels": [
+          1030,
+          349
+        ]
+      }
+    ]
+  }
+}

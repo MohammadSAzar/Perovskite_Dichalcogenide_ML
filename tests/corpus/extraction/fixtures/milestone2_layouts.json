@@ -1,0 +1,1543 @@
+{
+  "table2": {
+    "table_id": "Table 2",
+    "id_prefix": "M2-T2",
+    "caption_box": [
+      35,
+      51,
+      292,
+      75
+    ],
+    "confirmation": "Source page10 render and PDF word geometry checked; supplied row/column bands, not automatic detection",
+    "rows": [
+      {
+        "label_box": [
+          65,
+          105,
+          98,
+          131
+        ],
+        "label_role": "sample",
+        "cells": [
+          {
+            "box": [
+              100,
+              105,
+              162,
+              131
+            ],
+            "header_box": [
+              100,
+              75,
+              162,
+              105
+            ],
+            "header_contains": "%MB",
+            "header_path": [
+              "MB",
+              "Degradation and Rate constant"
+            ],
+            "mode": "stacked_performance",
+            "metric": "mixed",
+            "unit": null
+          },
+          {
+            "box": [
+              164,
+              105,
+              226,
+              131
+            ],
+            "header_box": [
+              164,
+              75,
+              226,
+              105
+            ],
+            "header_contains": "%CV",
+            "header_path": [
+              "CV",
+              "Degradation and Rate constant"
+            ],
+            "mode": "stacked_performance",
+            "metric": "mixed",
+            "unit": null
+          },
+          {
+            "box": [
+              228,
+              105,
+              287,
+              131
+            ],
+            "header_box": [
+              228,
+              75,
+              287,
+              105
+            ],
+            "header_contains": "%EBT",
+            "header_path": [
+              "EBT",
+              "Degradation and Rate constant"
+            ],
+            "mode": "stacked_performance",
+            "metric": "mixed",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "label_box": [
+          65,
+          131,
+          98,
+          157
+        ],
+        "label_role": "sample",
+        "cells": [
+          {
+            "box": [
+              100,
+              131,
+              162,
+              157
+            ],
+            "header_box": [
+              100,
+              75,
+              162,
+              105
+            ],
+            "header_contains": "%MB",
+            "header_path": [
+              "MB",
+              "Degradation and Rate constant"
+            ],
+            "mode": "stacked_performance",
+            "metric": "mixed",
+            "unit": null
+          },
+          {
+            "box": [
+              164,
+              131,
+              226,
+              157
+            ],
+            "header_box": [
+              164,
+              75,
+              226,
+              105
+            ],
+            "header_contains": "%CV",
+            "header_path": [
+              "CV",
+              "Degradation and Rate constant"
+            ],
+            "mode": "stacked_performance",
+            "metric": "mixed",
+            "unit": null
+          },
+          {
+            "box": [
+              228,
+              131,
+              287,
+              157
+            ],
+            "header_box": [
+              228,
+              75,
+              287,
+              105
+            ],
+            "header_contains": "%EBT",
+            "header_path": [
+              "EBT",
+              "Degradation and Rate constant"
+            ],
+            "mode": "stacked_performance",
+            "metric": "mixed",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "label_box": [
+          65,
+          157,
+          98,
+          191
+        ],
+        "label_role": "sample",
+        "cells": [
+          {
+            "box": [
+              100,
+              157,
+              162,
+              191
+            ],
+            "header_box": [
+              100,
+              75,
+              162,
+              105
+            ],
+            "header_contains": "%MB",
+            "header_path": [
+              "MB",
+              "Degradation and Rate constant"
+            ],
+            "mode": "stacked_performance",
+            "metric": "mixed",
+            "unit": null
+          },
+          {
+            "box": [
+              164,
+              157,
+              226,
+              191
+            ],
+            "header_box": [
+              164,
+              75,
+              226,
+              105
+            ],
+            "header_contains": "%CV",
+            "header_path": [
+              "CV",
+              "Degradation and Rate constant"
+            ],
+            "mode": "stacked_performance",
+            "metric": "mixed",
+            "unit": null
+          },
+          {
+            "box": [
+              228,
+              157,
+              287,
+              191
+            ],
+            "header_box": [
+              228,
+              75,
+              287,
+              105
+            ],
+            "header_contains": "%EBT",
+            "header_path": [
+              "EBT",
+              "Degradation and Rate constant"
+            ],
+            "mode": "stacked_performance",
+            "metric": "mixed",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "label_box": [
+          65,
+          191,
+          98,
+          225
+        ],
+        "label_role": "sample",
+        "cells": [
+          {
+            "box": [
+              100,
+              191,
+              162,
+              225
+            ],
+            "header_box": [
+              100,
+              75,
+              162,
+              105
+            ],
+            "header_contains": "%MB",
+            "header_path": [
+              "MB",
+              "Degradation and Rate constant"
+            ],
+            "mode": "stacked_performance",
+            "metric": "mixed",
+            "unit": null
+          },
+          {
+            "box": [
+              164,
+              191,
+              226,
+              225
+            ],
+            "header_box": [
+              164,
+              75,
+              226,
+              105
+            ],
+            "header_contains": "%CV",
+            "header_path": [
+              "CV",
+              "Degradation and Rate constant"
+            ],
+            "mode": "stacked_performance",
+            "metric": "mixed",
+            "unit": null
+          },
+          {
+            "box": [
+              228,
+              191,
+              287,
+              225
+            ],
+            "header_box": [
+              228,
+              75,
+              287,
+              105
+            ],
+            "header_contains": "%EBT",
+            "header_path": [
+              "EBT",
+              "Degradation and Rate constant"
+            ],
+            "mode": "stacked_performance",
+            "metric": "mixed",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "label_box": [
+          65,
+          225,
+          98,
+          264
+        ],
+        "label_role": "sample",
+        "cells": [
+          {
+            "box": [
+              100,
+              225,
+              162,
+              264
+            ],
+            "header_box": [
+              100,
+              75,
+              162,
+              105
+            ],
+            "header_contains": "%MB",
+            "header_path": [
+              "MB",
+              "Degradation and Rate constant"
+            ],
+            "mode": "stacked_performance",
+            "metric": "mixed",
+            "unit": null
+          },
+          {
+            "box": [
+              164,
+              225,
+              226,
+              264
+            ],
+            "header_box": [
+              164,
+              75,
+              226,
+              105
+            ],
+            "header_contains": "%CV",
+            "header_path": [
+              "CV",
+              "Degradation and Rate constant"
+            ],
+            "mode": "stacked_performance",
+            "metric": "mixed",
+            "unit": null
+          },
+          {
+            "box": [
+              228,
+              225,
+              287,
+              264
+            ],
+            "header_box": [
+              228,
+              75,
+              287,
+              105
+            ],
+            "header_contains": "%EBT",
+            "header_path": [
+              "EBT",
+              "Degradation and Rate constant"
+            ],
+            "mode": "stacked_performance",
+            "metric": "mixed",
+            "unit": null
+          }
+        ]
+      }
+    ]
+  },
+  "table3": {
+    "table_id": "Table 3",
+    "id_prefix": "M2-T3",
+    "caption_box": [
+      35,
+      434,
+      294,
+      468
+    ],
+    "confirmation": "Source page10 present-work block checked; shared light cell explicitly spans block; brace-associated 45min remains unassigned",
+    "rows": [
+      {
+        "label_box": [
+          95,
+          695,
+          135,
+          708
+        ],
+        "label_role": "pollutant",
+        "reference_box": [
+          249,
+          694,
+          286,
+          724
+        ],
+        "cells": [
+          {
+            "box": [
+              140,
+              695,
+              184,
+              708
+            ],
+            "header_box": [
+              141,
+              468,
+              202,
+              490
+            ],
+            "header_contains": "degradation",
+            "header_path": [
+              "Degradation and time"
+            ],
+            "mode": "percent_time",
+            "metric": "mixed",
+            "unit": null
+          },
+          {
+            "box": [
+              209,
+              694,
+              240,
+              709
+            ],
+            "header_box": [
+              209,
+              468,
+              241,
+              490
+            ],
+            "header_contains": "Light",
+            "header_path": [
+              "Light source"
+            ],
+            "mode": "text",
+            "metric": "illumination_source",
+            "unit": null,
+            "shared_evidence": "Same merged Present work block; human confirmed shared Sunlight cell. No irradiance inferred."
+          }
+        ]
+      },
+      {
+        "label_box": [
+          95,
+          708,
+          135,
+          716
+        ],
+        "label_role": "pollutant",
+        "reference_box": [
+          249,
+          694,
+          286,
+          724
+        ],
+        "cells": [
+          {
+            "box": [
+              140,
+              708,
+              184,
+              716
+            ],
+            "header_box": [
+              141,
+              468,
+              202,
+              490
+            ],
+            "header_contains": "degradation",
+            "header_path": [
+              "Degradation and time"
+            ],
+            "mode": "percent_time",
+            "metric": "mixed",
+            "unit": null
+          },
+          {
+            "box": [
+              209,
+              694,
+              240,
+              709
+            ],
+            "header_box": [
+              209,
+              468,
+              241,
+              490
+            ],
+            "header_contains": "Light",
+            "header_path": [
+              "Light source"
+            ],
+            "mode": "text",
+            "metric": "illumination_source",
+            "unit": null,
+            "shared_evidence": "Same merged Present work block; human confirmed shared Sunlight cell. No irradiance inferred."
+          }
+        ]
+      },
+      {
+        "label_box": [
+          95,
+          716,
+          135,
+          724
+        ],
+        "label_role": "pollutant",
+        "reference_box": [
+          249,
+          694,
+          286,
+          724
+        ],
+        "cells": [
+          {
+            "box": [
+              140,
+              716,
+              184,
+              723.3
+            ],
+            "header_box": [
+              141,
+              468,
+              202,
+              490
+            ],
+            "header_contains": "degradation",
+            "header_path": [
+              "Degradation and time"
+            ],
+            "mode": "percent_time",
+            "metric": "mixed",
+            "unit": null
+          },
+          {
+            "box": [
+              209,
+              694,
+              240,
+              709
+            ],
+            "header_box": [
+              209,
+              468,
+              241,
+              490
+            ],
+            "header_contains": "Light",
+            "header_path": [
+              "Light source"
+            ],
+            "mode": "text",
+            "metric": "illumination_source",
+            "unit": null,
+            "shared_evidence": "Same merged Present work block; human confirmed shared Sunlight cell. No irradiance inferred."
+          }
+        ]
+      },
+      {
+        "label_box": [
+          95,
+          724,
+          135,
+          741
+        ],
+        "label_role": "pollutant",
+        "reference_box": [
+          249,
+          694,
+          286,
+          724
+        ],
+        "cells": [
+          {
+            "box": [
+              140,
+              723.3,
+              184,
+              731
+            ],
+            "header_box": [
+              141,
+              468,
+              202,
+              490
+            ],
+            "header_contains": "degradation",
+            "header_path": [
+              "Degradation and time"
+            ],
+            "mode": "percent_time",
+            "metric": "mixed",
+            "unit": null
+          },
+          {
+            "box": [
+              209,
+              694,
+              240,
+              709
+            ],
+            "header_box": [
+              209,
+              468,
+              241,
+              490
+            ],
+            "header_contains": "Light",
+            "header_path": [
+              "Light source"
+            ],
+            "mode": "text",
+            "metric": "illumination_source",
+            "unit": null,
+            "shared_evidence": "Same merged Present work block; human confirmed shared Sunlight cell. No irradiance inferred."
+          }
+        ]
+      }
+    ]
+  },
+  "table4": {
+    "table_id": "Table 4",
+    "id_prefix": "M2-T4",
+    "caption_box": [
+      40,
+      412,
+      289,
+      447
+    ],
+    "confirmation": "Source page11 ruled grid checked; Initial headers have PDF ligature encoding defect, interpretation manually confirmed",
+    "rows": [
+      {
+        "label_box": [
+          42,
+          481,
+          100,
+          505
+        ],
+        "label_role": "pollutant",
+        "cells": [
+          {
+            "box": [
+              101,
+              481,
+              130,
+              505
+            ],
+            "header_box": [
+              101,
+              447,
+              130,
+              481
+            ],
+            "header_contains": "pH",
+            "header_path": [
+              "Initial pH"
+            ],
+            "mode": "number",
+            "metric": "pH",
+            "unit": null,
+            "header_alias_evidence": "Human visual check of Table4 page11: Initial; embedded PDF uses control character for ti ligature. Raw header retained."
+          },
+          {
+            "box": [
+              131,
+              481,
+              159,
+              505
+            ],
+            "header_box": [
+              131,
+              447,
+              159,
+              481
+            ],
+            "header_contains": "pH",
+            "header_path": [
+              "Final pH"
+            ],
+            "mode": "number",
+            "metric": "pH",
+            "unit": null
+          },
+          {
+            "box": [
+              160,
+              481,
+              189,
+              505
+            ],
+            "header_box": [
+              160,
+              447,
+              189,
+              481
+            ],
+            "header_contains": "ppm",
+            "header_path": [
+              "Initial TOC"
+            ],
+            "mode": "number",
+            "metric": "TOC_concentration",
+            "unit": "ppm",
+            "header_alias_evidence": "Human visual check of Table4 page11: Initial; embedded PDF uses control character for ti ligature. Raw header retained."
+          },
+          {
+            "box": [
+              190,
+              481,
+              219,
+              505
+            ],
+            "header_box": [
+              190,
+              447,
+              219,
+              481
+            ],
+            "header_contains": "ppm",
+            "header_path": [
+              "Final TOC"
+            ],
+            "mode": "number",
+            "metric": "TOC_concentration",
+            "unit": "ppm"
+          },
+          {
+            "box": [
+              220,
+              481,
+              250,
+              505
+            ],
+            "header_box": [
+              220,
+              447,
+              250,
+              481
+            ],
+            "header_contains": "colour",
+            "header_path": [
+              "Initial colour"
+            ],
+            "mode": "text",
+            "metric": "colour",
+            "unit": null,
+            "header_alias_evidence": "Human visual check of Table4 page11: Initial; embedded PDF uses control character for ti ligature. Raw header retained."
+          },
+          {
+            "box": [
+              251,
+              481,
+              284,
+              505
+            ],
+            "header_box": [
+              251,
+              447,
+              284,
+              481
+            ],
+            "header_contains": "colour",
+            "header_path": [
+              "Final colour"
+            ],
+            "mode": "text",
+            "metric": "colour",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "label_box": [
+          42,
+          505,
+          100,
+          532
+        ],
+        "label_role": "pollutant",
+        "cells": [
+          {
+            "box": [
+              101,
+              505,
+              130,
+              532
+            ],
+            "header_box": [
+              101,
+              447,
+              130,
+              481
+            ],
+            "header_contains": "pH",
+            "header_path": [
+              "Initial pH"
+            ],
+            "mode": "number",
+            "metric": "pH",
+            "unit": null,
+            "header_alias_evidence": "Human visual check of Table4 page11: Initial; embedded PDF uses control character for ti ligature. Raw header retained."
+          },
+          {
+            "box": [
+              131,
+              505,
+              159,
+              532
+            ],
+            "header_box": [
+              131,
+              447,
+              159,
+              481
+            ],
+            "header_contains": "pH",
+            "header_path": [
+              "Final pH"
+            ],
+            "mode": "number",
+            "metric": "pH",
+            "unit": null
+          },
+          {
+            "box": [
+              160,
+              505,
+              189,
+              532
+            ],
+            "header_box": [
+              160,
+              447,
+              189,
+              481
+            ],
+            "header_contains": "ppm",
+            "header_path": [
+              "Initial TOC"
+            ],
+            "mode": "number",
+            "metric": "TOC_concentration",
+            "unit": "ppm",
+            "header_alias_evidence": "Human visual check of Table4 page11: Initial; embedded PDF uses control character for ti ligature. Raw header retained."
+          },
+          {
+            "box": [
+              190,
+              505,
+              219,
+              532
+            ],
+            "header_box": [
+              190,
+              447,
+              219,
+              481
+            ],
+            "header_contains": "ppm",
+            "header_path": [
+              "Final TOC"
+            ],
+            "mode": "number",
+            "metric": "TOC_concentration",
+            "unit": "ppm"
+          },
+          {
+            "box": [
+              220,
+              505,
+              250,
+              532
+            ],
+            "header_box": [
+              220,
+              447,
+              250,
+              481
+            ],
+            "header_contains": "colour",
+            "header_path": [
+              "Initial colour"
+            ],
+            "mode": "text",
+            "metric": "colour",
+            "unit": null,
+            "header_alias_evidence": "Human visual check of Table4 page11: Initial; embedded PDF uses control character for ti ligature. Raw header retained."
+          },
+          {
+            "box": [
+              251,
+              505,
+              284,
+              532
+            ],
+            "header_box": [
+              251,
+              447,
+              284,
+              481
+            ],
+            "header_contains": "colour",
+            "header_path": [
+              "Final colour"
+            ],
+            "mode": "text",
+            "metric": "colour",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "label_box": [
+          42,
+          532,
+          100,
+          557
+        ],
+        "label_role": "pollutant",
+        "cells": [
+          {
+            "box": [
+              101,
+              532,
+              130,
+              557
+            ],
+            "header_box": [
+              101,
+              447,
+              130,
+              481
+            ],
+            "header_contains": "pH",
+            "header_path": [
+              "Initial pH"
+            ],
+            "mode": "number",
+            "metric": "pH",
+            "unit": null,
+            "header_alias_evidence": "Human visual check of Table4 page11: Initial; embedded PDF uses control character for ti ligature. Raw header retained."
+          },
+          {
+            "box": [
+              131,
+              532,
+              159,
+              557
+            ],
+            "header_box": [
+              131,
+              447,
+              159,
+              481
+            ],
+            "header_contains": "pH",
+            "header_path": [
+              "Final pH"
+            ],
+            "mode": "number",
+            "metric": "pH",
+            "unit": null
+          },
+          {
+            "box": [
+              160,
+              532,
+              189,
+              557
+            ],
+            "header_box": [
+              160,
+              447,
+              189,
+              481
+            ],
+            "header_contains": "ppm",
+            "header_path": [
+              "Initial TOC"
+            ],
+            "mode": "number",
+            "metric": "TOC_concentration",
+            "unit": "ppm",
+            "header_alias_evidence": "Human visual check of Table4 page11: Initial; embedded PDF uses control character for ti ligature. Raw header retained."
+          },
+          {
+            "box": [
+              190,
+              532,
+              219,
+              557
+            ],
+            "header_box": [
+              190,
+              447,
+              219,
+              481
+            ],
+            "header_contains": "ppm",
+            "header_path": [
+              "Final TOC"
+            ],
+            "mode": "number",
+            "metric": "TOC_concentration",
+            "unit": "ppm"
+          },
+          {
+            "box": [
+              220,
+              532,
+              250,
+              557
+            ],
+            "header_box": [
+              220,
+              447,
+              250,
+              481
+            ],
+            "header_contains": "colour",
+            "header_path": [
+              "Initial colour"
+            ],
+            "mode": "text",
+            "metric": "colour",
+            "unit": null,
+            "header_alias_evidence": "Human visual check of Table4 page11: Initial; embedded PDF uses control character for ti ligature. Raw header retained."
+          },
+          {
+            "box": [
+              251,
+              532,
+              284,
+              557
+            ],
+            "header_box": [
+              251,
+              447,
+              284,
+              481
+            ],
+            "header_contains": "colour",
+            "header_path": [
+              "Final colour"
+            ],
+            "mode": "text",
+            "metric": "colour",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "label_box": [
+          42,
+          557,
+          100,
+          593
+        ],
+        "label_role": "pollutant",
+        "cells": [
+          {
+            "box": [
+              101,
+              557,
+              130,
+              593
+            ],
+            "header_box": [
+              101,
+              447,
+              130,
+              481
+            ],
+            "header_contains": "pH",
+            "header_path": [
+              "Initial pH"
+            ],
+            "mode": "number",
+            "metric": "pH",
+            "unit": null,
+            "header_alias_evidence": "Human visual check of Table4 page11: Initial; embedded PDF uses control character for ti ligature. Raw header retained."
+          },
+          {
+            "box": [
+              131,
+              557,
+              159,
+              593
+            ],
+            "header_box": [
+              131,
+              447,
+              159,
+              481
+            ],
+            "header_contains": "pH",
+            "header_path": [
+              "Final pH"
+            ],
+            "mode": "number",
+            "metric": "pH",
+            "unit": null
+          },
+          {
+            "box": [
+              160,
+              557,
+              189,
+              593
+            ],
+            "header_box": [
+              160,
+              447,
+              189,
+              481
+            ],
+            "header_contains": "ppm",
+            "header_path": [
+              "Initial TOC"
+            ],
+            "mode": "number",
+            "metric": "TOC_concentration",
+            "unit": "ppm",
+            "header_alias_evidence": "Human visual check of Table4 page11: Initial; embedded PDF uses control character for ti ligature. Raw header retained."
+          },
+          {
+            "box": [
+              190,
+              557,
+              219,
+              593
+            ],
+            "header_box": [
+              190,
+              447,
+              219,
+              481
+            ],
+            "header_contains": "ppm",
+            "header_path": [
+              "Final TOC"
+            ],
+            "mode": "number",
+            "metric": "TOC_concentration",
+            "unit": "ppm"
+          },
+          {
+            "box": [
+              220,
+              557,
+              250,
+              593
+            ],
+            "header_box": [
+              220,
+              447,
+              250,
+              481
+            ],
+            "header_contains": "colour",
+            "header_path": [
+              "Initial colour"
+            ],
+            "mode": "text",
+            "metric": "colour",
+            "unit": null,
+            "header_alias_evidence": "Human visual check of Table4 page11: Initial; embedded PDF uses control character for ti ligature. Raw header retained."
+          },
+          {
+            "box": [
+              251,
+              557,
+              284,
+              593
+            ],
+            "header_box": [
+              251,
+              447,
+              284,
+              481
+            ],
+            "header_contains": "colour",
+            "header_path": [
+              "Final colour"
+            ],
+            "mode": "text",
+            "metric": "colour",
+            "unit": null
+          }
+        ]
+      }
+    ]
+  },
+  "comparison_rows": {
+    "table_id": "Table 3",
+    "id_prefix": "M2-T3-REF",
+    "caption_box": [
+      35,
+      434,
+      294,
+      468
+    ],
+    "confirmation": "Source page10 present-work block checked; shared light cell explicitly spans block; brace-associated 45min remains unassigned",
+    "rows": [
+      {
+        "label_box": [
+          41,
+          490,
+          91,
+          516
+        ],
+        "label_role": "sample",
+        "reference_box": [
+          249,
+          490,
+          285,
+          516
+        ],
+        "cells": [
+          {
+            "box": [
+              141,
+              490,
+              201,
+              516
+            ],
+            "header_box": [
+              141,
+              468,
+              202,
+              490
+            ],
+            "header_contains": "degradation",
+            "header_path": [
+              "Degradation and time"
+            ],
+            "mode": "percent_time",
+            "metric": "mixed",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "label_box": [
+          41,
+          516,
+          91,
+          550
+        ],
+        "label_role": "sample",
+        "reference_box": [
+          249,
+          516,
+          285,
+          550
+        ],
+        "cells": [
+          {
+            "box": [
+              141,
+              516,
+              201,
+              550
+            ],
+            "header_box": [
+              141,
+              468,
+              202,
+              490
+            ],
+            "header_contains": "degradation",
+            "header_path": [
+              "Degradation and time"
+            ],
+            "mode": "percent_time",
+            "metric": "mixed",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "label_box": [
+          41,
+          550,
+          91,
+          576
+        ],
+        "label_role": "sample",
+        "reference_box": [
+          249,
+          550,
+          285,
+          576
+        ],
+        "cells": [
+          {
+            "box": [
+              141,
+              550,
+              201,
+              576
+            ],
+            "header_box": [
+              141,
+              468,
+              202,
+              490
+            ],
+            "header_contains": "degradation",
+            "header_path": [
+              "Degradation and time"
+            ],
+            "mode": "percent_time",
+            "metric": "mixed",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "label_box": [
+          41,
+          576,
+          91,
+          602
+        ],
+        "label_role": "sample",
+        "reference_box": [
+          249,
+          576,
+          285,
+          602
+        ],
+        "cells": [
+          {
+            "box": [
+              141,
+              576,
+              201,
+              602
+            ],
+            "header_box": [
+              141,
+              468,
+              202,
+              490
+            ],
+            "header_contains": "degradation",
+            "header_path": [
+              "Degradation and time"
+            ],
+            "mode": "percent_time",
+            "metric": "mixed",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "label_box": [
+          41,
+          602,
+          91,
+          628
+        ],
+        "label_role": "sample",
+        "reference_box": [
+          249,
+          602,
+          285,
+          628
+        ],
+        "cells": [
+          {
+            "box": [
+              141,
+              602,
+              201,
+              628
+            ],
+            "header_box": [
+              141,
+              468,
+              202,
+              490
+            ],
+            "header_contains": "degradation",
+            "header_path": [
+              "Degradation and time"
+            ],
+            "mode": "percent_time",
+            "metric": "mixed",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "label_box": [
+          41,
+          628,
+          91,
+          653
+        ],
+        "label_role": "sample",
+        "reference_box": [
+          249,
+          628,
+          285,
+          653
+        ],
+        "cells": [
+          {
+            "box": [
+              141,
+              628,
+              201,
+              653
+            ],
+            "header_box": [
+              141,
+              468,
+              202,
+              490
+            ],
+            "header_contains": "degradation",
+            "header_path": [
+              "Degradation and time"
+            ],
+            "mode": "percent_time",
+            "metric": "mixed",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "label_box": [
+          41,
+          653,
+          91,
+          670
+        ],
+        "label_role": "sample",
+        "reference_box": [
+          249,
+          653,
+          285,
+          670
+        ],
+        "cells": [
+          {
+            "box": [
+              141,
+              653,
+              201,
+              670
+            ],
+            "header_box": [
+              141,
+              468,
+              202,
+              490
+            ],
+            "header_contains": "degradation",
+            "header_path": [
+              "Degradation and time"
+            ],
+            "mode": "percent_time",
+            "metric": "mixed",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "label_box": [
+          41,
+          670,
+          91,
+          695
+        ],
+        "label_role": "sample",
+        "reference_box": [
+          249,
+          670,
+          285,
+          695
+        ],
+        "cells": [
+          {
+            "box": [
+              141,
+              670,
+              201,
+              695
+            ],
+            "header_box": [
+              141,
+              468,
+              202,
+              490
+            ],
+            "header_contains": "degradation",
+            "header_path": [
+              "Degradation and time"
+            ],
+            "mode": "percent_time",
+            "metric": "mixed",
+            "unit": null
+          }
+        ]
+      }
+    ]
+  }
+}

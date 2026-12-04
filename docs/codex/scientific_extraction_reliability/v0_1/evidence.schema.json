@@ -1,0 +1,592 @@
+{
+  "$defs": {
+    "AxisCalibration": {
+      "additionalProperties": false,
+      "properties": {
+        "metric": {
+          "minLength": 1,
+          "title": "Metric",
+          "type": "string"
+        },
+        "original_unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Original Unit"
+        },
+        "scale": {
+          "enum": [
+            "linear",
+            "logarithmic",
+            "unknown"
+          ],
+          "title": "Scale",
+          "type": "string"
+        },
+        "pixel_reference_points": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Pixel Reference Points"
+        },
+        "value_reference_points": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value Reference Points"
+        },
+        "displayed_limits": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Displayed Limits"
+        }
+      },
+      "required": [
+        "metric",
+        "original_unit",
+        "scale",
+        "pixel_reference_points",
+        "value_reference_points",
+        "displayed_limits"
+      ],
+      "title": "AxisCalibration",
+      "type": "object"
+    },
+    "CandidateLink": {
+      "additionalProperties": false,
+      "properties": {
+        "entity_type": {
+          "enum": [
+            "sample",
+            "test",
+            "condition"
+          ],
+          "title": "Entity Type",
+          "type": "string"
+        },
+        "entity_id": {
+          "minLength": 1,
+          "title": "Entity Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "candidate",
+            "source_supported",
+            "conflicting"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "evidence_reference": {
+          "minLength": 1,
+          "title": "Evidence Reference",
+          "type": "string"
+        }
+      },
+      "required": [
+        "entity_type",
+        "entity_id",
+        "status",
+        "evidence_reference"
+      ],
+      "title": "CandidateLink",
+      "type": "object"
+    },
+    "GraphReading": {
+      "additionalProperties": false,
+      "properties": {
+        "image_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Image Sha256",
+          "type": "string"
+        },
+        "render_description": {
+          "minLength": 1,
+          "title": "Render Description",
+          "type": "string"
+        },
+        "x_axis": {
+          "$ref": "#/$defs/AxisCalibration"
+        },
+        "y_axis": {
+          "$ref": "#/$defs/AxisCalibration"
+        },
+        "series_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Series Label"
+        },
+        "series_identity_evidence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Series Identity Evidence"
+        },
+        "point_pixels": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Point Pixels"
+        },
+        "error_bars": {
+          "enum": [
+            "present",
+            "absent",
+            "not_assessable"
+          ],
+          "title": "Error Bars",
+          "type": "string"
+        },
+        "uncertainty_description": {
+          "minLength": 1,
+          "title": "Uncertainty Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "image_sha256",
+        "render_description",
+        "x_axis",
+        "y_axis",
+        "series_label",
+        "series_identity_evidence",
+        "point_pixels",
+        "error_bars",
+        "uncertainty_description"
+      ],
+      "title": "GraphReading",
+      "type": "object"
+    },
+    "SourceLocation": {
+      "additionalProperties": false,
+      "properties": {
+        "paper_id": {
+          "minLength": 1,
+          "title": "Paper Id",
+          "type": "string"
+        },
+        "document_id": {
+          "minLength": 1,
+          "title": "Document Id",
+          "type": "string"
+        },
+        "document_version": {
+          "minLength": 1,
+          "title": "Document Version",
+          "type": "string"
+        },
+        "pdf_path": {
+          "minLength": 1,
+          "title": "Pdf Path",
+          "type": "string"
+        },
+        "pdf_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Pdf Sha256",
+          "type": "string"
+        },
+        "pdf_file_page": {
+          "minimum": 1,
+          "title": "Pdf File Page",
+          "type": "integer"
+        },
+        "section": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Section"
+        },
+        "table_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Table Id"
+        },
+        "figure_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Figure Id"
+        },
+        "panel_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Panel Id"
+        },
+        "caption_reference": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Caption Reference"
+        },
+        "footnote_references": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Footnote References",
+          "type": "array"
+        },
+        "source_description": {
+          "minLength": 1,
+          "title": "Source Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "paper_id",
+        "document_id",
+        "document_version",
+        "pdf_path",
+        "pdf_sha256",
+        "pdf_file_page",
+        "section",
+        "table_id",
+        "figure_id",
+        "panel_id",
+        "caption_reference",
+        "footnote_references",
+        "source_description"
+      ],
+      "title": "SourceLocation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "scientific_evidence/0.1",
+      "default": "scientific_evidence/0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "observation_id": {
+      "minLength": 1,
+      "title": "Observation Id",
+      "type": "string"
+    },
+    "source": {
+      "$ref": "#/$defs/SourceLocation"
+    },
+    "evidence_kind": {
+      "enum": [
+        "reported_numeric",
+        "figure_label_numeric",
+        "graph_digitized_estimate",
+        "derived_calculation",
+        "unresolved_source_assertion"
+      ],
+      "title": "Evidence Kind",
+      "type": "string"
+    },
+    "modality": {
+      "enum": [
+        "table",
+        "text",
+        "printed_figure_label",
+        "plotted_point",
+        "calculation"
+      ],
+      "title": "Modality",
+      "type": "string"
+    },
+    "original_displayed_value": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Original Displayed Value"
+    },
+    "original_unit": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Original Unit"
+    },
+    "numeric_value": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Numeric Value"
+    },
+    "metric_type": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Metric Type"
+    },
+    "measurement_basis": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Measurement Basis"
+    },
+    "row_label": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Row Label"
+    },
+    "column_header_path": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Column Header Path",
+      "type": "array"
+    },
+    "original_sample_label": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Original Sample Label"
+    },
+    "candidate_links": {
+      "items": {
+        "$ref": "#/$defs/CandidateLink"
+      },
+      "title": "Candidate Links",
+      "type": "array"
+    },
+    "extraction_method": {
+      "minLength": 1,
+      "title": "Extraction Method",
+      "type": "string"
+    },
+    "precision_description": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Precision Description"
+    },
+    "uncertainty_description": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Uncertainty Description"
+    },
+    "review_status": {
+      "enum": [
+        "UNREVIEWED",
+        "REVIEW_REQUIRED",
+        "SOURCE_CHECKED"
+      ],
+      "title": "Review Status",
+      "type": "string"
+    },
+    "missingness": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Missingness",
+      "type": "array"
+    },
+    "conflicts": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Conflicts",
+      "type": "array"
+    },
+    "graph_reading": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/GraphReading"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "parent_observation_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Parent Observation Ids",
+      "type": "array"
+    },
+    "derivation_reference": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Derivation Reference"
+    }
+  },
+  "required": [
+    "observation_id",
+    "source",
+    "evidence_kind",
+    "modality",
+    "original_displayed_value",
+    "original_unit",
+    "numeric_value",
+    "metric_type",
+    "measurement_basis",
+    "row_label",
+    "column_header_path",
+    "original_sample_label",
+    "candidate_links",
+    "extraction_method",
+    "precision_description",
+    "uncertainty_description",
+    "review_status",
+    "missingness",
+    "conflicts",
+    "graph_reading",
+    "parent_observation_ids",
+    "derivation_reference"
+  ],
+  "title": "EvidenceObservation",
+  "type": "object"
+}

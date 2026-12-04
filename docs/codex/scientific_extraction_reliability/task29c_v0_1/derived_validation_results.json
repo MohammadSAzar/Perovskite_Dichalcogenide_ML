@@ -1,0 +1,123 @@
+{
+  "examples": [
+    {
+      "output": {
+        "paper_id": "P",
+        "sample_id": "S",
+        "test_id": "T",
+        "assay_id": "A",
+        "normalization_basis": "same assay",
+        "provenance_ids": [
+          "V"
+        ],
+        "measurement_id": "O",
+        "quantity_type": "COD_removal",
+        "original_unit": "%",
+        "value": 74,
+        "derivation": {
+          "formula_id": "cod_reduction",
+          "version": "1",
+          "parent_ids": [
+            "I"
+          ],
+          "assumptions": [
+            "Matched COD reference"
+          ],
+          "decimal_places": 2,
+          "review_status": "conditional"
+        }
+      },
+      "operands": [
+        {
+          "paper_id": "P",
+          "sample_id": "S",
+          "test_id": "T",
+          "assay_id": "A",
+          "normalization_basis": "same assay",
+          "provenance_ids": [
+            "V"
+          ],
+          "measurement_id": "I",
+          "quantity_type": "COD_ratio",
+          "original_unit": "dimensionless",
+          "value": 0.26
+        }
+      ],
+      "assessment": {
+        "status": "CONDITIONALLY_VALID",
+        "findings": [],
+        "calculated_value": 74.0,
+        "researcher_approved": false,
+        "ml_eligible": false
+      }
+    },
+    {
+      "output": {
+        "paper_id": "P",
+        "sample_id": "S",
+        "test_id": "T",
+        "assay_id": "A",
+        "normalization_basis": "same assay",
+        "provenance_ids": [
+          "V"
+        ],
+        "measurement_id": "O",
+        "quantity_type": "TOC_removal",
+        "original_unit": "%",
+        "value": 20.83,
+        "derivation": {
+          "formula_id": "toc_reduction",
+          "version": "1",
+          "parent_ids": [
+            "I",
+            "F"
+          ],
+          "assumptions": [
+            "Matched COD reference"
+          ],
+          "decimal_places": 2,
+          "review_status": "conditional"
+        }
+      },
+      "operands": [
+        {
+          "paper_id": "P",
+          "sample_id": "S",
+          "test_id": "T",
+          "assay_id": "A",
+          "normalization_basis": "same assay",
+          "provenance_ids": [
+            "V"
+          ],
+          "measurement_id": "I",
+          "quantity_type": "TOC_concentration",
+          "original_unit": "ppm",
+          "value": 2593
+        },
+        {
+          "paper_id": "P",
+          "sample_id": "S",
+          "test_id": "T",
+          "assay_id": "A",
+          "normalization_basis": "same assay",
+          "provenance_ids": [
+            "V"
+          ],
+          "measurement_id": "F",
+          "quantity_type": "TOC_concentration",
+          "original_unit": "ppm",
+          "value": 2053
+        }
+      ],
+      "assessment": {
+        "status": "CONDITIONALLY_VALID",
+        "findings": [],
+        "calculated_value": 20.82529888160432,
+        "researcher_approved": false,
+        "ml_eligible": false
+      }
+    }
+  ],
+  "source_protection_mismatches": [],
+  "test_result": "180 passed; exit0"
+}

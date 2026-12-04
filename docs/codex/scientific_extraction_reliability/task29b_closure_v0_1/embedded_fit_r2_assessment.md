@@ -1,0 +1,4 @@
+# Embedded R2 disposition
+15 non-null embedded scalar fit_R2 values exist in Batch06. Parent inverse-time units are not inherited. Historical records have no dedicated fit_R2_unit field; separately printed dimensional annotations cannot be recovered from the scalar alone. Preserve the seven known Table2 anomalies in Milestone2 source evidence, without altering snapshots.
+
+The validator now checks finite scalar metadata and accepts optional fit_R2_unit and fit_R2_is_primary_performance annotations for review diagnostics. These are additive optional validation inputs, not a migration. Actual historical annotation population requires later authorization. Explicit anomalous units emit EMBEDDED_R2_UNIT_ANNOTATION without incorrectly invalidating parent k; primary-role annotations emit EMBEDDED_R2_ROLE_CONFLICT. Scalar metadata is never independently promoted to a target.

@@ -1,0 +1,12 @@
+# Tests and integrity
+
+Only test_evidence.py and milestone2_reference.py changed. Exact validator path is treated as evolving code; historical manifests are unchanged. All scientific hash checks remain. Reference runner verifies current code remains unchanged within its run.
+
+Commands used prefix `.\venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider`:
+1. tests/corpus/extraction/test_evidence.py::test_benchmark_json_references_and_protected_sources_when_available tests/corpus/extraction/test_pdf_evidence.py::test_real_pdf_reference_with_independent_oracle — exit0,2passed in6.63s.
+2. tests/corpus/extraction/test_evidence.py tests/corpus/extraction/test_pdf_evidence.py tests/corpus/extraction/test_scientific_units.py tests/corpus/extraction/test_metric_semantics.py tests/corpus/extraction/test_derived_validation.py tests/corpus/extraction/test_scientific_snapshot_validation.py — exit0,239passed in7.75s.
+3. tests/corpus/documents tests/corpus/extraction — exit0,382passed in8.83s.
+No skips or failures. Original source manifests verified strictly except authorized evolving validator. Production validator unchanged during this task. The targeted real-PDF test necessarily invokes its existing benchmark; no new benchmark or transcription created.
+
+Current snapshot validation uses validate(...,check_hashes=True,allow_validator_code_drift=True):
+[('data/interim/corpus/scientific_extraction_pilot_v0_1/extraction_snapshot.json', 0, 206), ('data/interim/corpus/scientific_extraction_validation_v0_1/validation_snapshot.json', 0, 348), ('data/interim/corpus/scientific_extraction_batch01_v0_1/extraction_snapshot.json', 0, 302), ('data/interim/corpus/scientific_extraction_batch02_v0_1/extraction_snapshot.json', 0, 205), ('data/interim/corpus/scientific_extraction_batch03_v0_1/extraction_snapshot.json', 0, 160), ('data/interim/corpus/scientific_extraction_batch04_v0_1/extraction_snapshot.json', 0, 118), ('data/interim/corpus/scientific_extraction_batch05_v0_1/extraction_snapshot.json', 0, 269), ('data/interim/corpus/scientific_extraction_batch06_v0_1/extraction_snapshot.json', 0, 244), ('data/interim/corpus/scientific_extraction_batch07_v0_1/extraction_snapshot.json', 0, 327)]

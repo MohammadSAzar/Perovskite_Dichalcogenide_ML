@@ -6,6 +6,7 @@ import math
 import re
 from collections import Counter
 from pathlib import Path
+from psk_tmd.corpus.extraction.derived_validation import validate_derivation
 
 
 def recognize_hydrogen_unit(unit):
@@ -45,6 +46,84 @@ def recognize_hydrogen_unit(unit):
     }[denominator]
     return dict(amount_unit=match['amount'], dimension=dimension,
                 normalization_basis=basis, time_unit='h' if dimension.endswith('_rate') else None)
+
+def recognize_scientific_unit(unit):
+    """Bounded vocabulary only; no metric acceptance or numerical conversion."""
+    if not isinstance(unit, str):
+        return None
+    hydrogen = recognize_hydrogen_unit(unit)
+    if hydrogen:
+        return dict(original_unit=unit, category='molar', **hydrogen)
+    spelling = ' '.join(unit.strip().translate(str.maketrans(
+        {'μ': 'u', 'µ': 'u', '⁻': '-', '−': '-', '¹': '1', '₀': '0'})).split())
+    current = spelling.replace('–', '-').replace('²', '2').replace('·', ' ')
+    if re.fullmatch(r'(?:uA|microA|mA)(?:/cm\^?2| cm\^?-2)|A/m2', current):
+        return dict(original_unit=unit, category='current_density', dimension='current_per_area')
+    match = re.fullmatch(r'(min|h)\^?-1', spelling)
+    if match:
+        return dict(original_unit=unit, category='inverse_time', dimension='inverse_time', time_unit=match[1])
+    vocabulary = {
+        'ppm': ('concentration', 'reported_ppm_basis_unspecified'),
+        'mg/L': ('concentration', 'mass_per_volume'),
+        'g/L': ('concentration', 'mass_per_volume'),
+        'ug/L': ('concentration', 'mass_per_volume'),
+        'dimensionless': ('dimensionless', 'dimensionless'),
+        '1': ('dimensionless', 'dimensionless'),
+        'C/C0': ('concentration_ratio', 'dimensionless'),
+        'COD/COD0': ('COD_ratio', 'dimensionless'),
+        '%': ('percent', 'dimensionless'),
+        'wt.%': ('weight_percent', 'mass_fraction'),
+        'wt%': ('weight_percent', 'mass_fraction'),
+        'wt.% ': ('weight_percent', 'mass_fraction'),
+    }
+    if spelling not in vocabulary:
+        return None
+    category, dimension = vocabulary[spelling]
+    return dict(original_unit=unit, category=category, dimension=dimension)
+
+
+def metric_unit_compatibility(quantity, unit):
+    """Return True/False/None (compatible/incompatible/not assessable).
+
+    Recognition is not approval. No range assumptions or conversions are made.
+    """
+    q = str(quantity).lower()
+    u = recognize_scientific_unit(unit)
+    category = u['category'] if u else None
+    dimension = u['dimension'] if u else None
+    if q in {'fit_r2', 'r_squared', 'r2', 'concentration_ratio', 'c/c0', 'cod_ratio', 'cod/cod0'}:
+        return category in {'dimensionless', 'concentration_ratio', 'COD_ratio'} if u else None
+    if q.endswith('rate_constant'):
+        return category == 'inverse_time' or unit == '10^-2 min^-1' if u or unit == '10^-2 min^-1' else None
+    if q in {'toc_concentration', 'final_cod'}:
+        return category == 'concentration' if u else None
+    if q in {'nominal_mass_fraction', 'nominal_component_mass_fraction', 'nominal_weight_percent'}:
+        return category in {'weight_percent', 'dimensionless'} if u else None
+    if q in {'photocurrent_density', 'piezocurrent_density', 'piezoelectric_current_density', 'short_circuit_current_density'}:
+        return category == 'current_density' if u else None
+    if q in {'cumulative_h2', 'cumulative_hydrogen', 'h2_amount', 'hydrogen_amount'}:
+        return dimension == 'amount' if u else None
+    if q == 'mass_normalized_h2_amount':
+        return dimension == 'mass_normalized_amount' if u else None
+    if q in {'hydrogen_evolution_rate', 'h2_evolution_rate', 'mass_normalized_h2_evolution_rate', 'area_normalized_h2_evolution_rate'}:
+        allowed = {'absolute_rate', 'mass_normalized_rate', 'area_normalized_rate'}
+        if q.startswith('mass_'): allowed = {'mass_normalized_rate'}
+        if q.startswith('area_'): allowed = {'area_normalized_rate'}
+        return dimension in allowed if u else None
+    percent_metrics = {
+        'cod_removal', 'cod_reduction_percent', 'toc_removal', 'toc_reduction_percent',
+        'dye_removal', 'dye_degradation', 'removal_percentage', 'degradation_efficiency',
+        'pollutant_removal', 'dye_conversion', 'reported_toc_percent', 'tc_toc_removal',
+        'rhb_removal', 'mb_removal', 'mo_removal', 'indole_removal',
+        'rhb_decolorization', 'industrial_effluent_decolorization',
+        'dye_degradation_efficiency', 'pollutant_degradation_efficiency',
+        'rhb_removal_efficiency', 'mo_removal_efficiency', 'mb_degradation_efficiency',
+        'tc_removal_efficiency', 'pollutant_removal_efficiency',
+    }
+    if q in percent_metrics:
+        return category == 'percent' if u else None
+    return None
+
 
 PRIMARY = {
     'papers': 'paper_id', 'samples': 'sample_id', 'sample_series': 'series_id',
@@ -358,15 +437,34 @@ def validate(container, root, check_hashes=True, artifact='<memory>', review_con
         if m.get('status') == 'conflicting_source_assertion' and (m.get('is_replicate') or m.get('replicate_id')):
             emit('ERROR', 'CONFLICT_AS_REPLICATE', m, 'Conflicting assertions cannot be independent replicates.')
         quantity, unit = m.get('quantity_type'), m.get('original_unit')
+        fit = m.get('fit_R2')
+        if fit is not None:
+            if not isinstance(fit, (int, float)) or isinstance(fit, bool) or not math.isfinite(fit):
+                emit('WARNING', 'EMBEDDED_R2_NOT_ASSESSABLE', m, 'Embedded fit_R2 is not a finite scalar; retain for review.')
+            # Never inherit the parent kinetic measurement's original_unit.
+            fit_unit = m.get('fit_R2_unit')
+            if fit_unit is not None and fit_unit not in {'1', 'dimensionless'}:
+                emit('WARNING', 'EMBEDDED_R2_UNIT_ANNOTATION', m, 'Explicit R2 unit annotation requires source review; parent unit is not reassigned.')
+            if m.get('fit_R2_is_primary_performance') is True:
+                emit('WARNING', 'EMBEDDED_R2_ROLE_CONFLICT', m, 'Embedded R2 remains fit metadata, not a separate primary target.')
         value = m.get('value')
         if not isinstance(value, (int, float)) or isinstance(value, bool) or not math.isfinite(value):
             emit('ERROR', 'NUMERIC_VALUE', m, 'Expected finite numeric assertion.'); blocking = True
         known_units = {'%', 'mmol/h', 'umol/h', 'μmol/h', 'µmol/h', 'mmol/g/h', 'umol/g/h', 'μmol/g/h',
                        'min^-1', 'min−1', '10^-2 min^-1', 'h^-1', 'mol/h', 'microA/cm2', 'mA/cm2', 'A/m2'}
         unit_recognition = recognize_hydrogen_unit(unit)
-        if (unit not in known_units and unit_recognition is None) or not quantity:
+        scientific_unit = recognize_scientific_unit(unit)
+        if (unit not in known_units and scientific_unit is None) or not quantity:
             emit('WARNING', 'UNIT_OR_QUANTITY_NOT_ASSESSABLE', m, 'Unit/quantity is missing or outside bounded recognized vocabulary; no repair attempted.')
             blocking = True; unassessable = True; reasons.append('Unit/quantity needs verification.')
+        compatibility = metric_unit_compatibility(quantity, unit)
+        if compatibility is False:
+            emit('ERROR', 'METRIC_UNIT_INCOMPATIBLE', m, 'Quantity and unit meaning disagree; no repair or conversion attempted.')
+            blocking = True; reasons.append('Metric/unit incompatibility.')
+        if compatibility is None or (quantity == 'TOC_concentration' and unit == 'ppm'):
+            emit('WARNING', 'METRIC_COMPATIBILITY_NOT_ASSESSED', m, 'Unsupported metric or concentration basis requires review; recognition is not scientific approval.')
+            incomplete = True; unassessable = True
+            reasons.append('Recognized unit does not establish metric compatibility.')
         # Explicit quantity names only: recognition never supplies duration/mass/area.
         hydrogen_quantity = str(quantity).lower()
         hydrogen_rates = {'hydrogen_evolution_rate', 'h2_evolution_rate',
@@ -387,8 +485,15 @@ def validate(container, root, check_hashes=True, artifact='<memory>', review_con
                 blocking = True; reasons.append('Hydrogen quantity/unit dimension mismatch.')
         if quantity and ('rate_constant' in quantity or quantity == 'hydrogen_evolution_rate') and unit == '%':
             emit('ERROR', 'UNIT_DIMENSION', m, 'Rate quantity incorrectly uses a percentage unit.'); blocking = True
-        if m.get('derived') and not m.get('derivation'):
-            emit('WARNING', 'DERIVATION_NOT_ASSESSABLE', m, 'Derived value lacks an explicit normalization derivation.'); blocking = True
+        if m.get('derived') or isinstance(m.get('derivation'), dict):
+            derivation_qc = validate_derivation(m, x.get('measurements', []))
+            if derivation_qc['status'] != 'CONDITIONALLY_VALID':
+                emit('WARNING', 'DERIVATION_NOT_ASSESSABLE', m, '; '.join(derivation_qc['findings']))
+                blocking = True; unassessable = True
+                reasons.append('Derived assertion requires traceable compatible operands and arithmetic.')
+            else:
+                incomplete = True
+                reasons.append('Arithmetic/context validated conditionally; no scientific approval inferred.')
         if not m.get('measurement_basis'):
             incomplete = True; reasons.append('Measurement basis is not explicit.')
         if 'graph' in str(m.get('value_origin', '')).lower() and not m.get('digitization_provenance'):
@@ -413,6 +518,7 @@ def validate(container, root, check_hashes=True, artifact='<memory>', review_con
         if incomplete:
             flags.add('CONDITION_INCOMPLETE')
         nonprimary = (m.get('is_primary_performance') is False or t.get('test_role') in {'supporting_characterization', 'mechanism_control', 'blank'} or
+                      str(quantity).lower() in {'fit_r2', 'r_squared', 'r2'} or
                       any(q in str(quantity).lower() for q in ('photocurrent', 'impedance', 'scavenger', 'band_gap')))
         if nonprimary:
             flags.add('NOT_PRIMARY_ML_TARGET')

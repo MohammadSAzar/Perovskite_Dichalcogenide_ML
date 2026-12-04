@@ -1,0 +1,168 @@
+[
+  {
+    "quantity": "apparent_rate_constant",
+    "unit": "min^-1",
+    "extra": null,
+    "errors": [],
+    "reuse": "PROVISIONALLY_USABLE",
+    "reasons": [],
+    "rules": [
+      "QUANTITATIVE_REUSE"
+    ]
+  },
+  {
+    "quantity": "apparent_rate_constant",
+    "unit": "min−1",
+    "extra": null,
+    "errors": [],
+    "reuse": "PROVISIONALLY_USABLE",
+    "reasons": [],
+    "rules": [
+      "QUANTITATIVE_REUSE"
+    ]
+  },
+  {
+    "quantity": "apparent_rate_constant",
+    "unit": "min⁻¹",
+    "extra": null,
+    "errors": [],
+    "reuse": "WITHHOLD_PENDING_REVIEW",
+    "reasons": [
+      "Unit/quantity needs verification."
+    ],
+    "rules": [
+      "QUANTITATIVE_REUSE",
+      "UNIT_OR_QUANTITY_NOT_ASSESSABLE"
+    ]
+  },
+  {
+    "quantity": "fit_R2",
+    "unit": "dimensionless",
+    "extra": {
+      "is_primary_performance": false
+    },
+    "errors": [],
+    "reuse": "NOT_A_PRIMARY_TARGET",
+    "reasons": [
+      "Unit/quantity needs verification."
+    ],
+    "rules": [
+      "QUANTITATIVE_REUSE",
+      "UNIT_OR_QUANTITY_NOT_ASSESSABLE"
+    ]
+  },
+  {
+    "quantity": "COD_ratio",
+    "unit": "dimensionless",
+    "extra": null,
+    "errors": [],
+    "reuse": "WITHHOLD_PENDING_REVIEW",
+    "reasons": [
+      "Unit/quantity needs verification."
+    ],
+    "rules": [
+      "QUANTITATIVE_REUSE",
+      "UNIT_OR_QUANTITY_NOT_ASSESSABLE"
+    ]
+  },
+  {
+    "quantity": "concentration_ratio",
+    "unit": "dimensionless",
+    "extra": null,
+    "errors": [],
+    "reuse": "WITHHOLD_PENDING_REVIEW",
+    "reasons": [
+      "Unit/quantity needs verification."
+    ],
+    "rules": [
+      "QUANTITATIVE_REUSE",
+      "UNIT_OR_QUANTITY_NOT_ASSESSABLE"
+    ]
+  },
+  {
+    "quantity": "dye_removal",
+    "unit": "%",
+    "extra": null,
+    "errors": [],
+    "reuse": "PROVISIONALLY_USABLE",
+    "reasons": [],
+    "rules": [
+      "QUANTITATIVE_REUSE"
+    ]
+  },
+  {
+    "quantity": "TOC_concentration",
+    "unit": "ppm",
+    "extra": null,
+    "errors": [],
+    "reuse": "WITHHOLD_PENDING_REVIEW",
+    "reasons": [
+      "Unit/quantity needs verification."
+    ],
+    "rules": [
+      "QUANTITATIVE_REUSE",
+      "UNIT_OR_QUANTITY_NOT_ASSESSABLE"
+    ]
+  },
+  {
+    "quantity": "COD_ratio",
+    "unit": "%",
+    "extra": null,
+    "errors": [],
+    "reuse": "PROVISIONALLY_USABLE",
+    "reasons": [],
+    "rules": [
+      "QUANTITATIVE_REUSE"
+    ]
+  },
+  {
+    "quantity": "TOC_concentration",
+    "unit": "%",
+    "extra": null,
+    "errors": [],
+    "reuse": "PROVISIONALLY_USABLE",
+    "reasons": [],
+    "rules": [
+      "QUANTITATIVE_REUSE"
+    ]
+  },
+  {
+    "quantity": "fit_R2",
+    "unit": "min^-1",
+    "extra": null,
+    "errors": [],
+    "reuse": "PROVISIONALLY_USABLE",
+    "reasons": [],
+    "rules": [
+      "QUANTITATIVE_REUSE"
+    ]
+  },
+  {
+    "quantity": "COD_removal",
+    "unit": "%",
+    "extra": {
+      "derived": true
+    },
+    "errors": [],
+    "reuse": "WITHHOLD_PENDING_REVIEW",
+    "reasons": [],
+    "rules": [
+      "DERIVATION_NOT_ASSESSABLE",
+      "QUANTITATIVE_REUSE"
+    ]
+  },
+  {
+    "quantity": "COD_removal",
+    "unit": "%",
+    "extra": {
+      "derived": true,
+      "derivation": "placeholder with no input IDs or formula"
+    },
+    "errors": [],
+    "reuse": "PROVISIONALLY_USABLE",
+    "reasons": [],
+    "rules": [
+      "QUANTITATIVE_REUSE"
+    ]
+  }
+]
