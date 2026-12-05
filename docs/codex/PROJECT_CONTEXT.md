@@ -5,10 +5,9 @@
 
 PSK = perovskite; TMD = transition metal dichalcogenide. Literature discovery covers PSK–TMD photocatalytic, photo-assisted and photoelectrocatalytic systems across applications, **not only water splitting**. Exclude irrelevant non-photocatalytic systems at screening, not by inventing a catalyst-type label.
 
-## Pipeline order
-Corpus discovery/acquisition → Label Dataset (experimental evidence and conditions) → Materials Pipeline (Materials Project / CMR) → Feature Dataset → Mapping (label-to-material provenance and uncertainty) → Integrated Dataset → Feature Engineering → Modeling Dataset → ML Pipeline.
+## Active execution roadmap
 
-The Corpus/Label pipeline primarily builds trustworthy experimental labels for later computational mapping; a rich metadata corpus is secondary. Do not start MP/CMR mapping before literature labels are scaled and quality-checked.
+Approved 2026-12-03, DR-018: [APPROVED_ROADMAP.md](APPROVED_ROADMAP.md) governs execution. Track A prioritizes corpus reconciliation, QC integration, multimodal NLP, independent benchmark, comprehensive corpus data, statistics/ML and the first research article. Track B preserves MP/CMR as a separate or explicitly approved parallel direction; experimental label mapping is not a mandatory Track A gate. The earlier label-first sequence is historical context, preserved in PROJECT_HISTORY.md. Scientific scope and accepted thesis are unchanged. CURRENT_STATE.md records factual checkpoints.
 
 ## Entity and label contracts
 - Experimental evidence is sample/condition-specific, with minimal sample-series structure. **No representative sample** or reference-sample selection.

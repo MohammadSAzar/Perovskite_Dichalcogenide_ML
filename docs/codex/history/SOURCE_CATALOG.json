@@ -1,0 +1,91 @@
+{
+  "schema": "ppks_source_catalog/1.0",
+  "as_of": "2026-12-04",
+  "repo_commit": "63d8a8d0447ee4199a806a9290f8782d3257cb6d",
+  "repository_zip_sha256": "2898b62b0d804d76b64451e1821126ddc7cb803356a096ef1281f12546fe87d1",
+  "conversation_export": {
+    "filename": "conversations.json",
+    "sha256": "ec3fb875df898ef60a5581f03a54f1c1fac7c3c8d97be86cc632a39825e691a1",
+    "threads": [
+      {
+        "title": "PhD Project Support",
+        "conversation_id": "6a7334ce-bb80-83eb-abc8-123a52592f80",
+        "export_create_utc": "2026-08-05T13:06:33.346790+00:00",
+        "export_update_utc": "2026-10-23T09:27:40.454648+00:00",
+        "active_branch_nodes": 2302,
+        "visible_user_messages": 692,
+        "visible_assistant_messages": 684
+      },
+      {
+        "title": "PhD Project Support - 2",
+        "conversation_id": "6ad9e596-714c-83ed-9832-f897713f3d05",
+        "export_create_utc": "2026-10-22T10:29:42.924504+00:00",
+        "export_update_utc": "2026-11-28T08:44:45.945511+00:00",
+        "active_branch_nodes": 1005,
+        "visible_user_messages": 195,
+        "visible_assistant_messages": 330
+      },
+      {
+        "title": "PhD Project Support - 3",
+        "conversation_id": "6b0a931a-4774-83ed-816e-475feef63804",
+        "export_create_utc": "2026-11-28T08:38:50.813309+00:00",
+        "export_update_utc": "2026-12-01T05:49:15.223093+00:00",
+        "active_branch_nodes": 101,
+        "visible_user_messages": 16,
+        "visible_assistant_messages": 25
+      }
+    ],
+    "coverage_note": "Three named project active branches, excluding unrelated conversations, internal reasoning, tool logs and nontext attachments. Export ends Dec 1; current conversation provides later milestone evidence. Neither raw export nor full message index should be committed."
+  },
+  "final_qc": {
+    "path": "data/review/corpus/scientific_qc_review_v0_1/PSK_TMD_Scientific_QC_Review_Matrix_Final.xlsx",
+    "sha256": "187141de937b07254bff0c7cee8609b00604fd4b6f23ca959434355aae5448e1",
+    "bytes": 390879,
+    "sheets": 110
+  },
+  "historical_first34": {
+    "path": "data/review/corpus/scientific_qc_review_v0_1/PSK_TMD_Scientific_QC_Review_Matrix_First34_Adjudicated.xlsx",
+    "sha256": "f8ac96e9d1ea1b397ead0a3c97474767219e9da768d910fd4f68e081b694edf1",
+    "bytes": 70471,
+    "status": "HISTORICAL_ARTIFACT_UNAVAILABLE"
+  },
+  "roadmap_assets": [
+    {
+      "file": "roadmap_assets/01_execution_roadmap.png",
+      "original_filename": "نقشه_راه_اجرایی_پروژه_پژوهشی.png",
+      "sha256": "5c1d6de0b2bc675958d48354d97791ac434afac287354525c359dcd5b16880d3",
+      "role": "illustrative summary; textual roadmap governs"
+    },
+    {
+      "file": "roadmap_assets/02_dual_track.png",
+      "original_filename": "dual_path_phd_project_infographic.png",
+      "sha256": "91f90ad2fcfe96004c1dc46f81c472ad57712fdd1f9b5615f0448fb2b109a5ed",
+      "role": "illustrative summary; textual roadmap governs"
+    },
+    {
+      "file": "roadmap_assets/03_statistics_and_ml.png",
+      "original_filename": "نقشه_راه_تحلیل_داده_و_یادگیری_ماشین.png",
+      "sha256": "85e1fd1314704722657544959da37ce78dd4e70249a0b6a3f5d71d9d0093b7d2",
+      "role": "illustrative summary; textual roadmap governs"
+    },
+    {
+      "file": "roadmap_assets/04_first_paper.png",
+      "original_filename": "برنامه_تولید_اولین_مقاله_پژوهشی.png",
+      "sha256": "4e9ffb28edcc955bb58142a7e493c2beb8fb9f6cde412a9f0a2ca46cc0e34d34",
+      "role": "illustrative summary; textual roadmap governs"
+    },
+    {
+      "file": "roadmap_assets/05_priorities.png",
+      "original_filename": "نقشه_اولویت_بندی_پروژه_در_پنج_مرحله.png",
+      "sha256": "be6b3a6411e158a0b0f2dbafbc1a2ca33a70a7e82764a2240a0223c74b976fa8",
+      "role": "illustrative summary; textual roadmap governs"
+    }
+  ],
+  "limitations": [
+    "No full current local repo or all raw/interim snapshots in ZIP.",
+    "Exact original latest roadmap approval wording is outside export; recovered from current project conversation and approved assets.",
+    "Past user-facing claims are historical reports, not fresh execution proof.",
+    "Prompt archive is heuristic and not exhaustive; missing attachments and truncated messages are possible."
+  ],
+  "roadmap_asset_path_base": "docs/codex/ in the intended repository; seed/ in this external bootstrap archive"
+}

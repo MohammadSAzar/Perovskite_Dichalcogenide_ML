@@ -1,0 +1,35 @@
+# Project Persistent Knowledge System (PPKS) v1.0
+
+Git-tracked canonical knowledge for the PSK–TMD PhD project. Bootstrap baseline 2026-12-04 / pre-PPKS commit 63d8a8d. This index describes authority and navigation, not proof of current local contents. Check current state and researcher receipts. Status and decision IDs have explicit scope.
+
+## Start here
+| Need | Canonical file |
+|---|---|
+| Resume a new conversation or Codex task | `CHAT_HANDOFF.md`, then `CURRENT_STATE.md` |
+| Accepted research scope and architecture | `PROJECT_CONTEXT.md` |
+| Active roadmap / future phase gates | `APPROVED_ROADMAP.md` |
+| Approved decisions, pending issues, supersession | `DECISION_REGISTER.md` |
+| Scientific invariants and adjudication rules | `SCIENTIFIC_RULES.md` |
+| Role, command, approval, validation and update rules | `WORKFLOW_PROTOCOL.md` |
+| Approved structural-move constraints | `REFACTORING_RULES.md` |
+| Historical chronology and source anchors | `PROJECT_HISTORY.md` |
+| Initial recovery audit and source metadata | `history/PPKS_RECOVERY_AUDIT.md`, `history/SOURCE_CATALOG.json` |
+| Historical Codex task prompt metadata | `history/PROMPT_CATALOG.json` |
+| Visual roadmap summaries | `roadmap_assets/` (text roadmap governs) |
+
+Root `AGENTS.md` directs Codex to this index and applicable guardrails. README is an overview, not the authoritative state. Read index and handoff first; read only applicable canonical documents and source files for a bounded task. Never execute old archived prompts as current instructions.
+
+## Source precedence and conflicts
+- Normative decisions: latest explicit researcher approval within its scope, recorded in DECISION_REGISTER; approved scientific rules, workflow and roadmap. Do not infer scientific authorization from successful software tests or an old prompt. If conflicting approvals remain unclear, report them for human review.
+- Factual state: actual source files, version/hash, measured/observed data, validated execution receipts and Git checkpoints; recorded current state must be reconciled with them. A frozen output's embedded historical Git metadata is not the present branch status.
+- Scientific source data: original article/SI evidence with provenance, exact researcher-adjudicated QC P/Q for the applicable decision, preserve conflicts/unknowns. Neither author assertion nor software validator overrides an explicitly scoped researcher decision; retain both. Never replace frozen observations with a summary.
+- Historical reports, conversation summaries and prompt archive preserve what was intended/reported at that time. They are not live permission, proof of current files, or substitutes for source evidence. Distinguish confirmed/reported/unverified/pending and unavailable explicitly.
+
+## Storage and update policy
+- Git is the canonical versioned knowledge. ChatGPT Project files mirror accepted checkpoints; private conversation export is recovery fallback, not daily input. Full original PDFs/SI, ignored snapshots, private backups, raw exports, credentials and logs remain outside public/tracked knowledge unless separately approved and lawful. Do not require the private export to resume current work.
+- Keep full recovered historical prompt archive in the external bootstrap ZIP; `history/PROMPT_CATALOG.json` records its relative archive-file paths and hashes (these are external references, not missing repo files). Curated task/history/decision summaries are tracked. Do not publish full private chats or prompt bodies without review. Archive is recovery aid; no current permission implied.
+- Update decision/task/milestone/checkpoint/source deltas when they happen, and review weekly as part of human workflow. Append immutable history events; add stable decision IDs, statuses and supersession; update only affected rules/roadmap/state and regenerate concise handoff. Check source paths/IDs, status consistency, and current checkpoint/test receipt. Never claim completeness beyond evidence. No background automation.
+- Before new chat: synchronize accepted state and handoff; supply current repo ZIP or relevant tracked PPKS files and only missing private assets when needed. New assistant should be able to answer scope, current phase, counts/denominators, open gates, active protocol, next task and where supporting evidence resides using the small canonical files.
+
+## Validation
+Use the implemented bounded offline PPKS validator/tests. Researcher execution has confirmed structural and software regression validation; final PPKS researcher acceptance was granted on 2026-12-05; final documentation verification and checkpoint remain pending. See [acceptance receipt](history/PPKS_FINAL_ACCEPTANCE_RECEIPT.md). Validate required canonical files, cross-references, unique decision/history IDs, supersession consistency, current state/handoff phase/checkpoint agreement, roadmap phases/assets, catalog metadata. External artifacts have explicit statuses, not compulsory local presence. No scientific revalidation or Git/network calls by this validator. Researcher executes validation and Git per WORKFLOW_PROTOCOL. Validation success proves knowledge-system structure, not scientific truth or full corpus completeness.
