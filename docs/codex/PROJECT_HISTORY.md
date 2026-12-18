@@ -80,3 +80,11 @@ Accepted checkpoint2d6f241effd129e85d85881f3886796bf9a192fe pushed; supplied his
 ## HIST-015 — 2026-12-10: P1-K01 Repository Baseline knowledge transfer (C)
 
 Recording date only; no task execution dates inferred. PPKS technical/operational acceptance ACCEPTED. Phase0 CLOSED (8/8 gates); outstanding Phase0 tasks 0. Phase1 authorization GRANTED. Repository Baseline COMPLETED: P1-T01 ACCEPTED, P1-T02 ACCEPTED, P1-T03 ACCEPTED_WITH_FINDINGS. Phase1 progress 3/24 (12.5%) under the current execution decomposition; overall exit gate remains open. Latest researcher-verified checkpoint: main, b440f29089a1beb5d481fe037d8da2d466248470; commit message `Record PPKS v1.0 operational acceptance and Phase 0 closure authorization`; push `2d6f241..b440f29 main -> main`; post-P1-T03 status `## main...origin/main`. These are transferred receipts, not live Codex checks. Mirror r3 reviewer14/14+CRC; Task90 storage52/52 files and9/9 directories,6 root directories,zero anomalies; Task91 synchronization9/9 complete. DR-024 records explicit status supersession. P1-T03 mapping, MAP-01–08 and three independent qualifications preserved in history/PHASE1_REPOSITORY_BASELINE_RECEIPT.md. No new checks, hashes or scientific acceptance inferred.
+
+## HIST-016 — 2026-12-18: Phase1 substantive acceptance and validation (C)
+
+Recording date only. DR-025 records researcher acceptance through P1-T22, 22/24 (91.7%). T20 focused 18 passed, generation and validation zero issues, regression 1316 passed, one skipped and one expected First34 warning. T21 independent 125/125 passed. T21 and T22 ACCEPTED_WITH_LIMITATIONS. Stage 7 CLOSED_WITH_LIMITATIONS. Stage 8 IN_PROGRESS with T23 documentation authorized. D08/G12 pending, no Phase2 authorization. See [reconciliation receipt](history/PHASE1_RECONCILIATION_ACCEPTANCE_RECEIPT.md).
+
+## HIST-017 — 2026-12-18: accepted local PPKS storage simplification (C)
+
+Recording date only. DR-026 records separate maintenance outside the roadmap count. Approved and verified LATEST_ONLY installation reduced 69 files to 22 while retaining six root directories and six lossless recovery exceptions. Their corrected total is 28100 bytes. The mirror remains 6f631ba_r1. See [storage evidence](history/PHASE1_RECONCILIATION_ACCEPTANCE_RECEIPT.md).
