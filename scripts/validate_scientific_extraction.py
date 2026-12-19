@@ -7,6 +7,7 @@ import re
 from collections import Counter
 from pathlib import Path
 from psk_tmd.corpus.extraction.derived_validation import validate_derivation
+from psk_tmd.corpus.extraction.scientific_validation import consume, historical, parents
 
 
 def recognize_hydrogen_unit(unit):
@@ -255,7 +256,7 @@ CONDITION_SCOPES = {'direct_test', 'explicit_shared_group', 'paper_general', 'in
 
 
 def validate(container, root, check_hashes=True, artifact='<memory>', review_context=None,
-             allow_validator_code_drift=False):
+             allow_validator_code_drift=False, *, overlay=None):
     """Advisory QC, without mutation or scientific inference.
 
     Future records can supply condition_scope, field_assertions, identity_status,
@@ -408,6 +409,49 @@ def validate(container, root, check_hashes=True, artifact='<memory>', review_con
 
     assessments = []
     potential_duplicates = {}
+    # Keep raw source diagnostics independently reproducible. Operations have
+    # a second, stricter boundary, including the approved historical overlay.
+    if overlay is None and any(historical(r) for table in ('measurements','mechanism_claims')
+                               for r in x.get(table, [])):
+        from psk_tmd.corpus.extraction.qc_overlay import build_overlay
+        try:
+            overlay = build_overlay(Path(root))
+        except (OSError, ValueError, KeyError, ImportError) as error:
+            emit('WARNING','QC_OVERLAY_UNAVAILABLE',{},str(error))
+
+    def bind(row):
+        test = idx['tests'].get(row.get('test_id'), {})
+        sample = idx['samples'].get(row.get('sample_id'), {})
+        condition = idx['conditions'].get(test.get('condition_id'), {})
+        bound = dict(row)
+        if ({row.get('measurement_id'),row.get('test_id'),row.get('sample_id'),
+             test.get('condition_id')} & blockers or test.get('condition_id') in condition_blocks):
+            bound['restriction'] = 'linked_review_or_condition'
+        if sample.get('identity_status') in ('ambiguous','unresolved'):
+            bound['restriction'] = 'unresolved_sample_identity'
+        if not historical(row) and not (overlay and overlay.contains_record(row.get('measurement_id'))):
+            bound.update(test=test, sample=sample, condition=condition)
+            bound.setdefault('condition_id',test.get('condition_id'))
+            bound.setdefault('conditions',condition)
+            if isinstance(bound['conditions'],dict) and any(
+                    k in condition and condition[k]!=v for k,v in bound['conditions'].items()):
+                bound['conditions'] = dict(bound['conditions'],conflicts=['condition record differs'])
+            bound.setdefault('material_id',sample.get('material_id'))
+            bound.setdefault('sample_attribution_status',test.get('sample_attribution_status'))
+            if test.get('sample_attribution_status') != 'explicit':
+                bound['attribution'] = 'unresolved'
+        return bound
+
+    def operational(row):
+        operands = parents(row)
+        derived = isinstance(row.get('derivation'),dict)
+        inputs = [bind(idx['measurements'].get(key, {'measurement_id':key,
+                  'paper_id':row.get('paper_id')})) for key in operands]
+        result = consume('derive' if derived else 'assess',bind(row),*inputs,overlay=overlay)
+        return dict(operation=result['operation'], compatibility=result['technical_compatibility'],
+                    reasons=result['reasons'], dependencies=sorted(result['qc_dependencies']),
+                    quantitative_use=result['quantitative_use'], ml_eligible=False)
+
     for m in x.get('measurements', []):
         t = idx['tests'].get(m.get('test_id'), {})
         sample = idx['samples'].get(m.get('sample_id'), {})
@@ -520,6 +564,20 @@ def validate(container, root, check_hashes=True, artifact='<memory>', review_con
         nonprimary = (m.get('is_primary_performance') is False or t.get('test_role') in {'supporting_characterization', 'mechanism_control', 'blank'} or
                       str(quantity).lower() in {'fit_r2', 'r_squared', 'r2'} or
                       any(q in str(quantity).lower() for q in ('photocurrent', 'impedance', 'scavenger', 'band_gap')))
+        gate = operational(m)
+        if blocking:
+            gate['compatibility'] = 'RESTRICTED'
+            gate['reasons'].append(dict(code='validator_veto',field='measurement_id',
+                input_index=0,scope={'measurement_id':m['measurement_id']},
+                references=m.get('provenance_ids',[])))
+        # Legacy completeness ratings describe source evidence only. A typed
+        # operation or reviewed dependency also vetoes the reuse recommendation.
+        if gate['compatibility']=='RESTRICTED' and (historical(m) or gate['dependencies'] or
+                'conditions' in m or 'attribution' in m or
+                any(r['code'].startswith(('overlay_', 'unverified_overlay', 'dependency_',
+                    'existing_restriction','isolated_assertion')) for r in gate['reasons'])):
+            blocking = True
+            reasons.append('Scientific operation restricted. See operation_guard for scope.')
         if nonprimary:
             flags.add('NOT_PRIMARY_ML_TARGET')
             recommendation = 'NOT_A_PRIMARY_TARGET'
@@ -533,13 +591,17 @@ def validate(container, root, check_hashes=True, artifact='<memory>', review_con
             recommendation = 'PROVISIONALLY_USABLE'
         sig = json.dumps([m.get(k) for k in ('sample_id', 'test_id', 'quantity_type', 'value', 'original_unit', 'time')], sort_keys=True)
         if sig in potential_duplicates:
+            gate['compatibility'] = 'RESTRICTED'
+            gate['reasons'].append(dict(code='potential_duplicate',field='measurement_id',
+                input_index=0,scope={'measurement_id':m['measurement_id']},
+                references=m.get('provenance_ids',[])))
             emit('WARNING', 'POTENTIAL_DUPLICATE', m, 'Same observation signature appears with different evidence; do not count mentions as replicates.')
             recommendation = 'NOT_A_PRIMARY_TARGET' if nonprimary else 'WITHHOLD_PENDING_REVIEW'
         potential_duplicates[sig] = m['measurement_id']
         assessment = dict(measurement_id=m['measurement_id'], paper_id=m.get('paper_id'), source_quality=sorted(flags),
                           quantitative_reuse=recommendation, reasons=reasons, nonblocking_missing_fields=ancillary,
                           not_assessable=unassessable, researcher_approved=False,
-                          unit_recognition=unit_recognition)
+                          unit_recognition=unit_recognition, operation_guard=gate)
         assessments.append(assessment)
         emit('INFO' if recommendation in {'PROVISIONALLY_USABLE', 'NOT_A_PRIMARY_TARGET'} else 'WARNING',
              'QUANTITATIVE_REUSE', m, recommendation + ': ' + '; '.join(reasons),
@@ -550,7 +612,11 @@ def validate(container, root, check_hashes=True, artifact='<memory>', review_con
             emit('INFO', 'UNASSIGNED_OBSERVATION_RETAINED', observation,
                  'Source observation remains outside assigned measurement targets; no sample or test invented.')
 
+    mechanism_guards = []
     for claim in x.get('mechanism_claims', []):
+        gate = consume('mechanism',claim,overlay=overlay)
+        mechanism_guards.append(dict(claim_id=claim.get('claim_id'), reasons=gate['reasons'],
+                                     compatibility=gate['technical_compatibility'],ml_eligible=False))
         if claim.get('ChargeTransferClass') is not None and claim['ChargeTransferClass'] not in ML_CLASSES:
             emit('ERROR', 'ML_ENUM', claim, 'Invalid ML class; unknown is not an ML class.')
         if claim.get('reviewed_mechanism_label') != 'unknown' and claim.get('confidence') not in {'high', 'medium', 'low'}:
@@ -594,6 +660,7 @@ def validate(container, root, check_hashes=True, artifact='<memory>', review_con
     return dict(errors=[f['explanation'] for f in findings if f['severity'] == 'ERROR'],
                 warnings=[f['explanation'] for f in findings if f['severity'] == 'WARNING'],
                 findings=findings, counts=base['counts'], quantitative_assessments=assessments,
+                mechanism_guards=mechanism_guards,
                 quantitative_inventory=inventories, known_evidenced_physical_runs=len(run_ids),
                 physical_run_total=None if unresolved_runs else len(run_ids),
                 test_rows_with_unestablished_run_identity=unresolved_runs,

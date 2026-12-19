@@ -88,3 +88,11 @@ Recording date only. DR-025 records researcher acceptance through P1-T22, 22/24 
 ## HIST-017 — 2026-12-18: accepted local PPKS storage simplification (C)
 
 Recording date only. DR-026 records separate maintenance outside the roadmap count. Approved and verified LATEST_ONLY installation reduced 69 files to 22 while retaining six root directories and six lossless recovery exceptions. Their corrected total is 28100 bytes. The mirror remains 6f631ba_r1. See [storage evidence](history/PHASE1_RECONCILIATION_ACCEPTANCE_RECEIPT.md).
+
+## HIST-018 — 2026-12-19: Phase 1 closure and transition (C)
+
+Recording date. DR-027 supersedes the pending closure in HIST-016. The researcher accepted T23 and T24, closed Stage 8 and Phase 1 with limitations (24/24 tasks, 8/8 deliverables, 12/12 gates, zero failures), and authorized Phase 2. Checkpoint 381f697 and mirror 381f697_r1 were synchronized. Project readback passed with limitations. See [acceptance receipt](history/PHASE2_ACCEPTANCE_RECEIPT.md).
+
+## HIST-019 — 2026-12-19: Phase 2 acceptance (C)
+
+DR-028 records binding of the approved current-corpus dispositions. DR-029 records final researcher acceptance of all four packages and Phase 2 closure with limitations. Researcher reported 66 focused passes and 1382 full passes, one skip, one expected warning and no failures. No quantitative or ML release. [Acceptance receipt](history/PHASE2_ACCEPTANCE_RECEIPT.md) records implementation scope, validation and Phase 3 inheritance. New Git and mirror persistence pending.
