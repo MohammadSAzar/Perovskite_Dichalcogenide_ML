@@ -104,3 +104,18 @@ Acceptance recording date. Researcher reports checkpoint 6a3674d installed and s
 ## HIST-021 — 2026-12-23: Phase 4 entry authorization (C)
 
 DR-032 records researcher approval of five packages and 17 engineering gates. Prepare the consolidated Git and PPKS checkpoint. After verified installation and Project synchronization, proceed directly to the synthetic P4-T01 slice. Phase 4 remains NOT_STARTED (0/5). No benchmark or release approval.
+
+## HIST-022 — P4-T01 acceptance (C)
+
+DR-033 follows researcher-confirmed Phase 3 checkpoint `4257899dd5cd7ae6eeb27aff499237ad1568a24d` on main, pushed and synchronized. Researcher accepted P4-T01 with limitations including R1 structured malformed-XML discovery failure without a successful commit, R2 inclusion of actual architecture documents in the knowledge fixture with unchanged validator, and R3 separate context and numerical diagnostics with evidence and restrictions preserved. P4-T01 Git persistence pending. Independent review used handoffs, researcher execution receipts and report readback without independent local execution.
+
+Researcher R3 targeted regression 6 passed in 1.52s. Combined focused regression 89 passed in 12.88s with unchanged observed Phase 2 QC accounting and restrictions. Final `python -B -m pytest -q --tb=short` returned 1405 passed, 1 skipped, 1 known First34 warning, zero failures in 68.41s. Historical integrity remains incomplete. Do not suppress the warning or substitute a workbook.
+
+Development evidence under [engineering gates §4](nlp_machine_architecture/v0_1/pipeline_validation_and_isolation.md#4-proposed-phase-4-gates), limited to tested scenarios:
+
+- G01 — regression and typed evidence round-trip, original precision and provenance preserved.
+- G02 — synthetic PDF/XML revision and digest checks, native anchors and task accounting. Wrong digest, missing page, blank page and malformed XML remain distinct. Fresh run: 3 completed sources, 3 discovered units, 5 completed text tasks. Sequential discovery restart only.
+- G03 — bounded prose, formula, explicit zero and uncertainty with ambiguous units and negation guarded. 3 candidates and 3 resolved attributions. XML retains native evidence with restricted consumption. Scientific recall NOT_ASSESSED.
+- G11 initial only — 1 SUPPORTED absolute conversion (2 mmol/h → 2000 µmol/h), 2 RESTRICTED operations. Full guarded derivation and withheld-grandparent coverage remain open. No broader gate pass or release inferred.
+
+Researcher report `$env:TEMP\psk-tmd-p4-t01-r3\synthetic-slice-v1\reports\0d780c9082b182cc48985e33037aee406aa153afcdfa6171f12727d47c9ae7a2.json` (filename stem is the semantic SHA-256). Direct readback for synthetic-unbound.pdf confirmed exactly `missing_context / normalization_basis`, `rate_or_basis_dimension / original_unit` and `unsupported_conversion / target_unit`. No `missing_or_invalid_value`. RESTRICTED, NO_RELEASE_GRANTED, converted null, ML eligibility and publication false.

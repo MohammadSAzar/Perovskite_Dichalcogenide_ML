@@ -18,6 +18,8 @@ def canonical_knowledge(tmp_path):
         shutil.copyfile(ROOT/'docs/codex'/(name+'.md'), base/(name+'.md'))
     shutil.copytree(ROOT/'docs/codex/history', base/'history')
     shutil.copytree(ROOT/'docs/codex/roadmap_assets', base/'roadmap_assets')
+    architecture = Path('nlp_machine_architecture/v0_1')
+    shutil.copytree(ROOT/'docs/codex'/architecture, base/architecture)
     return tmp_path
 
 

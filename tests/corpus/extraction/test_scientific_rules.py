@@ -209,6 +209,8 @@ def test_photon_metrics_cannot_be_substituted():
 
 def test_missingness_and_explicit_zero():
     supported(evaluate("compare",observation(value=0),observation(2)))
+    blocked(evaluate("assess", observation(value=float("nan"))), "missing_or_invalid_value")
+    blocked(evaluate("assess", observation(missingness=["numeric_value"])), "missing_or_invalid_value")
     for state in ("NOT_REPORTED","NOT_ASSESSED","NOT_AVAILABLE","AMBIGUOUS","CONFLICTING","NOT_APPLICABLE"):
         x = observation(value=None,missingness=[state])
         assert evaluate("preserve",x)["missingness"]==[[state]]
@@ -216,6 +218,23 @@ def test_missingness_and_explicit_zero():
     blocked(evaluate("compare",observation(si_required=True,si_status="NOT_AVAILABLE"),
                      observation(2)),"missing_si_support")
     blocked(evaluate("compare",observation(),observation(2,document_version="publisher")),"context_mismatch")
+
+
+@pytest.mark.parametrize("gap,code,field", [
+    ("original_unit", "missing_evidence", "original_unit"),
+    ("unknown_gap", "missing_evidence", "missingness"),
+    ("normalization_basis", "missing_context", "normalization_basis"),
+])
+def test_recorded_gap_blocks_otherwise_supported_conversion(gap, code, field):
+    row = hydrogen(missingness=[gap, gap])
+    result = evaluate("convert", row, target_unit="µmol/g/h")
+    blocked(result, code)
+    assert [(r["code"], r["field"]) for r in result["reasons"]] == [(code, field)]
+    assert result["submitted_evidence"] == [row]
+    assert result["missingness"] == [[gap, gap]]
+    assert "converted" not in result
+    assert result["quantitative_use"] == "NO_RELEASE_GRANTED"
+    assert not result["ml_eligible"] and not result["publication"]
 
 
 def test_mechanism_separation():

@@ -360,11 +360,23 @@ def _evaluate(operation, primary, *inputs, target_unit=None, vetoes=()):
             composition(r,fail)
         if not numeric:
             continue
+        # Every recorded gap still vetoes numeric use. Classify it by field.
+        gaps = r.get("missingness") or []
+        if not isinstance(gaps, list) or not all(isinstance(k, str) for k in gaps):
+            gaps = ["missingness"]  # Unclassified legacy input stays restricted.
+        remaining = set(gaps)
         for k in ("document_id","document_version","normalization_basis","sample_role"):
-            if not known(r.get(k)):
+            if not known(r.get(k)) or k in remaining:
                 fail("missing_context",k)
-        if r.get("missingness") or not quantitative.number(r.get("value")):
+                remaining.discard(k)
+        if not quantitative.number(r.get("value")) or "numeric_value" in remaining:
             fail("missing_or_invalid_value","value")
+        remaining.discard("numeric_value")
+        if "original_unit" in remaining:
+            fail("missing_evidence","original_unit")
+            remaining.discard("original_unit")
+        if remaining:
+            fail("missing_evidence","missingness")
         if r.get("review_status")=="UNREVIEWED":
             fail("unreviewed_source","review_status")
         if kind=="UNRESOLVED" or r.get("review_status")=="REVIEW_REQUIRED" and kind!="MACHINE_CALCULATION":
