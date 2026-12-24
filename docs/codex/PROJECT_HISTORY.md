@@ -96,3 +96,11 @@ Recording date. DR-027 supersedes the pending closure in HIST-016. The researche
 ## HIST-019 — 2026-12-19: Phase 2 acceptance (C)
 
 DR-028 records binding of the approved current-corpus dispositions. DR-029 records final researcher acceptance of all four packages and Phase 2 closure with limitations. Researcher reported 66 focused passes and 1382 full passes, one skip, one expected warning and no failures. No quantitative or ML release. [Acceptance receipt](history/PHASE2_ACCEPTANCE_RECEIPT.md) records implementation scope, validation and Phase 3 inheritance. New Git and mirror persistence pending.
+
+## HIST-020 — 2026-12-23: Phase 3 architecture acceptance (C)
+
+Acceptance recording date. Researcher reports checkpoint 6a3674d installed and synchronized as 6a3674d_r1 with 17 files and limited independent content readback. Four documentation packages produced 16 architecture documents and 51/51 reported supported design criteria. Independent review assessed supplied handoffs without a full independent document readback. Researcher accepted P3-T04 and closed Phase 3 with limitations, completing acceptance of 26 decisions (DR-030/031). No new runtime tests, extraction, schema changes or scientific decisions. See [Phase 3 receipt](history/PHASE3_ACCEPTANCE_RECEIPT.md).
+
+## HIST-021 — 2026-12-23: Phase 4 entry authorization (C)
+
+DR-032 records researcher approval of five packages and 17 engineering gates. Prepare the consolidated Git and PPKS checkpoint. After verified installation and Project synchronization, proceed directly to the synthetic P4-T01 slice. Phase 4 remains NOT_STARTED (0/5). No benchmark or release approval.

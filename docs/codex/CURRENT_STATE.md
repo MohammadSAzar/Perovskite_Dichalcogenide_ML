@@ -1,9 +1,15 @@
-# Current state — Phase 1 and Phase 2 closed with limitations (2026-12-19)
+# Current state — Phase 3 closed with limitations, Phase 4 entry authorized (2026-12-23)
 
-Last verified commit on main `381f697489675a5b5645561bc551301c02483f2a`, installed mirror `381f697_r1` (researcher receipts). These predate Phase 2 implementation. The new Git checkpoint, push and Project refresh are pending.
+Researcher receipts confirm main `6a3674de838d8496ed33ae509a59307ce700b7ca` and installed, synchronized `6a3674d_r1` (17 Project files). Independent content readback passed with limitations. Phase 3 Git persistence, replacement installation and Project synchronization are pending.
 
 ## Current objective
-**Current position.** Phase0 CLOSED (8/8). PPKS v1.0 ACCEPTED. Phase 1 CLOSED_WITH_LIMITATIONS (24/24 tasks, 8/8 deliverables, 12/12 gates passed, zero failed). Stage 8 closed. Phase 2 CLOSED_WITH_LIMITATIONS (4/4 packages accepted on the final closure record of 2026-12-19). Phase 3 — NLP Machine Architecture is next, NOT_STARTED and awaiting researcher direction after checkpoint synchronization. See [Phase 2 acceptance](history/PHASE2_ACCEPTANCE_RECEIPT.md), DR-027–DR-029.
+**Current position.** Phase0 CLOSED (8/8). PPKS v1.0 ACCEPTED. Phase 1 CLOSED_WITH_LIMITATIONS (24/24 tasks, 8/8 deliverables, 12/12 gates passed, zero failed). Stage 8 closed. Phase 2 CLOSED_WITH_LIMITATIONS (4/4). Phase 3 CLOSED_WITH_LIMITATIONS (4/4) on 2026-12-23. Phase 4 AUTHORIZED, NOT_STARTED (0/5). See [Phase 2 acceptance](history/PHASE2_ACCEPTANCE_RECEIPT.md) and [Phase 3 acceptance](history/PHASE3_ACCEPTANCE_RECEIPT.md), DR-030–DR-032.
+
+**Design baseline.** All 26 decisions accepted. The 51/51 design criteria across 16 documents do not demonstrate runtime behavior. Independent review covered the handoffs. GAP04, GAP07 and GAP12 have design treatments only. No new Phase 3 tests. Under `docs/codex/nlp_machine_architecture/v0_1/` use [the plan §2](nlp_machine_architecture/v0_1/phase4_implementation_plan.md), [execution §1](nlp_machine_architecture/v0_1/pipeline_orchestration_and_execution.md) and [gates §4](nlp_machine_architecture/v0_1/pipeline_validation_and_isolation.md). The architecture files belong in Git, outside the flat mirror.
+
+**Approved sequence.** P4-T01 runnable source-to-guard slice (G01–03, initial G11) → P4-T02 multimodal acquisition and native evidence (G02–07) → P4-T03 scientific resolution and scoped review (G08–12, initial G13) → P4-T04 reliability, recovery and restriction enforcement (G13–15) → P4-T05 independent evaluation readiness (G16–17). No engineering gate is claimed passed.
+
+**Limits.** Measure local resource ceilings. Keep advanced plots, OCR and intelligent extraction visible in coverage and reconsider material losses. No new dependency, paid backend or cloud approval. Blind workers require verified access denial before startup and separate custody. Folder separation alone is insufficient. Provisioning needs approval. Phase 5 accuracy is unverified. DR-P04 and DR-P05 remain pending. Preserve DR-006 and unresolved nulls. No loading-feature use, forced computational mapping, quantitative or dataset release, training or publication.
 
 ## Evidence and counts
 - Canonical historical inventory 51 = 22 Stage20H + 21 assistant-suggested manual downloads + 8 researcher-discovered. Four legacy pilot aliases not independent works. 29 registered documents. All 51 version equivalences NOT_VERIFIED and current clearances NOT_ASSESSED. SI existence and dependency links projected for 13/21 and 19/22 respectively. Seven filename associations do not verify content.
@@ -27,13 +33,13 @@ Commit `63d8a8d`: 74 files, +37833/-3; pushed five commits total. ZIP CRC verifi
 - Comprehensive common-protocol dataset, statistical analysis, defensible ML, first paper and Track B not complete. Packaging old editable Git pin/encoding and offline reproducibility deferred for a separate approved task.
 
 ## Next bounded action
-**Next bounded action.** Researcher runs `python scripts/validate_project_memory.py` and submits the result and delta for review. Then review the checkpoint scope, commit, push and verify synchronization under the human-assisted protocol. Prepare and verify replacement packages before authorized installation and researcher-controlled Project synchronization and readback.
+**Next bounded action.** Researcher runs `python scripts/validate_project_memory.py` and submits the result and delta for review. Then review the checkpoint scope, commit, push and verify synchronization under the human-assisted protocol. Prepare and verify replacement packages before authorized installation and researcher-controlled Project synchronization and readback. Only after checkpoint completion and synchronization proceed directly to P4-T01 with bounded synthetic PDF/XML fixtures, traceable evidence, coverage, explicit attribution and a guarded operation or documented veto. Stop at the slice gates.
 
-**Accepted implementation.** `build_overlay()` applies scoped Final QC and the approved P2-T02-F-v1 package. Of 129 cases, 75 APPLIED, 14 RESTRICTED, 7 PARTIAL, 8 CONFIRMED and 25 ISOLATED. Preserve the removed case and attribution limits. Use `consume()` through scientific rules or `overlay.validate_operation()` and respect `operation_guard` and `mechanism_guards`. Technical compatibility grants no release or ML permission. Researcher P2-T04 focused 66 passed in 8.16s, full 1382 passed, 1 skipped, 1 known First34 warning in 30.22s, zero failed.
+**Accepted implementation.** `build_overlay()` applies scoped Final QC and the approved P2-T02-F-v1 package. Of 129 cases, 75 APPLIED, 14 RESTRICTED, 7 PARTIAL, 8 CONFIRMED and 25 ISOLATED. Preserve the removed case and attribution limits. Use `consume()` through scientific rules or `overlay.validate_operation()` and respect `operation_guard` and `mechanism_guards`. Technical compatibility grants no release or ML permission. Researcher P2-T04 focused 66 passed in 8.16s, full 1382 passed, 1 skipped, 1 known First34 warning in 30.22s, zero failed. Preserve 18 FINAL Batch07 dispositions including 11 quantitative blockers, 44 Task30 holds and three prior holds. Require dependency closure and current guards across alternate projections.
 
-**Local PPKS only.** LATEST_ONLY keeps the verified checkpoint, transfer package and flat mirror. Preserve the bootstrap, legacy handoff and all seven manifest exceptions. The installed mirror predates this delta. The state marker records PPKS acceptance and historical bootstrap provenance. Phase 3 denotes the next planning position only.
+**Local PPKS only.** DR-026 LATEST_ONLY preserves the bootstrap, legacy handoff and all eight historical manifest exceptions. Preserve unique outgoing evidence before verified replacement and authorized retirement. The marker retains bootstrap provenance and PPKS acceptance. Phase 4 indicates entry position only.
 
-<!-- ppks-state: {"baseline_date": "2026-12-04", "baseline_commit": "63d8a8d0447ee4199a806a9290f8782d3257cb6d", "phase": 3, "status": "ACCEPTED"} -->
+<!-- ppks-state: {"baseline_date": "2026-12-04", "baseline_commit": "63d8a8d0447ee4199a806a9290f8782d3257cb6d", "phase": 4, "status": "ACCEPTED"} -->
 
 
 ## Historical receipts through P1-K01
