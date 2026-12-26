@@ -11,6 +11,7 @@ import pymupdf
 from .contracts import LIMITS, VERSION, digest, register
 from .operations import abstain, request_operation
 from . import regions, supplements
+from .integration import integrate
 from .store import encode, partition, publish
 from .text import bind_explicit, discover, read_text
 
@@ -19,10 +20,12 @@ def versions():
     here = Path(__file__).parent
     dependencies = [here / (n + ".py") for n in
                     ("contracts", "runner", "text", "operations", "store",
-                     "regions", "tables", "figures", "supplements", "fixtures")]
+                     "regions", "tables", "figures", "supplements", "fixtures",
+                     "resolution", "context", "review", "integration")]
     dependencies += [here.parent / (n + ".py") for n in
                      ("scientific_rules", "scientific_validation", "evidence",
-                      "quantitative_qc", "derived_validation", "passages", "pdf_evidence")]
+                      "quantitative_qc", "derived_validation", "passages", "pdf_evidence", "mechanism")]
+    dependencies.append(here.parents[1] / "band_material_assignment.py")
     dependencies += [here.parents[1] / "documents" / (n + ".py")
                      for n in ("pdf_text", "xml_text", "identity", "document", "sections")]
     return dict(python=platform.python_version(), pdf=pymupdf.VersionBind,
@@ -101,7 +104,7 @@ def process(slot, root, config, attempts):
     return record
 
 
-def run(plan):
+def run(plan, *, replay_receipts=()):
     if plan.profile != "development" or not 1 <= len(plan.slots) <= LIMITS["sources"]:
         raise ValueError("development profile and bounded source count required")
     if len({s.name for s in plan.slots}) != len(plan.slots):
@@ -153,6 +156,13 @@ def run(plan):
                         review_tasks=sum(bool(t.get("review_required")) for t in tasks),
                         routes=dict(Counter(a["candidate"].get("route", "slice") for a in claims)),
                         readers=dict(Counter(t["reader"] for t in tasks)))
+    ledger = report["scientific_resolution"] = integrate(records, replay_receipts)
+    report["mechanism_guards"] = [c["mechanism_guard"] for w in ledger["works"].values()
+                                  for c in w["claims"].values()]
+    if ledger["works"]:
+        report["preparation"] = "explicit_lineage_only"
+        report["later_scope"] = ["general resolution", "OCR", "models", "historical review",
+                                 "mechanism adjudication", "benchmark", "release"]
     data = encode(report)
     ref = digest(data)
     publish(root / "reports" / (ref + ".json"), data)
@@ -163,3 +173,12 @@ def run(plan):
             encode(dict(run=ref, attempts=attempts, seconds=perf_counter() - start,
                         report_bytes=len(data), peak_memory="NOT_MEASURED")))
     return manifest
+
+
+def run_historical(refs, revision, *, profile, operation="assess", target_unit=None):
+    """Separate H capability. Development and blind plans cannot load this port."""
+    if profile != "historical":
+        raise PermissionError("historical capability required")
+    from .historical import historical_view
+    return historical_view(refs, revision, profile=profile, operation=operation,
+                           target_unit=target_unit)

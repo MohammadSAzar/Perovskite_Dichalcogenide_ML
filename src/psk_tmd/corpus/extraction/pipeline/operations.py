@@ -1,4 +1,4 @@
-"""Only closed, source-supported PDF assertions can request technical conversion."""
+"""Guard closed PDF assertions and explicitly scoped development operations."""
 import pymupdf
 
 from ..evidence import CandidateLink, EvidenceObservation, SourceLocation
@@ -87,3 +87,124 @@ def request_operation(op, refs, purpose):
         context["quantitative_use"] = "WITHHELD"
     return scientific_rules.evaluate_evidence(
         op, [evidence], {key: context}, target_unit="µmol/h")
+
+
+def _operand(work, key):
+    link, obs = work["links"][key], work["observations"][key]
+    sid, tid = link["sample"]["target"], link["test"]["target"]
+    test = work["facts"]["test"][tid]
+    sample = work["samples"][sid]
+    independent = link["independence"] == "EXPLICIT"
+    return dict(paper_id=work["document"]["paper_id"], document_id=work["document"]["document_id"],
+                document_version=work["revision"], provenance_ids=[work["anchors"][k]["region"]
+                    for k in link["dependencies"]], sample_id=sid, sample_role=sample["role"],
+                material_id=sample["formula"], test_id=tid, assay_id=test["assay"],
+                condition_id=test["condition"], conditions=work["contexts"][tid]["fields"],
+                measurement_id=key, observation_key=link["event_key"], physical_run_id=link["run"],
+                independent_replicate=independent, independence_evidence=link["run"] if independent else None,
+                time=link["minute"], cycle=link["cycle"], quantity_type=obs["metric"],
+                signal=obs["signal"], measurement_basis=obs["basis"], normalization_basis=obs["basis"],
+                value=obs["numeric"], original_displayed_value=obs["value"], original_unit=obs["unit"],
+                value_origin="source_text", scope="sample", attribution="explicit", status="reported")
+
+
+def _assess(work, key, spec, refs):
+    action = spec.get("action")
+    if action not in {"convert", "assess", "compare", "aggregate", "derive"} or not refs:
+        return abstain("unsupported_request")
+    rows = [_operand(work, ref) for ref in refs]
+    if len({r["signal"] for r in rows}) != 1:
+        return abstain("signal_mismatch")
+    if action in {"aggregate", "compare"} and len({(r["test_id"], r["condition_id"]) for r in rows}) != 1:
+        return abstain("incompatible_test_scope")
+    if action in {"aggregate", "compare"} and (len(rows) < 2 or
+            len({r["physical_run_id"] for r in rows}) != len(rows)):
+        return abstain("unverified_distinct_runs")
+    if action == "derive":
+        parent = rows[0]
+        if (len(rows) != 1 or spec.get("formula") != "concentration_removal"
+                or parent["quantity_type"] not in {"concentration_ratio", "C/C0"}
+                or parent["original_unit"] not in {"1", "dimensionless", "C/C0"}
+                or not spec.get("assumption") or not 0 <= parent["value"] <= 1):
+            return abstain("unsupported_derivation")
+        check = scientific_rules.evaluate("assess", parent)
+        if check["technical_compatibility"] != "SUPPORTED":
+            return check
+        proposal = dict(parent, measurement_id=key, quantity_type="removal_percentage",
+                        original_unit="%", original_displayed_value=None, derived=True,
+                        value_origin="machine", value=round(100*(1-parent["value"]), 2),
+                        parent_observation_ids=refs, derivation=dict(formula_id=spec["formula"],
+                        version="1", decimal_places=2, assumptions=[spec["assumption"]],
+                        review_status="conditional", parent_ids=refs))
+        rows.insert(0, proposal)
+    return scientific_rules.evaluate(action, *rows, target_unit=spec.get("target"))
+
+
+def guarded_requests(work):
+    """Internal D route. Only local source IDs may enter. No cache or caller row overrides."""
+    from .context import names
+    from .resolution import identity
+
+    requests = work["facts"].get("operation", {})
+    results = {}
+    for key, spec in requests.items():
+        closure, errors, visiting, inspected = {}, [], set(), set()
+
+        def trace(ref):
+            if ref in visiting:
+                errors.append("dependency_cycle")
+                return
+            if ref in inspected:
+                return
+            inspected.add(ref)
+            visiting.add(ref)
+            if ref in requests:
+                closure[ref] = work["anchors"][ref]
+                if ref != key:
+                    errors.append("unvalidated_intermediate")
+                for parent in names(requests[ref].get("inputs")):
+                    trace(parent)
+            elif ref in work["links"]:
+                link = work["links"][ref]
+                errors.extend(link["errors"])
+                for dep in link["dependencies"]:
+                    if dep not in work["anchors"]:
+                        errors.append("missing_dependency")
+                    else:
+                        closure[dep] = work["anchors"][dep]
+                if link.get("event_key"):
+                    event = work["events"][link["event_key"]]
+                    for member in event["members"]:
+                        closure[member] = work["anchors"][member]
+                    if event["relation"] in {"CONFLICTING", "INCOMPATIBLE", "UNRESOLVED"}:
+                        errors.append("unresolved_event")
+                obs = work["observations"][ref]
+                if (obs["modality"] != "reading" or obs.get("origin") != "direct"
+                        or obs["numeric"] is None):
+                    errors.append("preservation_only")
+            else:
+                errors.append("missing_dependency")
+            visiting.remove(ref)
+
+        trace(key)
+        for ref, reference in work["facts"].get("reference", {}).items():
+            if reference.get("reading") in closure and ref not in work["links"]:
+                closure[ref] = work["anchors"][ref]
+                errors.append("unverified_reference")
+        for ref, hold in work["facts"].get("hold", {}).items():
+            if hold.get("target") in closure:
+                closure[ref] = hold["anchor"]
+        if work["problems"]:
+            errors.append("unverified_document")
+        if work["withheld"] or set(work["holds"]).intersection(closure):
+            errors.append("existing_restriction")
+        refs = names(spec.get("inputs"))
+        if errors:
+            guard = abstain(errors[0])
+            guard["reasons"] = [dict(code=e) for e in sorted(set(errors))]
+        else:
+            guard = _assess(work, key, spec, refs)
+        results[key] = dict(ordered_inputs=refs, closure=closure, guard=guard,
+                            revision=identity(work["revision"], spec, closure, guard),
+                            purpose="development", release=False)
+    return results

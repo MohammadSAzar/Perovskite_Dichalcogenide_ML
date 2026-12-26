@@ -189,3 +189,83 @@ def attachments():
 def multimodal(output):
     return Plan(Path(output), (demo(output).slots[0], columns(), table_source(), panel_source(),
                                *attachments()))
+
+
+def experiment(extra=(), *, table="60", withheld=False, caption=None):
+    """Synthetic XML methods, source statements and one quoted supplemental table."""
+    from xml.etree import ElementTree as ET
+
+    article = ET.Element("experiment")
+
+    def add(tag, key, text):
+        ET.SubElement(article, tag, id=key).text = text
+
+    for key, text in [
+            ("wash", "method=wash"), ("oxide", "method=precipitate after=wash"),
+            ("sulfide", "method=hydrothermal after=wash"),
+            ("mix", "method=mix after=oxide,sulfide"),
+            ("low", "method=anneal temperature_C=400 after=mix"),
+            ("high", "method=anneal temperature_C=600 after=mix")]:
+        add("step", key, text)
+    add("sample", "C", "formula=ZnO role=control terminal=oxide")
+    add("sample", "H", "formula=ZnO/MoS2 role=composite terminal=low aliases=A")
+    add("sample", "J", "formula=ZnO/MoS2 role=composite terminal=high aliases=A")
+    for key, sample, stage, value in [("feed", "H", "feed", 5), ("nom", "H", "nominal", 5),
+                                       ("theory", "H", "theoretical", 4), ("meas", "H", "measured", 3),
+                                       ("other", "J", "measured", 7)]:
+        add("composition", key, f"sample={sample} stage={stage} value={value} unit=wt% denominator=total")
+    for key, sample in [("T", "H"), ("B", "J")]:
+        add("test", key, f"sample={sample} assay=UVVis condition=lamp-{key} aliases=trial")
+    for field, value in dict(regime="photocatalytic", objective="removal", analyte="dye",
+                             reaction_min=60, irradiation_min=60, temperature_C=25, pH=7,
+                             liquid_mL=100, initial_mg_L=8, dark_min=20, catalyst_mg=20,
+                             irradiance_mW_cm2=75, spectrum="visible", additives="none").items():
+        add("setting", "shared-"+field, f"tests=T,B field={field} value={value}")
+    add("setting", "acid", "tests=B field=pH value=5 except=shared-pH")
+    for key, test in [("R1", "T"), ("R2", "T"), ("R3", "B")]:
+        add("run", key, f"test={test} vessel=flask-{key} independent=yes")
+    sentence = ("event=end sample=H test=T run=R1 minute=60 metric=removal_percentage "
+                "unit=% basis=light-on signal=absorbance value=60 origin=direct")
+    add("reading", "first", sentence)
+    add("reading", "second", sentence.replace("R1", "R2"))
+    add("reading", "ratio", "event=ratio sample=H test=T run=R1 minute=60 metric=C/C0 "
+        "unit=dimensionless basis=light-on signal=absorbance value=0.28 origin=direct")
+    add("reference", "quote", 'label="Table S2" reading=first')
+    if caption is not None:
+        add("reference", "printed", 'label="Figure S1" reading=first')
+    add("claim", "path", 'sample=H test=T text="The authors propose an S-scheme mechanism"')
+    add("evidence", "pl", 'claim=path sample=H test=T method=PL relation=support text="PL quenching"')
+    add("evidence", "diagram", 'claim=path sample=H test=T method=schematic relation=support text="arrow"')
+    add("operation", "pool", "action=aggregate inputs=first,second")
+    add("operation", "compare", "action=compare inputs=first,second")
+    add("operation", "calculate", 'action=derive inputs=ratio formula=concentration_removal '
+        'assumption="C0 measured after adsorption"')
+    for args in extra:
+        add(*args)
+    raw = ET.tostring(article, encoding="utf-8")
+    csv = ("Sample,Test,Condition,removal_percentage (%),Reference\n"
+           f"H,T,lamp-T,{table},Table S2\n").encode()
+    supplement = fixture("synthetic-repeat.csv", csv, withheld=withheld,
+                         acquisition=dict(role="supplement", principal=digest(raw)))
+    reference = dict(label="Table S2", name=supplement.name, digest=supplement.digest,
+                     principal=digest(raw), version="synthetic-v1")
+    refs, sources = [reference], [supplement]
+    if caption is not None:
+        with pymupdf.open() as pdf:
+            page = pdf.new_page()
+            page.insert_text((20, 40), "Figure S1 (a) Sample H test T condition lamp-T "
+                             f"removal_percentage {caption} %", fontsize=10)
+            box = [10, 15, 540, 55]
+            task = dict(reader="caption", figure="Figure S1", panel="a", caption=box,
+                        box=box, confirmation="synthetic author")
+            figure = fixture("synthetic-caption.pdf", pdf.tobytes(no_new_id=True),
+                             acquisition=dict(role="supplement", principal=digest(raw), tasks=[task]))
+        refs.append(dict(reference, label="Figure S1", name=figure.name, digest=figure.digest))
+        sources.append(figure)
+    return (fixture("synthetic-study.xml", raw, acquisition=dict(role="main", references=refs)),
+            *sources)
+
+
+def resolution_plan(output):
+    return Plan(Path(output), (*experiment(caption="60"), demo(output).slots[0],
+                               table_source(), panel_source()))
