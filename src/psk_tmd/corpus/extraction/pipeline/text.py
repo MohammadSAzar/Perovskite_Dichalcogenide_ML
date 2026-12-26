@@ -101,6 +101,33 @@ def read_text(region):
     return result
 
 
+def native_mentions(fragment):
+    """Local, reversible token candidates. No sample ownership from proximity."""
+    raw = fragment["raw"]
+    tokens = []
+    for role, pattern in (
+        ("formula", r"\b(?:[A-Z][a-z]?\d*){2,}(?:/(?:[A-Z][a-z]?\d*)+)*\b"),
+        ("sample", r"\b(?:[Ss]ample\s+[\w-]+|[A-Z]+-\d+)\b"),
+        ("qualifier", r"\b(?:not|never|control|approximately|instead)\b"),
+        ("reference", r"\b(?:Table|Fig\.?|Figure)\s+S?\d+[a-z]?\b"),
+    ):
+        for match in re.finditer(pattern, raw):
+            tokens.append(dict(role=role, span=list(match.span()), raw=match.group()))
+    fragment["mentions"] = tokens
+    result = read_text(fragment)
+    bounds = [0] + [m.end() for m in re.finditer(r"\s+|\S", raw)]
+    for item in result:
+        if "normalized_span" in item:
+            a, b = item["normalized_span"]
+            item.update(raw_span=[bounds[a], bounds[b]], original=raw[bounds[a]:bounds[b]])
+            if (re.search(r"[.\d+-]$", fragment["normalized"][:a])
+                    or re.match(r"[A-Za-z0-9/^⁻+-]", fragment["normalized"][b:])):
+                item.update(value=None, unit=None, review=["ambiguous_expression"])
+        if any(t["role"] == "qualifier" for t in tokens) or len(item["sample_mentions"]) > 1:
+            item.setdefault("review", []).append("qualified_or_ambiguous_owner")
+    return result
+
+
 def bind_explicit(candidate, anchors):
     """Return only explicit fields from one closed grammar, never nearest mentions."""
     text = anchors["normalized"]

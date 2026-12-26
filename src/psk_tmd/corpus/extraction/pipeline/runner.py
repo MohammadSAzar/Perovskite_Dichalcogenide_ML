@@ -10,6 +10,7 @@ import pymupdf
 
 from .contracts import LIMITS, VERSION, digest, register
 from .operations import abstain, request_operation
+from . import regions, supplements
 from .store import encode, partition, publish
 from .text import bind_explicit, discover, read_text
 
@@ -17,10 +18,11 @@ from .text import bind_explicit, discover, read_text
 def versions():
     here = Path(__file__).parent
     dependencies = [here / (n + ".py") for n in
-                    ("contracts", "runner", "text", "operations", "store")]
+                    ("contracts", "runner", "text", "operations", "store",
+                     "regions", "tables", "figures", "supplements", "fixtures")]
     dependencies += [here.parent / (n + ".py") for n in
                      ("scientific_rules", "scientific_validation", "evidence",
-                      "quantitative_qc", "derived_validation", "passages")]
+                      "quantitative_qc", "derived_validation", "passages", "pdf_evidence")]
     dependencies += [here.parents[1] / "documents" / (n + ".py")
                      for n in ("pdf_text", "xml_text", "identity", "document", "sections")]
     return dict(python=platform.python_version(), pdf=pymupdf.VersionBind,
@@ -35,11 +37,15 @@ def process(slot, root, config, attempts):
     try:
         doc = register(slot)
     except ValueError as exc:
+        if slot.acquisition is not None:
+            return regions.unavailable(record, slot.acquisition, attempts, "failed", str(exc))
         return dict(record, status="failed", reason=str(exc))
     revision = digest(encode(doc.model_dump(mode="json")))
     source = root / "sources" / revision / doc.local_path
     publish(source, slot.data)
     record.update(identity=doc.model_dump(mode="json"), revision=revision)
+    if slot.acquisition is not None:
+        return regions.acquire(source, record, slot.acquisition, root, config, attempts)
     if source.suffix not in {".pdf", ".xml"}:
         return dict(record, status="unsupported", reason="unsupported_format")
     key = digest(encode([revision, config]))
@@ -78,7 +84,7 @@ def process(slot, root, config, attempts):
                 binding = bind_explicit(candidate, region)
                 record["assertions"].append(dict(region_ref=ref, candidate=candidate,
                                                  binding=binding))
-    regions = {r["id"]: r for u in record["units"] for r in u["regions"]}
+    regions_by_id = {r["id"]: r for u in record["units"] for r in u["regions"]}
     multiple = len(record["assertions"]) > 1
     for item in record["assertions"]:
         if multiple or incomplete:
@@ -88,7 +94,7 @@ def process(slot, root, config, attempts):
             guard = abstain(reason)
         else:
             guard = request_operation("convert", (
-                slot, doc, regions[item["region_ref"]], item["candidate"],
+                slot, doc, regions_by_id[item["region_ref"]], item["candidate"],
                 item["binding"]), "development")
         item["operation_guard"] = guard
     record["status"] = ("partial" if record["tasks"] else "failed") if incomplete else "complete"
@@ -112,13 +118,19 @@ def run(plan):
         records.append(record)
         attempts.append(dict(stage="source", name=slot.name, bytes=len(slot.data),
                              seconds=perf_counter() - t, status=record["status"]))
+    if any(s.acquisition is not None for s in plan.slots):
+        for record, slot in zip(records, sorted(plan.slots, key=lambda s: s.name)):
+            record.setdefault("role", (slot.acquisition or {}).get("role", "main"))
+            record["availability"] = ("unavailable" if not slot.data else
+                                      "verified" if "revision" in record else "unverified")
+        supplements.link(records, attempts)
     tasks = [t for r in records for t in r["tasks"]]
     claims = [a for r in records for a in r["assertions"]]
     coverage = dict(requested_sources=len(records),
                     source_status=dict(Counter(r["status"] for r in records)),
                     requested_units=sum(s.expected_units for s in plan.slots),
                     discovered_units=sum(r.get("discovered_units", 0) for r in records),
-                    requested_text_tasks=len(tasks),
+                    requested_text_tasks=sum(t["reader"] == "native_text" for t in tasks),
                     unit_status=dict(Counter(u["status"] for r in records for u in r["units"])),
                     terminals=dict(Counter(t["terminal"] for t in tasks)),
                     candidates=len(claims),
@@ -130,6 +142,17 @@ def run(plan):
                   mechanism_guards=[], preparation="NOT_APPLICABLE",
                   later_scope=["tables", "graphs", "OCR", "models", "historical review",
                                "cross-source resolution", "mechanisms", "benchmark", "release"])
+    if any(s.acquisition is not None for s in plan.slots):
+        report["acquisition_version"] = "native/0.1"
+        report["later_scope"][:2] = ["automatic complex layouts", "advanced graphs"]
+        coverage.update(requested_tasks=len(tasks),
+                        availability={role: dict(Counter(r["availability"] for r in records
+                                                         if r["role"] == role))
+                                      for role in ("main", "supplement")},
+                        native_regions=sum(len(u["regions"]) for r in records for u in r["units"]),
+                        review_tasks=sum(bool(t.get("review_required")) for t in tasks),
+                        routes=dict(Counter(a["candidate"].get("route", "slice") for a in claims)),
+                        readers=dict(Counter(t["reader"] for t in tasks)))
     data = encode(report)
     ref = digest(data)
     publish(root / "reports" / (ref + ".json"), data)

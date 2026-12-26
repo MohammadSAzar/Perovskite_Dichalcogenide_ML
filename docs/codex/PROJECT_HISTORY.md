@@ -119,3 +119,26 @@ Development evidence under [engineering gates §4](nlp_machine_architecture/v0_1
 - G11 initial only — 1 SUPPORTED absolute conversion (2 mmol/h → 2000 µmol/h), 2 RESTRICTED operations. Full guarded derivation and withheld-grandparent coverage remain open. No broader gate pass or release inferred.
 
 Researcher report `$env:TEMP\psk-tmd-p4-t01-r3\synthetic-slice-v1\reports\0d780c9082b182cc48985e33037aee406aa153afcdfa6171f12727d47c9ae7a2.json` (filename stem is the semantic SHA-256). Direct readback for synthetic-unbound.pdf confirmed exactly `missing_context / normalization_basis`, `rate_or_basis_dimension / original_unit` and `unsupported_conversion / target_unit`. No `missing_or_invalid_value`. RESTRICTED, NO_RELEASE_GRANTED, converted null, ML eligibility and publication false.
+
+## HIST-023 — P4-T02 acceptance (C)
+
+Researcher accepted Multimodal Acquisition and Native Evidence R3 as ACCEPTED_WITH_LIMITATIONS (DR-034). Phase 4 IN_PROGRESS, 2/5 accepted. P4-T03 Scientific Resolution and Scoped Review is next, NOT_STARTED. Researcher reports main pushed through P4-K01 at `33d8888f8eb04e8c6a2dddc9b09d16d5b614fa1b`. Persistence of P4-T02 and P4-K02 pending at recording.
+
+R1 corrected runner name shadowing. R2 restored the PyMuPDF import and separated candidate kind from uncertainty kind. AR01 identified B1–B4. R3 completed these within `pipeline/figures.py`, `pipeline/regions.py`, `pipeline/fixtures.py` and `test_pipeline_readers.py` only.
+
+Bounded synthetic evidence under [plan §§2–3](nlp_machine_architecture/v0_1/phase4_implementation_plan.md) and [gates §4](nlp_machine_architecture/v0_1/pipeline_validation_and_isolation.md) —
+
+- G02–G03 — verified source revisions, native anchors, provenance and terminal accounting across PDF/XML text and confirmed multicolumn layouts.
+- G04 — ruled and borderless grids, physical cell ownership, hierarchical headers, continuation, footnotes, missingness, qualifiers and uncertainty.
+- G05–G06 — separate caption, prose, printed numeric, digitized and characterization paths. Dedicated R3 tests covered source-verified distinct-series markers and local overlap alternatives (B1), logarithmic tick preservation (B2), bar geometry and label candidates (B3), explicit calibration basis and contradiction rejection (B4), and raster-only versus missing native text. The CLI exercised a single series only.
+- G07 — supplementary PDF/XML/CSV native evidence with provisional source associations.
+
+Researcher validation passed all five steps. Focused 44 passed in 8.99s. Multimodal CLI PASS. Independent semantic report review 9/9 PASS. Combined 133 passed in 38.13s. Full 1449 passed, 1 skipped, 1 known warning in 67.86s, zero failed.
+
+`python -B scripts/run_scientific_pipeline.py --profile development --plan multimodal --output "$env:TEMP\psk-tmd-p4-t02-r3"`
+
+Relative report `synthetic-slice-v1/reports/7130c1f3bfef638a803e766c849a5a784f8e6e998fdccfd2a94408d5c60b463c.json` (filename stem is the semantic SHA-256). Eight verified sources (5 main, 3 supplementary), 9 discovered units, 34 native regions, 19 requested tasks (15 complete, 4 partial), 22 candidates (21 RESTRICTED, 1 SUPPORTED). All 22 NO_RELEASE_GRANTED, zero ML eligibility or publication authorization. Scientific recall NOT_ASSESSED.
+
+Combined regression preserved Phase 2 accounting and guards — 129 active QC cases, 106 exact links, 280 affected records, 301 edits, 32 follow-up cases (7 partial and 25 isolated), 63 scoped effects, 38 author kinetic-fit and 6 author AQE holds, unchanged Batch07 (18 FINAL, 11 quantitative blockers) and three earlier holds.
+
+Automatic plot discovery and series association remain incomplete. Automatic overlap separation and general curve tracing remain deferred. Numerical log-axis and bar extraction remain conditional. OCR, raster digitization and advanced intelligent backends are unimplemented. The 0.5-pixel residual tolerance is provisional synthetic engineering practice without empirical scientific validation. Real-corpus accuracy, coverage and recall remain NOT_ASSESSED. First34 workbook unavailable, historical integrity incomplete. The PyMuPDF layout suggestion is nonblocking. No installation or new release authorized.

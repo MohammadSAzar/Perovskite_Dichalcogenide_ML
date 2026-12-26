@@ -26,6 +26,8 @@ class Slot:
     digest: str
     expected_units: int = 1
     withheld: bool = False
+    # None selects the original whole-paragraph development path.
+    acquisition: dict | None = None
 
 
 @dataclass(frozen=True)
